@@ -18,6 +18,20 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Prototip v0.3 — tekrar oynanabilirlik (F4-02b/c kısmi)
+**Yapılanlar:**
+- **Oyunlar arası hafıza (K-027):** `save.loadRecent/pushRecent` son 2 oyunun kartlarını saklar; motor bu kartları ¼ ağırlıkla çeker (`engine.js` `RECENT_FACTOR`).
+- **38 yeni kart (TR+EN):** 20 rutin (`r2-*`), 11 absürt (`x2-*`), 7 tepki kartı (`k-*`: bozulan lama sözü hatırlatması, hazine ≥75, halk ≥80, General güveni ≥75, skandal ≥2, düzen ≤35, itibar ≥75). Toplam 115 kart. Yeni lama sözü durumu: `late` (geç tutuldu) — Kabine Dosyası'nda görünür.
+- **Ölçüm:** ardışık iki oyunda tekrar eden rastgele kart oranı **%75 → %42 (yeni kartlar) → %30 (hafıza)**. `tools/simulate.mjs` bu oranı raporluyor. Tüm kartlar ve 18 son ulaşılabilir.
+- Görsel kredisi harcanmadı: yeni kartlar mevcut 15 karakteri kullanıyor.
+**Değişen dosyalar:** data/cards.js, data/i18n/en.js, data/i18n/ui.js, src/engine.js, src/save.js, src/main.js, tools/simulate.mjs, service-worker.js (v0.3.0), README.md, docs/KARARLAR.md, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** Dikkatli oyuncu hâlâ %94 H2 (Peynir dalı) — lama sözünü tutmak kısa vadede pahalı olduğu için. Sonraki partide Dal A/C'yi daha cazip yapmak veya 4. dal eklemek gerekiyor. E1/E2 hâlâ nadir.
+**Sıradaki adım:** Parti 3: ~35 kart daha (hedef ~150) + dal başarısızlık sonları ve karakter sonları (K-028, son sayısı 18 → ~25).
+**Öneriler:** 4. kriz dalı ("Ulusal Maskot Krizi") için 1 portre sayfası (6 yeni karakter) gerekir — Gemini kotası veya Higgsfield kredisi.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Sanat rehberi + lama uygulama ikonu (kullanıcı talebi: "kartlar aynı tonda, AI slop olmasın; lama Play Store ikonu olsun")
 **Yapılanlar:**
 - `docs/SANAT_REHBERI.md`: Stil D sabitleri, ana prompt bloğu, AI slop ret listesi, üretim sonrası hat, ikon dosya tablosu. AGENTS.md §5'ten bağlandı (K-026).

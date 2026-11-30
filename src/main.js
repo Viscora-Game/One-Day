@@ -160,7 +160,7 @@ function showIntro() {
       const name = (app.querySelector('#name').value || '').trim() || t('defaultName');
       settings.name = name === t('defaultName') ? null : name;
       saveSettings();
-      state = newState(name);
+      state = newState(name, Math.random, save.loadRecent());
       state.act = 0; state.polls = [];
       sfx.stamp();
       persist();
@@ -451,6 +451,7 @@ function showEnding() {
   const blame = blameDecisions(state, e.stat);
   const found = Object.keys(save.loadEndings()).length;
   const s = state;
+  save.pushRecent(s.seen);
   save.clearRun();
   app.innerHTML = `
     <section class="screen paper ending">

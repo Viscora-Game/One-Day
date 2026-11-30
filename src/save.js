@@ -2,6 +2,8 @@
 const RUN_KEY = 'oneday.run.v1';
 const ENDINGS_KEY = 'oneday.endings.v1';
 const SETTINGS_KEY = 'oneday.settings.v1';
+const RECENT_KEY = 'oneday.recent.v1';
+const RECENT_RUNS = 2;
 
 function read(key, fallback) {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
@@ -23,6 +25,14 @@ export const save = {
     const isNew = !e[id];
     if (isNew) { e[id] = new Date().toISOString().slice(0, 10); write(ENDINGS_KEY, e); }
     return isNew;
+  },
+
+  // Oyunlar arası hafıza: son RECENT_RUNS oyunda görülen kartlar
+  loadRecent: () => [...new Set(read(RECENT_KEY, []).flat())],
+  pushRecent: (seenIds) => {
+    const runs = read(RECENT_KEY, []);
+    runs.unshift(seenIds);
+    write(RECENT_KEY, runs.slice(0, RECENT_RUNS));
   },
 
   loadSettings: () => ({ name: null, lang: null, sound: true, vibration: true, ...read(SETTINGS_KEY, {}) }),

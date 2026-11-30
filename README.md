@@ -32,6 +32,7 @@ Sonra tarayıcıda: http://localhost:8123 (telefon görünümü için geliştiri
 ```
 node tools/simulate.mjs 5000 random    # rastgele oynayan oyuncu
 node tools/simulate.mjs 5000 careful   # dikkatli oynayan oyuncu
+node tools/simulate.mjs 3000 random --no-memory   # oyunlar arası hafıza kapalıyken tekrar oranı
 ```
 Her sonun ne sıklıkla görüldüğünü ve hiç ulaşılamayan son olup olmadığını raporlar.
 

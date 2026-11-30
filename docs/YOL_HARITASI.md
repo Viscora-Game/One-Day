@@ -52,8 +52,8 @@
 ## Faz 4 — İçerik
 - [ ] F4-01 Kart yazım rehberi & şablonu (ton, uzunluk, Play Store uyumu) — (Claude)
 - [ ] F4-02 Hikâye kartları — Perde 1/2/3 — (Claude)
-- [ ] F4-02b 40+ rutin yönetim kartı — (Claude)
-- [ ] F4-02c 20+ absürt olay kartı — (Claude)
+- [~] Claude F4-02b Rutin kart havuzu — 50 rutin + 7 tepki kartı (hedef ~110)
+- [~] Claude F4-02c Absürt kart havuzu — 27 absürt (hedef ~40)
 - [ ] F4-03 Karakterler: ilişki sistemi & karakter kartları — (Claude)
 - [ ] F4-04 Tüm son metinleri + sonlar galerisi içeriği — (Claude)
 

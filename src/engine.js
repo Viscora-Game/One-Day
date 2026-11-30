@@ -14,7 +14,8 @@ export const POLL_MONTHS = [12, 24, 36];
 
 const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
 
-export function newState(name = 'Sayın Lider', rng = Math.random) {
+// recent: önceki oyunlarda görülen kart id'leri (oyunlar arası hafıza)
+export function newState(name = 'Sayın Lider', rng = Math.random, recent = []) {
   return {
     v: 1,
     name,
@@ -30,6 +31,7 @@ export function newState(name = 'Sayın Lider', rng = Math.random) {
     current: null,   // { kind, id, key }
     ending: null,
     seed: Math.floor(rng() * 1e9),
+    recent,
   };
 }
 
@@ -66,10 +68,13 @@ function eligible(s, c) {
   return true;
 }
 
-function pickWeighted(list, rng) {
-  const total = list.reduce((a, c) => a + (c.weight || 1), 0);
+// Son oyunlarda görülen kartlar daha az çıkar (tekrar hissini azaltır)
+const RECENT_FACTOR = 0.25;
+function pickWeighted(list, rng, recent = []) {
+  const w = (c) => (c.weight || 1) * (recent.includes(c.id) ? RECENT_FACTOR : 1);
+  const total = list.reduce((a, c) => a + w(c), 0);
   let r = rng() * total;
-  for (const c of list) { r -= (c.weight || 1); if (r <= 0) return c; }
+  for (const c of list) { r -= w(c); if (r <= 0) return c; }
   return list[list.length - 1];
 }
 
@@ -108,14 +113,14 @@ export function drawNext(s, rng = Math.random) {
   // 4) Absürt olay (şans + koşullu ağırlıklar)
   const absurd = CARDS.filter(c => c.kind === 'absurd' && eligible(s, c));
   if (absurd.length && rng() < ABSURD_CHANCE) {
-    const c = pickWeighted(absurd, rng);
+    const c = pickWeighted(absurd, rng, s.recent || []);
     s.current = { kind: 'card', id: c.id }; return s.current;
   }
 
   // 5) Rutin
   let routine = CARDS.filter(c => c.kind === 'routine' && eligible(s, c));
   if (!routine.length) routine = absurd.length ? absurd : CARDS.filter(c => c.kind === 'routine');
-  const c = pickWeighted(routine, rng);
+  const c = pickWeighted(routine, rng, s.recent || []);
   s.current = { kind: 'card', id: c.id };
   return s.current;
 }
