@@ -18,6 +18,33 @@
 ---
 
 ### 2026-11-30 — Ajan: Claude
+**Görev(ler):** F1-07 kapanışı
+**Yapılanlar:**
+- Kullanıcı **Stil D (Loş Devlet Dairesi & Yağlıboya Hiciv)**'yi seçti → **K-019 Onaylandı**, GDD §13 yazıldı, F1-07 `[x]`. **Faz 1 tamamlandı.**
+- Gemini'nin F1-07 dosyaları (moodboard, A/B/C görselleri, koyu tema önizleme, KAYNAKLAR.md) + Claude'un D/E görselleri commit edildi.
+- GitHub CLI (`gh` 2.106.0) kuruldu: `C:\Program Files\GitHub CLI\gh.exe`. Kullanıcının `gh auth login` yapması gerekiyor (Issues/PR/Pages için).
+**Değişen dosyalar:** docs/KARARLAR.md, docs/GDD.md, docs/YOL_HARITASI.md, docs/GORSEL_STIL_MOODBOARD.md, docs/DEVIR.md, assets/**
+**Yarım kalan / bilinen sorunlar:** Push kullanıcı onayı bekliyor olabilir (git log ile origin/main'i kontrol et). HIKAYE.md açık soruları (oyun adı, oyuncu karakteri) hâlâ cevapsız.
+**Yapılan varsayımlar:** Yok.
+**Sıradaki adım:** Faz 2 — F2-01 hayali evren: ülke, halk grupları, partiler, para birimi adı (Claude). Gemini: F2-05 wireframe'leri Stil D'ye göre hazırlayabilir (F2-01'den bağımsız).
+**Öneriler (kapsam dışı fikirler):** —
+
+---
+
+### 2026-11-30 — Ajan: Claude
+**Görev(ler):** F1-07 desteği (görev sahibi Gemini — kullanıcı talebiyle)
+**Yapılanlar:**
+- Gemini'nin görsel kotası dolduğu için kullanıcı onayıyla Stil D ve E örnekleri Higgsfield (Nano Banana 2) ile üretildi: `assets/moodboard/stil-d-*.png`, `stil-e-*.png` (4 görsel, ~6 kredi).
+- `docs/GORSEL_STIL_MOODBOARD.md`'de D/E bölümlerine görsel bağlantıları ve "bilinen kusurlar" notu eklendi; `assets/KAYNAKLAR.md`'ye 4 satır eklendi. Gemini'nin metnine başka dokunulmadı.
+**Değişen dosyalar:** assets/moodboard/ (4 yeni png), docs/GORSEL_STIL_MOODBOARD.md, assets/KAYNAKLAR.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** F1-07 hâlâ `[~] Gemini` — kullanıcının stil seçimi bekleniyor. Gemini'nin F1-07 dosyaları + bu eklemeler **henüz commit edilmedi**; stil seçilip F1-07 kapanınca tek commit atılmalı.
+**Yapılan varsayımlar:** Yok.
+**Sıradaki adım:** Kullanıcı stil seçer → Gemini (veya Claude) kararı KARARLAR.md'ye + GDD §13'e işler, F1-07'yi kapatır, commit atar. Ardından Faz 2 (F2-01 Claude).
+**Öneriler (kapsam dışı fikirler):** D ve E karışımı mümkün: D'nin sıcak yağlıboya karakter portreleri + E'nin keskin koyu UI panelleri.
+
+---
+
+### 2026-11-30 — Ajan: Claude
 **Görev(ler):** F0-04, F1-08
 **Yapılanlar:**
 - ⚠️ **Proje taşındı:** yeni konum `C:\Users\Acer\OneDrive\Masaüstü\PROJELER\Seçim Temalı Oyun`. Eski Masaüstü klasörü kilitli olduğu için **kopyalandı**; eski klasöre `TASINDI_BURADA_CALISMA.md` uyarısı bırakıldı. **Gemini: yalnızca yeni klasörde çalış.**

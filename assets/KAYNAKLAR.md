@@ -1,0 +1,14 @@
+# Varlık Kaynakları ve Lisans Kaydı
+
+> `AGENTS.md` §5 gereği projedeki tüm görsel, ses ve font varlıklarının kaynağı, üretim yöntemi ve lisans durumu burada tutulur.
+
+| Dosya | Tür | Kaynak / Üretim | Lisans / Kullanım | Görev | Tarih |
+|---|---|---|---|---|---|
+| `assets/moodboard/stil-a-burokrasi.jpg` | Konsept görsel (Moodboard) | Yapay zekâ üretimi (Gemini Antigravity — özgün prompt, gerçek kişi/ülke referansı yok) | Proje içi konsept referansı | F1-07 | 2026-11-30 |
+| `assets/moodboard/stil-b-modern-vektor.jpg` | Konsept görsel (Moodboard) | Yapay zekâ üretimi (Gemini Antigravity — özgün prompt, gerçek kişi/ülke referansı yok) | Proje içi konsept referansı | F1-07 | 2026-11-30 |
+| `assets/moodboard/stil-c-retro-afis.jpg` | Konsept görsel (Moodboard) | Yapay zekâ üretimi (Gemini Antigravity — özgün prompt, gerçek kişi/ülke referansı yok) | Proje içi konsept referansı | F1-07 | 2026-11-30 |
+| `assets/moodboard/koyu-tema-onizleme.html` | İnteraktif koyu tema önizleme | Özgün HTML/CSS/SVG (Gemini Antigravity) | Proje içi konsept referansı | F1-07 | 2026-11-30 |
+| `assets/moodboard/stil-d-portre-necla.png` | Konsept görsel (Moodboard, Stil D) | Yapay zekâ üretimi (Claude → Higgsfield, model Nano Banana 2; özgün prompt, gerçek kişi/ülke referansı yok) | Proje içi konsept referansı | F1-07 | 2026-11-30 |
+| `assets/moodboard/stil-d-ekran-general.png` | Konsept görsel (Moodboard, Stil D) | Yapay zekâ üretimi (Claude → Higgsfield, model Nano Banana 2; özgün prompt, gerçek kişi/ülke referansı yok) | Proje içi konsept referansı | F1-07 | 2026-11-30 |
+| `assets/moodboard/stil-e-portre-general.png` | Konsept görsel (Moodboard, Stil E) | Yapay zekâ üretimi (Claude → Higgsfield, model Nano Banana 2; özgün prompt, gerçek kişi/ülke referansı yok) | Proje içi konsept referansı | F1-07 | 2026-11-30 |
+| `assets/moodboard/stil-e-ekran-profesor.png` | Konsept görsel (Moodboard, Stil E) | Yapay zekâ üretimi (Claude → Higgsfield, model Nano Banana 2; özgün prompt, gerçek kişi/ülke referansı yok) | Proje içi konsept referansı | F1-07 | 2026-11-30 |

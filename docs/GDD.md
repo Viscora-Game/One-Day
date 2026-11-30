@@ -96,7 +96,12 @@ AÇIK — F2-04'te tanımlanacak (kart türleri: hikâye, rutin, absürt, kriz, 
 AÇIK — F2-05'te tanımlanacak. *(öneri)* Başlangıç → Yeni oyun / Devam → Seçim gecesi intro → Ana yönetim ekranı (kart + istatistikler) → Kamuoyu yoklaması → Seçim gecesi → Son ekranı → Sonlar galerisi.
 
 ## 13. Görsel & Ses Yönü
-AÇIK — F1-07'de 3 alternatif sunulacak. Mobil dikey ekran, karakter odaklı kart görselleri.
+**Stil D — Loş Devlet Dairesi & Yağlıboya Hiciv (K-019).** Gece mesaisindeki makam odası; koyu ahşap/antrasit zemin, sıcak masa lambası ışığı, yarı-gerçekçi dijital yağlıboya portreler. Ciddi çizim dili + absürt detaylar (lama portresi, kedi Pamuk) = kuru hiciv.
+- **Palet:** kömür `#121417` · dumanlı kart `#1D2126` · eskitilmiş pirinç `#C8A24A` · bordo `#8B2635` · adaçayı yeşili `#4E6E58` · fildişi metin `#E6E1D6`
+- **Tipografi:** başlıklar klasik serif, kart metni okunaklı sans-serif.
+- **UI:** pirinç çerçeveli mat koyu kartlar, mühür/pul tarzı seçenek butonları, üstte sade pirinç istatistik ikonları.
+- **Referans:** `assets/moodboard/stil-d-*.png`, ayrıntılar `docs/GORSEL_STIL_MOODBOARD.md`. Stil rehberi F5-01'de.
+- Mobil dikey ekran, karakter odaklı kart görselleri.
 
 ## 14. Yayın & Uyum (K-012, K-017, K-018)
 - **Aşama 1 — Test:** GitHub Pages üzerinden PWA test sürümü; uzun test süreci, geri bildirim GitHub Issues'ta.

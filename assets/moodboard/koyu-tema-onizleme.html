@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koyu Tema Moodboard Önizleme — Stil D & Stil E (F1-07)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090b0e;
+      color: #e6e1d6;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    header {
+      text-align: center;
+      max-width: 780px;
+    }
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 0.92rem;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      width: 100%;
+      max-width: 960px;
+    }
+    .column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 360px;
+    }
+    .badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge-d {
+      background: rgba(200, 162, 74, 0.14);
+      color: #d8b765;
+      border: 1px solid rgba(200, 162, 74, 0.35);
+    }
+    .badge-e {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    /* Telefon çerçevesi (9:16) */
+    .phone {
+      width: 340px;
+      height: 620px;
+      border-radius: 30px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ================= STİL D: LOŞ DEVLET DAİRESİ ================= */
+    .theme-d {
+      background: radial-gradient(circle at 50% 18%, #25201b 0%, #121417 70%);
+      border: 2px solid #3a3126;
+      color: #e6e1d6;
+    }
+    .theme-d .hud {
+      background: rgba(29, 33, 38, 0.92);
+      border: 1px solid rgba(200, 162, 74, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+    .stat-icon {
+      width: 22px;
+      height: 22px;
+    }
+    .bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+    .theme-d .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #b8aa91;
+      padding: 0 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.06em;
+    }
+    .theme-d .card {
+      background: linear-gradient(180deg, #212429 0%, #181a1e 100%);
+      border: 1px solid rgba(200, 162, 74, 0.42);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+    }
+    .portrait-box {
+      height: 210px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .theme-d .portrait-box {
+      background:
+        radial-gradient(circle at 76% 24%, rgba(230, 180, 90, 0.36) 0%, rgba(230, 180, 90, 0.05) 38%, transparent 65%),
+        linear-gradient(180deg, #1b1714 0%, #2a211a 65%, #161311 100%);
+      border-bottom: 1px solid rgba(200, 162, 74, 0.25);
+    }
+    .stamp {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: Georgia, serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: #c8626d;
+      border: 1.5px solid rgba(179, 64, 77, 0.65);
+      padding: 3px 7px;
+      border-radius: 3px;
+      transform: rotate(-6deg);
+      background: rgba(139, 38, 53, 0.14);
+    }
+    .portrait-note {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 0.64rem;
+      color: rgba(230, 225, 214, 0.65);
+      background: rgba(10, 12, 14, 0.65);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .card-body {
+      padding: 14px 15px 16px;
+    }
+    .theme-d .char-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      color: #d8b765;
+      margin-bottom: 2px;
+    }
+    .theme-d .char-role {
+      font-size: 0.7rem;
+      color: #968c7b;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 10px;
+    }
+    .theme-d .card-text {
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: #e6e1d6;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .theme-d .btn {
+      background: #1d2126;
+      border: 1px solid rgba(200, 162, 74, 0.4);
+      color: #e6e1d6;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .theme-d .btn:hover {
+      background: #272b30;
+      border-color: #c8a24a;
+      transform: translateY(-1px);
+    }
+    .theme-d .btn.danger {
+      border-color: rgba(139, 38, 53, 0.75);
+    }
+    .theme-d .btn.danger:hover {
+      background: rgba(139, 38, 53, 0.25);
+      border-color: #b84252;
+    }
+
+    /* ================= STİL E: NOİR POLİTİK GERİLİM ================= */
+    .theme-e {
+      background: radial-gradient(circle at 50% 10%, #152030 0%, #0d1117 65%);
+      border: 2px solid #243041;
+      color: #f1f5f9;
+    }
+    .theme-e .hud {
+      background: rgba(24, 31, 41, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .theme-e .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #94a3b8;
+      padding: 0 4px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.05em;
+    }
+    .theme-e .card {
+      background: linear-gradient(180deg, #181f29 0%, #11161d 100%);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+    }
+    .theme-e .portrait-box {
+      background:
+        radial-gradient(circle at 22% 26%, rgba(217, 119, 6, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 82% 35%, rgba(56, 189, 248, 0.18) 0%, transparent 52%),
+        linear-gradient(180deg, #0f1722 0%, #162232 65%, #0c1016 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .dossier-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.64rem;
+      color: #fbbf24;
+      background: rgba(13, 17, 23, 0.8);
+      border: 1px solid rgba(217, 119, 6, 0.55);
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+    .theme-e .char-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .theme-e .char-role {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.67rem;
+      color: #f59e0b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .theme-e .card-text {
+      font-size: 0.85rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+    .theme-e .btn {
+      background: rgba(24, 31, 41, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-left: 3px solid #d97706;
+      color: #f1f5f9;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .theme-e .btn:hover {
+      background: #222c3a;
+      transform: translateY(-1px);
+    }
+    .theme-e .btn.danger {
+      border-left-color: #b91c1c;
+    }
+    .theme-e .btn.danger:hover {
+      background: rgba(185, 28, 28, 0.22);
+    }
+
+    /* Palet kartelaları */
+    .swatches {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+    }
+    .desc {
+      font-size: 0.82rem;
+      color: #9ca3af;
+      text-align: center;
+      line-height: 1.45;
+      padding: 0 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      background: #1f2937;
+      color: #f9fafb;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Koyu &amp; Yarı-Gerçekçi Tema Önizlemesi — Stil D vs Stil E</h1>
+    <p>
+      İki mobil dikey ekran konsepti: Gerçekçi/ciddi devlet atmosferi içinde absürt olaylar (<em>deadpan satire</em>).
+      Portre alanları kota yenilendiğinde yarı-gerçekçi fırça darbeli / noir illüstrasyonlarla dolacak.
+    </p>
+  </header>
+
+  <main class="grid">
+    <!-- STİL D -->
+    <section class="column">
+      <span class="badge badge-d">Stil D — Loş Devlet Dairesi (Sıcak Koyu)</span>
+      <div class="phone theme-d">
+        <div class="hud">
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#c8a24a" stroke-width="1.7">
+              <circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14c2.4.4 4.5 2 4.5 5"/>
+            </svg>
+            <div class="bar"><span style="width:68%; background:#4e6e58;"></span></div>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#c8a24a" stroke-width="1.7">
+              <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>
+            </svg>
+            <div class="bar"><span style="width:45%; background:#c8a24a;"></span></div>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#c8a24a" stroke-width="1.7">
+              <path d="M12 4v16M6 7h12M4 13l2-6 2 6a2.2 2.2 0 0 1-4 0Zm12 0 2-6 2 6a2.2 2.2 0 0 1-4 0Z"/>
+            </svg>
+            <div class="bar"><span style="width:74%; background:#4e6e58;"></span></div>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#c8a24a" stroke-width="1.7">
+              <circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/>
+            </svg>
+            <div class="bar"><span style="width:36%; background:#8b2635;"></span></div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span>YIL 1 · AY 03</span>
+          <span>MAKAM ODASI</span>
+        </div>
+
+        <article class="card">
+          <div class="portrait-box">
+            <span class="stamp">FORM 42-B</span>
+            <!-- Loş ofis & ciddi bürokrat + kedi + lama tablosu siluet konsepti -->
+            <svg width="280" height="190" viewBox="0 0 280 190" fill="none">
+              <!-- Duvarda ciddi çerçeveli lama tablosu -->
+              <rect x="26" y="24" width="54" height="66" rx="2" fill="#231c17" stroke="#8a6f36" stroke-width="2"/>
+              <path d="M51 74c0-10 3-18 3-24 0-5-2-9-1-12 1-2 3-2 4 0l2 3 3-2c2 0 2 3 0 5l-2 3c2 6 3 15 3 27H51Z" fill="#7c6852"/>
+              <!-- Sıcak masa lambası ışığı -->
+              <polygon points="224,20 265,165 155,165" fill="url(#lampD)" opacity="0.35"/>
+              <defs>
+                <linearGradient id="lampD" x1="224" y1="20" x2="210" y2="165" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f3c669"/><stop offset="1" stop-color="#f3c669" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Necla Evraktar yarı-gerçekçi gölgeli siluet -->
+              <circle cx="148" cy="72" r="24" fill="#3b3029"/>
+              <circle cx="148" cy="46" r="10" fill="#2b231e"/>
+              <circle cx="139" cy="72" r="6" stroke="#c8a24a" stroke-width="1.5"/>
+              <circle cx="157" cy="72" r="6" stroke="#c8a24a" stroke-width="1.5"/>
+              <path d="M145 72h6" stroke="#c8a24a" stroke-width="1.5"/>
+              <path d="M104 166c4-38 18-56 44-56s40 18 44 56H104Z" fill="#263329"/>
+              <!-- Masa & Pamuk -->
+              <rect x="10" y="156" width="260" height="34" fill="#18130f"/>
+              <ellipse cx="76" cy="150" rx="22" ry="12" fill="#d8d2c5"/>
+              <circle cx="62" cy="142" r="8" fill="#d8d2c5"/>
+              <polygon points="56,136 59,129 63,135" fill="#d8d2c5"/>
+              <polygon points="64,135 68,129 70,136" fill="#d8d2c5"/>
+            </svg>
+            <span class="portrait-note">Yarı-gerçekçi yağlıboya portre alanı</span>
+          </div>
+          <div class="card-body">
+            <div class="char-name">Necla Evraktar</div>
+            <div class="char-role">Kıdemli Danışman</div>
+            <p class="card-text">
+              "Sayın Lider, 'her vatandaşa bir lama' vaadiniz için bütçe formu eksik. Pamuk dosyanın üstünde uyuyor; nasıl ilerleyelim?"
+            </p>
+          </div>
+        </article>
+
+        <div class="choices">
+          <button class="btn" onclick="pick('Stil D: Resmi form onaylandı.')">Formu imzala, lama ihalesini başlat</button>
+          <button class="btn danger" onclick="pick('Stil D: Vaat ertelendi — Halk tepkili.')">Pamuk uyanana kadar ertele</button>
+        </div>
+      </div>
+
+      <div class="swatches" aria-label="Stil D Renk Paleti">
+        <div class="swatch" style="background:#121417" title="#121417"></div>
+        <div class="swatch" style="background:#1d2126" title="#1D2126"></div>
+        <div class="swatch" style="background:#c8a24a" title="#C8A24A"></div>
+        <div class="swatch" style="background:#8b2635" title="#8B2635"></div>
+        <div class="swatch" style="background:#4e6e58" title="#4E6E58"></div>
+      </div>
+      <p class="desc">Sıcak masa lambası, koyu ahşap, eskitilmiş pirinç ve yarı-gerçekçi yağlıboya portrelerle klasik makam ağırlığı.</p>
+    </section>
+
+    <!-- STİL E -->
+    <section class="column">
+      <span class="badge badge-e">Stil E — Gece Mesaisi &amp; Noir (Soğuk Koyu)</span>
+      <div class="phone theme-e">
+        <div class="hud">
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.7">
+              <circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14c2.4.4 4.5 2 4.5 5"/>
+            </svg>
+            <div class="bar"><span style="width:52%; background:#94a3b8;"></span></div>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.7">
+              <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>
+            </svg>
+            <div class="bar"><span style="width:30%; background:#d97706;"></span></div>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.7">
+              <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/>
+            </svg>
+            <div class="bar"><span style="width:24%; background:#b91c1c;"></span></div>
+          </div>
+          <div class="stat">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.7">
+              <circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"/>
+            </svg>
+            <div class="bar"><span style="width:62%; background:#38bdf8;"></span></div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span>BRİFİNG // AY 14</span>
+          <span>KRİZ ODASI</span>
+        </div>
+
+        <article class="card">
+          <div class="portrait-box">
+            <span class="dossier-tag">ÖNCELİK: YÜKSEK</span>
+            <!-- Noir dramatik ışık & General silueti -->
+            <svg width="280" height="190" viewBox="0 0 280 190" fill="none">
+              <!-- Arka plan dramatik panjur/kriz odası çizgileri -->
+              <line x1="0" y1="35" x2="280" y2="35" stroke="#1e293b" stroke-width="2"/>
+              <line x1="0" y1="65" x2="280" y2="65" stroke="#1e293b" stroke-width="2"/>
+              <line x1="0" y1="95" x2="280" y2="95" stroke="#1e293b" stroke-width="2"/>
+              <!-- General Fırtına Demirdöven silueti -->
+              <path d="M108 58c12-16 52-16 64 0l6 10H102l6-10Z" fill="#1e293b" stroke="#d97706" stroke-width="1.5"/>
+              <rect x="114" y="66" width="52" height="6" fill="#991b1b"/>
+              <rect x="118" y="72" width="44" height="44" rx="14" fill="#334155"/>
+              <path d="M84 190c6-42 22-66 56-66s50 24 56 66H84Z" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+              <!-- Abartılı madalya şeritleri + minik altın lama broşu -->
+              <rect x="106" y="146" width="22" height="5" fill="#d97706"/>
+              <rect x="106" y="153" width="22" height="5" fill="#b91c1c"/>
+              <rect x="106" y="160" width="22" height="5" fill="#38bdf8"/>
+              <circle cx="164" cy="152" r="6" fill="#fbbf24"/>
+            </svg>
+            <span class="portrait-note">Noir keskin ışık-gölge portre alanı</span>
+          </div>
+          <div class="card-body">
+            <div class="char-name">General Fırtına Demirdöven</div>
+            <div class="char-role">Ordu Komutanı</div>
+            <p class="card-text">
+              "Sayın Lider! Tasarruf gerekçesiyle geçit töreninde bando yerine blok flüt önerilmiş. Ordunun onuru zedeleniyor!"
+            </p>
+          </div>
+        </article>
+
+        <div class="choices">
+          <button class="btn" onclick="pick('Stil E: Geçit töreni bütçesi onaylandı.')">Tam orkestra ve havai fişek onayla</button>
+          <button class="btn danger" onclick="pick('Stil E: General çok kırıldı — Darbe riski!')">Flüt iyidir, bütçe kutsaldır</button>
+        </div>
+      </div>
+
+      <div class="swatches" aria-label="Stil E Renk Paleti">
+        <div class="swatch" style="background:#0d1117" title="#0D1117"></div>
+        <div class="swatch" style="background:#181f29" title="#181F29"></div>
+        <div class="swatch" style="background:#94a3b8" title="#94A3B8"></div>
+        <div class="swatch" style="background:#d97706" title="#D97706"></div>
+        <div class="swatch" style="background:#b91c1c" title="#B91C1C"></div>
+      </div>
+      <p class="desc">Soğuk gece mavisi/kurşuni, keskin ışık-gölge (chiaroscuro) ve modern kriz brifingi atmosferi.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script>
+    function pick(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>

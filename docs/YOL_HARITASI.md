@@ -21,7 +21,7 @@
 - [x] F1-04 Tür & ana mekanik — Kullanıcı → K-007, güncellendi → K-009, K-010, K-011, K-014 (hikâye + çoklu son + kalıcı seçimler + absürt olaylar)
 - [x] F1-05 Son yapısı & oyun sonu koşulları — Claude → GDD §7, K-016 (kesin liste F2-08'de)
 - [x] F1-06 Görev süresi, tur birimi & oturum uzunluğu — Kullanıcı → K-014 (4 yıl, 1 tur = 1 ay)
-- [ ] F1-07 Görsel stil yönü (3 alternatif moodboard, mobil dikey ekran) — (Gemini)
+- [x] F1-07 Görsel stil yönü — Gemini (A–E alternatifleri) + Claude (D/E görselleri) → **K-019: Stil D**
 - [x] F1-08 Hikâye çerçevesi + `docs/HIKAYE.md` iskeleti (öncül, 8 karakter, 3 perde, 3 kriz dalı, son haritası) — Claude · kullanıcı incelemesi bekliyor
 - [x] F1-09 K-014 ve K-015 onayı — Kullanıcı (K-013 → K-017 PWA/TWA ile değiştirildi)
 
