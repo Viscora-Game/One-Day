@@ -1,0 +1,80 @@
+# Yol Haritası — Adım Adım Geliştirme
+
+**Durum işaretleri:** `[ ]` bekliyor · `[~] Sahip` devam ediyor · `[x]` bitti · `[!]` engelli (nedeni yanına yazılır)
+**Sahip:** `Claude` · `Gemini` · `Kullanıcı`  (Varsayılan sahip parantez içinde önerilir; görevi alan ajan kendini yazar.)
+
+**Kural:** Bir faz bitmeden sonrakine geçilmez (kullanıcı aksini söylemedikçe). Her görev tek oturumda bitebilecek büyüklükte olmalı; değilse böl.
+
+---
+
+## Faz 0 — Kurulum ✅
+- [x] F0-01 Proje klasörü ve ortak kural dosyaları (AGENTS.md, GEMINI.md, CLAUDE.md, .agent/) — Claude
+- [x] F0-02 Dokümantasyon iskeleti (GDD, YOL_HARITASI, KARARLAR, DEVIR, PROMPTLAR) — Claude
+- [x] F0-03 Antigravity'de klasörü aç, kuralların ve iş akışlarının göründüğünü doğrula — Kullanıcı + Gemini
+- [~] Claude F0-04 Git deposu + GitHub reposu + .gitignore + ilk commit — yerel depo ve ilk commit hazır; GitHub repo linki kullanıcıdan bekleniyor
+
+## Faz 1 — Temel Kararlar
+> Çıktı: KARARLAR.md'de onaylanmış K-003…K-009. GDD'deki `AÇIK` işaretleri kalkar.
+- [x] F1-01 Oyuncunun rolü — Kullanıcı → K-004, güncellendi → **K-008 (ülke lideri)**
+- [x] F1-02 Ton (ciddi simülasyon / hiciv / eğitici) — Kullanıcı → K-005
+- [x] F1-03 Platform & teknoloji (tarayıcı HTML-JS / mobil / Godot / Unity) — Kullanıcı → K-006
+- [x] F1-04 Tür & ana mekanik — Kullanıcı → K-007, güncellendi → K-009, K-010, K-011, K-014 (hikâye + çoklu son + kalıcı seçimler + absürt olaylar)
+- [x] F1-05 Son yapısı & oyun sonu koşulları — Claude → GDD §7, K-016 (kesin liste F2-08'de)
+- [x] F1-06 Görev süresi, tur birimi & oturum uzunluğu — Kullanıcı → K-014 (4 yıl, 1 tur = 1 ay)
+- [ ] F1-07 Görsel stil yönü (3 alternatif moodboard, mobil dikey ekran) — (Gemini)
+- [ ] F1-08 Hikâye çerçevesi: seçim çerçevesi (K-015) onayı + `docs/HIKAYE.md` iskeleti (perdeler, ana karakterler) — (Claude)
+- [x] F1-09 K-014 ve K-015 onayı — Kullanıcı (K-013 → K-017 PWA/TWA ile değiştirildi)
+
+## Faz 2 — Tasarım Belgesi (GDD v1)
+- [ ] F2-01 Hayali evren: ülke, coğrafya, halk grupları, partiler, rakip — (Claude)
+- [ ] F2-02 Temel oyun döngüsü (tur yapısı) + akış şeması — (Claude)
+- [ ] F2-03 Ülke istatistikleri, eşikler, kriz zincirleri ve formüller — (Claude)
+- [ ] F2-04 Kart, bayrak (flag) ve son veri şeması (JSON) — (Claude)
+- [ ] F2-05 Ekran listesi & UI akışı (mobil dikey wireframe) — (Gemini)
+- [ ] F2-07 Ana hikâye: perdeler, karakterler, ana kriz dalları (`HIKAYE.md`) — (Claude)
+- [ ] F2-08 Son listesi ve tetiklenme koşulları — (Claude)
+- [ ] F2-09 Absürt olay sistemi (tetik kuralları, olasılıklar) — (Claude)
+- [ ] F2-06 GDD v1 kullanıcı onayı — (Kullanıcı)
+
+## Faz 3 — Oynanabilir Prototip (çekirdek döngü, placeholder görseller)
+- [ ] F3-01 Proje iskeleti: index.html, src/, data/, assets/ (göreli yollar) — (Gemini)
+- [ ] F3-01b PWA temeli: manifest.webmanifest, service-worker.js, ikon yer tutucuları, çevrimdışı test — (Gemini)
+- [ ] F3-02 Oyun durumu (state) ve tur motoru — (Claude)
+- [ ] F3-03 Kart gösterimi ve seçim UI'ı — (Gemini)
+- [ ] F3-04 Seçimlerin etkisi: istatistik, ilişki, bayrak güncelleme — (Claude)
+- [ ] F3-04b Koşullu kart tetikleme (bayrak/eşik/rastgele) — (Claude)
+- [ ] F3-05 Kamuoyu yoklaması göstergesi — (Gemini)
+- [ ] F3-06 Seçim gecesi & son ekranı — (Gemini)
+- [ ] F3-06b Son seçme mantığı (2–3 örnek son) — (Claude)
+- [ ] F3-07 10 örnek kartla baştan sona oynanış testi — (Claude)
+
+## Faz 4 — İçerik
+- [ ] F4-01 Kart yazım rehberi & şablonu (ton, uzunluk, Play Store uyumu) — (Claude)
+- [ ] F4-02 Hikâye kartları — Perde 1/2/3 — (Claude)
+- [ ] F4-02b 40+ rutin yönetim kartı — (Claude)
+- [ ] F4-02c 20+ absürt olay kartı — (Claude)
+- [ ] F4-03 Karakterler: ilişki sistemi & karakter kartları — (Claude)
+- [ ] F4-04 Tüm son metinleri + sonlar galerisi içeriği — (Claude)
+
+## Faz 5 — Görsel & UI Cilası
+- [ ] F5-01 Stil rehberi (renk, font, ikon) — (Gemini)
+- [ ] F5-02 Karakter portreleri & hayali ülke amblemleri — (Gemini)
+- [ ] F5-03 Son illüstrasyonları & arka planlar — (Gemini)
+- [ ] F5-04 Animasyonlar & geçişler — (Gemini)
+- [ ] F5-05 Ses & müzik (opsiyonel) — (Gemini)
+
+## Faz 6 — Denge & Test
+- [ ] F6-01 Otomatik simülasyon: 1000 oyun, hangi son ne sıklıkla, ulaşılamayan son var mı — (Claude)
+- [ ] F6-02 Hata taraması & kod incelemesi — (Claude)
+- [ ] F6-03 Mobil/farklı ekran testi — (Gemini)
+- [ ] F6-04 GitHub Pages test sürümü + test kullanıcıları (uzun test süreci, Issues ile geri bildirim) — (Kullanıcı)
+- [ ] F6-05 Geri bildirimlere göre düzeltme turları — (Claude + Gemini)
+
+## Faz 7 — Yayın
+- [ ] F7-01 Başlangıç ekranı, eğitim (tutorial), ayarlar — (Gemini)
+- [ ] F7-02 Kayıt/yükleme + sonlar galerisi kalıcılığı — (Claude)
+- [ ] F7-03 PWA kalıcı yayın (GitHub Pages veya özel alan adı) + Lighthouse PWA kontrolü — (Gemini)
+- [ ] F7-04 TWA paketleme (Bubblewrap / PWABuilder) + Digital Asset Links — (Claude + Kullanıcı)
+- [ ] F7-05 Play Store hazırlığı: gizlilik politikası, içerik derecelendirme, ikon, mağaza görselleri, hedef API — (Kullanıcı + Gemini)
+- [ ] F7-06 Play Store kapalı test → yayın — (Kullanıcı)
+- [ ] F7-07 (Opsiyonel) Native'e geçiş değerlendirmesi — (Claude)

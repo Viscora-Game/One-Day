@@ -1,0 +1,25 @@
+# Karar Günlüğü
+
+**Durumlar:** `Önerildi` (kullanıcı onayı bekliyor) · `Onaylandı` · `Reddedildi` · `Değiştirildi → K-xxx`
+**Kural:** Kararlar silinmez; değişirse yeni karar eklenir ve eskisi "Değiştirildi" yapılır.
+
+| No | Tarih | Karar | Gerekçe | Öneren | Durum |
+|---|---|---|---|---|---|
+| K-001 | 2026-11-30 | Oyun Gemini Antigravity ve Claude birlikte çalışarak geliştirilir; ortak kurallar AGENTS.md'de | İki ajanın aynı bağlamla, çakışmadan çalışması | Kullanıcı | Onaylandı |
+| K-002 | 2026-11-30 | Adım adım ilerleme: YOL_HARITASI.md görevleri + DEVIR.md devir notları | Ajanlar arası süreklilik, ilerlemenin izlenmesi | Kullanıcı | Onaylandı |
+| K-003 | 2026-11-30 | Evren hayali: gerçek ülke/parti/politikacı/kişi yok | Hukuki & etik risk, Play Store uyumu, tarafsızlık | Claude | Onaylandı |
+| K-004 | 2026-11-30 | Oyuncu rolü: hayali bir ülkede kampanya müdürü | Hem stratejik hem anlatısal kararlara alan açar | Claude | Değiştirildi → K-008 |
+| K-005 | 2026-11-30 | Ton: hafif hiciv | Eğlenceli, paylaşılabilir; gerçek gruplara değil davranışlara yönelik | Claude | Onaylandı |
+| K-006 | 2026-11-30 | Platform: tarayıcı, HTML + CSS + vanilla JS, build yok | En hızlı prototip; Antigravity tarayıcı önizlemesiyle uyumlu | Claude | Onaylandı |
+| K-007 | 2026-11-30 | Ana mekanik: tur bazlı kart/karar oyunu (1 tur = 1 kampanya haftası) | Basit çekirdek döngü, içerik ölçeklenebilir | Claude | Değiştirildi → K-014 |
+| K-008 | 2026-11-30 | Oyuncu rolü: hayali bir ülkenin lideri; ülkeyi ve halkını yönetir | Kullanıcının oyun vizyonu | Kullanıcı | Onaylandı |
+| K-009 | 2026-11-30 | Hikâye odaklı: ana hikâye + birden fazla son | Tekrar oynanabilirlik, anlatı derinliği | Kullanıcı | Onaylandı |
+| K-010 | 2026-11-30 | Seçimler kalıcıdır: kararlar bayrak (flag) olarak saklanır, ileride olay/son tetikler | "Seçimlerin önemi olmalı" | Kullanıcı | Onaylandı |
+| K-011 | 2026-11-30 | Absürt olaylar: koşullara/rastgeleliğe bağlı tetiklenen absürt olay kartları | Hiciv tonu, sürpriz, paylaşılabilir anlar | Kullanıcı | Onaylandı |
+| K-012 | 2026-11-30 | Hedef: ileride native Android olarak Play Store'da yayın; içerik ve teknik kurallar buna göre (AGENTS.md §5–6) | Yayın riskini baştan sıfırlamak | Kullanıcı | Onaylandı |
+| K-013 | 2026-11-30 | Native paketleme: web kodu Capacitor ile Android'e sarılır (K-006 geçerli kalır) | Tek kod tabanı; Antigravity önizlemesi korunur | Claude | Değiştirildi → K-017 |
+| K-014 | 2026-11-30 | Mekanik: kart/karar oyunu; 4 yıllık görev süresi, 1 tur = 1 ay (~48 tur, ~20–30 dk) | Liderlik temasına kampanya haftası uymuyor | Claude | Onaylandı |
+| K-015 | 2026-11-30 | Seçim çerçevesi: oyun beklenmedik bir seçim zaferiyle başlar, görev süresi boyunca ülke yönetilir, hikâye bir sonraki seçim gecesinde (veya erken/alternatif bir sonla) biter | Seçim temasını liderlik oyunuyla birleştirir | Claude | Onaylandı |
+| K-016 | 2026-11-30 | Erken sonlar: kararlara göre devrilme, darbe, ölüm, uzaylı kaçırması vb. ile oyun erken bitebilir; önce uyarı + kriz zinciri; anlatım ekran dışı, mizahi, grafik değil | Kararların ağırlığı + absürt ton; PEGI 12 uyumu | Kullanıcı | Onaylandı |
+| K-017 | 2026-11-30 | Önce PWA (manifest + service worker, çevrimdışı, yüklenebilir); Play Store'a TWA ile çıkılır; native (Capacitor vb.) sonra değerlendirilir | Uzun test süreci için en hızlı dağıtım; tek kod tabanı | Kullanıcı | Onaylandı |
+| K-018 | 2026-11-30 | Kod GitHub reposunda tutulur; test sürümleri GitHub Pages'ten (HTTPS) yayınlanır; uzun test süreci, geri bildirimler GitHub Issues'ta | Sürüm geçmişi, test dağıtımı, PWA için HTTPS | Kullanıcı | Onaylandı |
