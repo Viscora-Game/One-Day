@@ -79,18 +79,20 @@ function pickWeighted(list, rng, recent = []) {
 }
 
 // Perde 2 dalını belirle (Ay 13)
-function assignBranch(s) {
+// Lama sözü tutulduysa A, Profesör dinlendiyse C; ikisi de yoksa ışıklar bazen kendiliğinden gelir
+const UNPROMPTED_LIGHTS = 0.35;
+function assignBranch(s, rng = Math.random) {
   if (s.flags.branch) return;
   if (s.flags.llama === 'kept') s.flags.branch = 'A';
   else if (s.flags.profListened) s.flags.branch = 'C';
-  else s.flags.branch = 'B';
+  else s.flags.branch = rng() < UNPROMPTED_LIGHTS ? 'C' : 'B';
 }
 
 // Sıradaki kartı seç ve s.current'a yaz. Seçim zamanı geldiyse null döner.
 export function drawNext(s, rng = Math.random) {
   if (s.ending) return null;
   if (s.month > TOTAL_MONTHS) { s.current = null; return null; }
-  if (s.month >= 13) assignBranch(s);
+  if (s.month >= 13) assignBranch(s, rng);
 
   // 1) Kriz
   const ck = crisisKey(s);
@@ -193,6 +195,13 @@ export function electionEnding(s) {
     if (s.flags.branch === 'A' && s.flags.llama === 'kept') return { vote: v, ending: 'H1' };
     if (s.flags.branch === 'B') return { vote: v, ending: 'H2' };
     if (s.flags.branch === 'C') return { vote: v, ending: 'H3' };
+  }
+  // Başa baş + Kasırga ile yakınlaşma → koalisyon
+  if (s.flags.koalisyon && Math.abs(v - 50) < 5) return { vote: v, ending: 'K1' };
+  if (!win) {
+    if (s.flags.nurtenAday) return { vote: v, ending: 'N1' };
+    if (s.flags.branch === 'A' && s.flags.lamaDanisman && v < 40) return { vote: v, ending: 'G3' };
+    if (s.flags.branchFail) return { vote: v, ending: { A: 'H5', B: 'H6', C: 'H7' }[s.flags.branch] };
   }
   if (v >= 60) return { vote: v, ending: 'S1' };
   if (win) return { vote: v, ending: 'S2' };

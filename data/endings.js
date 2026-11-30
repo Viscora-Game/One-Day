@@ -60,7 +60,29 @@ export const ENDINGS = {
   G2: { cat: 'gizli', title: 'Bir Gün', img: 'necla', stamp: 'TEKRAR',
     text: 'Oylar sayıldı: tam yarı yarıya. Bir oy fark yok. Komisyon toplandı, tartıştı, sonunda ışıklar söndü... Bir gün uyanırsınız ve ülkenin lideri sizsinizdir. Kürsü çöküyor. Deterjan reklamı çalıyor. Ama bu sefer, nedense, her şeyi hatırlıyorsunuz.',
     hint: 'Déjà vu\'ya inanın ve seçimi tam yarı yarıya bitirin.' },
+
+  H5: { cat: 'hikaye', title: 'Patlayan Balon', img: 'baran', stamp: 'BATTI',
+    text: 'Seçimi kaybettiniz. Kasırga\'nın ilk icraatı, eski Lama Borsası binasında bir müze açmak oldu: "Balon Müzesi". Baran Bey orada rehberlik yapıyor ve her turda aynı cümleyi kuruyor: "Grafik bir ara yukarı gidiyordu, yemin ederim."',
+    hint: 'Lama ekonomisini batırın ve seçimi kaybedin.' },
+  H6: { cat: 'hikaye', title: 'Rende Savaşı', img: 'general', stamp: 'ATEŞKES',
+    text: 'Seçimi kaybettiniz; ama asıl kaybeden peynir oldu. İki dev rende sınırda yıllarca karşı karşıya durdu ve paslandı. Yeni hükümet ilk iş olarak rendeleri hurdaya sattı. General emekli oldu; şimdi sınırda turistlere "Rende Turu" düzenliyor.',
+    hint: 'Peynir krizinde rendeye rendeyle cevap verin ve seçimi kaybedin.' },
+  H7: { cat: 'hikaye', title: 'Küskün Gökyüzü', img: 'prof', stamp: 'TEMAS KESİLDİ',
+    text: 'Işıklar bir gece söndü ve bir daha yanmadı. Seçimi de kaybettiniz. Profesör her gece teleskopla gökyüzüne bakıyor; bir uçak geçince hâlâ heyecanlanıyor. Tarih kitapları sizi "ilk teması kaçıran lider" olarak anıyor.',
+    hint: 'Gökyüzündeki ziyaretçileri geri çevirin ve seçimi kaybedin.' },
+  K1: { cat: 'hikaye', title: 'Büyük Koalisyon', img: 'kasirga', stamp: 'KOALİSYON',
+    text: 'Sonuç başa baş çıktı ve Kasırga ile el sıkıştınız. Büyük koalisyon kuruldu. İlk kabine toplantısında Kasırga yine her şeye karşı çıktı, ama bu kez gülümseyerek. Ülke tarihinde ilk kez iktidar ve muhalefet aynı çaydanlıktan çay içiyor.',
+    hint: 'Ezelî rakibinizle dost olun ve seçimi başa baş bitirin.' },
+  N1: { cat: 'hikaye', title: 'Pazardan Gelen Lider', img: 'nurten', stamp: 'YENİ LİDER',
+    text: 'Nurten Teyze seçimi kazandı. İlk icraatı domates fiyatlarını düşürmek oldu; ikincisi sizi pazara çırak almak. Artık her sabah tezgâh kuruyorsunuz. Teyze arada bir soruyor: "Lama sözünü hatırlıyor musun evladım?"',
+    hint: 'Halkın sesini o kadar kırın ki size rakip olsun.' },
+  G3: { cat: 'gizli', title: 'Halkın Seçimi: Lama', img: 'lama', stamp: 'SEÇİLDİ',
+    text: 'Oylar sayıldı: ne siz kazandınız ne Kasırga. Seçimi danışman lama kazandı. Başvurusu yoktu, kampanyası yoktu; yalnızca meclise hiç tükürmemişti. Halk için bu yeterliydi. Siz şimdi lamanın danışmanısınız. Raporlarınız tek kelime: "Saman."',
+    hint: 'Bir lamaya danışmanlık koltuğu verin, sonra seçimde çok kötü bir sonuç alın.' },
+  E9: { cat: 'erken', title: 'Güncelleme', img: 'isinsan', stamp: 'GÜNCELLENDİ',
+    text: 'Güncellemeyi kabul ettiniz. Robot bakan sizi nazikçe "bekleme moduna" aldı ve ülkeyi yönetmeye başladı. Trenler zamanında kalkıyor, formlar 3 saniyede onaylanıyor; ama kimse gülmüyor. Hata 404: Lider bulunamadı.',
+    hint: 'Bir robot bakana güvenin. Sonra ona fazla güvenin.' },
 };
 
-export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'H1', 'H2', 'H3', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'G1', 'G2'];
+export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'K1', 'N1', 'H1', 'H2', 'H3', 'H5', 'H6', 'H7', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'G1', 'G2', 'G3'];
 export const CATEGORY_NAMES = { secim: 'Seçim', hikaye: 'Hikâye', erken: 'Erken Son', gizli: 'Gizli' };

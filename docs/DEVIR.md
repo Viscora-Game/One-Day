@@ -18,6 +18,19 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Prototip v0.4 — parti 3 (kartlar + sonlar + dal dengesi)
+**Yapılanlar:**
+- **7 yeni son (18 → 25, TR+EN):** H5/H6/H7 dal yenilgileri (`branchFail` bayrağı: A4-kriz, B4-kriz "rende", C4 "deniz tutar"/"konfeti"), K1 Büyük Koalisyon (`koalisyon` + oy %45–55), N1 Pazardan Gelen Lider (`nurtenAday` + kayıp), G3 lama seçilir (Dal A + `lamaDanisman` + oy <%40), E9 robot güncellemesi (`robotBakan` → `k-robot`). Seçim sonu önceliği `engine.js` `electionEnding`'de.
+- **29 yeni kart (TR+EN):** 17 rutin (`r3-*`, Kasırga ilişkisi kartları dahil), 8 absürt (`x3-*`), 4 son zinciri kartı (`k-robot`, `k-nurten-aday`, `k-kasirga-dost`, `k-lama-rapor`). Toplam **144 kart**.
+- **Dal dengesi (K-029):** dikkatli oyuncu %94 B → **%53 B / %42 C**; rastgele oyuncu tüm dallara dağılıyor.
+- **Ölçüm:** ardışık oyun tekrarı **%18** (hedef ≤%25 ✅); 25 sonun hepsi ulaşılabilir. Tarayıcıda galeri (25) ve robot zinciri → E9 uçtan uca test edildi, hata yok.
+**Değişen dosyalar:** data/cards.js, data/endings.js, data/i18n/en.js, data/i18n/ui.js, src/engine.js, service-worker.js (v0.4.0), docs/GDD.md, docs/KARARLAR.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** Simülasyonda E1, E2, E8, E9, G1 < %0,5 (K-028 hedefinin altında). E5/E7/E9/G1 açık "son" seçenekleri olduğundan simülasyon botu onları bilerek az seçiyor — gerçek oyuncuda daha sık olması beklenir; E1/E2 için denge ayarı gerekli. H7 rastgele oyuncuda %16 ile en sık son — gözlemlenmeli.
+**Sıradaki adım:** Kullanıcı geri bildirimi. Sonra: E1/E2 dengesi, 5 son daha (→30), 4. kriz dalı (görsel kredisi gerekir).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Prototip v0.3 — tekrar oynanabilirlik (F4-02b/c kısmi)
 **Yapılanlar:**
 - **Oyunlar arası hafıza (K-027):** `save.loadRecent/pushRecent` son 2 oyunun kartlarını saklar; motor bu kartları ¼ ağırlıkla çeker (`engine.js` `RECENT_FACTOR`).

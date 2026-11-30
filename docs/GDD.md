@@ -57,6 +57,11 @@ Ezici zafer · Kıl payı zafer · Onurlu yenilgi · Rezil yenilgi
 ### 7.3 Hikâye sonları
 Ana kriz dallarına bağlı özel sonlar (ör. "Halkın kahramanı", "Seçimi iptal eden lider" — otoriterleşmenin bedelini hicveden karanlık son). F2-07'de belirlenecek.
 
+### 7.3b v0.4 ile eklenen sonlar (K-028)
+- **Dal yenilgileri:** H5 Patlayan Balon (A), H6 Rende Savaşı (B), H7 Küskün Gökyüzü (C) — dal başarısız + seçim kaybı
+- **Karakter sonları:** K1 Büyük Koalisyon (Kasırga ile yakınlaşma + başa baş seçim), N1 Pazardan Gelen Lider (Nurten aday olur + seçim kaybı)
+- **Yeni erken/gizli:** E9 Güncelleme (robot bakan zinciri), G3 Halkın Seçimi: Lama (lama danışman + ağır yenilgi)
+
 ### 7.4 Gizli/absürt sonlar
 Nadir koşullarla açılır (ör. ülkeyi yanlışlıkla danışmanın kedisine devretmek, zaman döngüsü).
 
