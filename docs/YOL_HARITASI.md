@@ -37,16 +37,17 @@
 - [ ] F2-06 GDD v1 kullanıcı onayı — (Kullanıcı)
 
 ## Faz 3 — Oynanabilir Prototip (çekirdek döngü, placeholder görseller)
-- [ ] F3-01 Proje iskeleti: index.html, src/, data/, assets/ (göreli yollar) — (Gemini)
-- [ ] F3-01b PWA temeli: manifest.webmanifest, service-worker.js, ikon yer tutucuları, çevrimdışı test — (Gemini)
-- [ ] F3-02 Oyun durumu (state) ve tur motoru — (Claude)
-- [ ] F3-03 Kart gösterimi ve seçim UI'ı — (Gemini)
-- [ ] F3-04 Seçimlerin etkisi: istatistik, ilişki, bayrak güncelleme — (Claude)
-- [ ] F3-04b Koşullu kart tetikleme (bayrak/eşik/rastgele) — (Claude)
-- [ ] F3-05 Kamuoyu yoklaması göstergesi — (Gemini)
-- [ ] F3-06 Seçim gecesi & son ekranı — (Gemini)
-- [ ] F3-06b Son seçme mantığı (2–3 örnek son) — (Claude)
-- [ ] F3-07 10 örnek kartla baştan sona oynanış testi — (Claude)
+> ⚡ Kullanıcı talebiyle (2026-12-01) Faz 2'yi beklemeden **Prototip v0.1** Claude tarafından tek seferde yapıldı. Aşağıdaki görevler prototip düzeyinde tamam; Faz 2 tasarım belgeleri prototipe göre geriye dönük yazılacak.
+- [x] F3-01 Proje iskeleti: index.html, src/, data/, assets/ (göreli yollar) — Claude
+- [x] F3-01b PWA temeli: manifest.webmanifest, service-worker.js, ikonlar — Claude (çevrimdışı test GitHub Pages'te yapılacak)
+- [x] F3-02 Oyun durumu (state) ve tur motoru — Claude (`src/engine.js`)
+- [x] F3-03 Kart gösterimi ve seçim UI'ı — Claude (`src/main.js`, `styles/main.css`)
+- [x] F3-04 Seçimlerin etkisi: istatistik, ilişki, bayrak güncelleme — Claude
+- [x] F3-04b Koşullu kart tetikleme (bayrak/eşik/rastgele) — Claude
+- [x] F3-05 Kamuoyu yoklaması göstergesi — Claude
+- [x] F3-06 Seçim gecesi & son ekranı — Claude
+- [x] F3-06b Son seçme mantığı — Claude (18 sonun hepsi)
+- [~] Claude F3-07 Baştan sona oynanış testi — otomatik simülasyon + tarayıcı testi yapıldı; **kullanıcı değerlendirmesi bekleniyor**
 
 ## Faz 4 — İçerik
 - [ ] F4-01 Kart yazım rehberi & şablonu (ton, uzunluk, Play Store uyumu) — (Claude)

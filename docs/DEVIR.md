@@ -17,6 +17,27 @@
 
 ---
 
+### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Prototip v0.1 (kullanıcı talebi: "sağlam bir oynanabilir kopya, görselleri de kendin üret") — F3-01…F3-06b
+**Yapılanlar:**
+- **Oynanabilir prototip:** başlık ekranı → öncül + isim girişi → 48 aylık oyun → kamuoyu yoklamaları (12/24/36. ay) → seçim gecesi animasyonu → son ekranı ("seni buraya getiren kararlar") → sonlar galerisi (kalıcı). Otomatik kayıt / Devam Et.
+- **İçerik:** 7 Perde-1 hikâye kartı, 3 kriz dalı × 5–6 kart (Lama / Peynir / Işıklar), 5 Perde-3 kartı, 30 rutin, 16 absürt kart, 4 uyarı, 7 kriz kartı; **18 sonun hepsi** yazılı ve ulaşılabilir (E1–E8, S1–S4, H1–H4, G1–G2).
+- **Görseller:** 15 karakter portresi (Higgsfield ile 2 portre sayfası üretilip kesildi + moodboard kesimleri), başlık görseli, PWA ikonları. Kaynaklar `assets/KAYNAKLAR.md`'de.
+- **PWA:** manifest + service worker (30 dosya önbellekte).
+- **Denge:** `tools/simulate.mjs`. Son ölçüm: dikkatli oyuncu %~98 kazanıyor (çoğu H2 — dikkatli oyuncu lama vaadini tutmadığı için hep Dal B'ye düşüyor); rastgele oyuncu %~60 kaybediyor, %~20 erken son. Tüm sonlar ulaşılabilir.
+- Tarayıcıda (mobil 375×812) test edildi: tam oyun hatasız bitti, kriz/yoklama/galeri ekranları kontrol edildi, konsol hatası yok.
+**Değişen dosyalar:** index.html, manifest.webmanifest, service-worker.js, styles/main.css, src/*.js, data/*.js, tools/simulate.mjs, assets/portraits/*, assets/art/*, assets/icons/*, assets/KAYNAKLAR.md, README.md, docs/KARARLAR.md, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:**
+- E1 (ayaklanma) ve E2 (darbe) nadir; hazine çöküşü en yaygın erken son. Faz 6'da ince ayar.
+- Galeride kilitli sonların portreleri bulanık ama karakter seçilebiliyor (ipucu niyetine bırakıldı).
+- Ses yok. Kart animasyonları basit. Kaydırma (swipe) yok, dokunma var.
+- `vatandas.webp` portresindeki kâğıtta İngilizce "PETITION" yazısı var.
+**Yapılan varsayımlar:** K-020 (veri JS modülü, JSON değil), K-021 (geçici adlar: "Bir Gün", "Tuhafya Cumhuriyeti"), K-022 (mekanik sayıları) — hepsi **Önerildi**, kullanıcı değerlendirmesi bekleniyor. AGENTS.md §6'daki "`index.html` doğrudan açılabilir" ve "`data/*.json`" maddeleri K-020 onaylanırsa güncellenmeli.
+**Sıradaki adım:** Kullanıcı prototipi oynayıp geri bildirim verir → Claude geri bildirimleri uygular. Gemini: görsel/UI iyileştirmeleri (kart geçiş animasyonları, kaydırma hareketi, başlık ekranı) — `src/main.js` + `styles/main.css`; motor (`src/engine.js`) ve veri dosyalarına dokunmadan önce Claude ile koordine.
+**Öneriler (kapsam dışı fikirler):** Ses efektleri (mühür sesi, tencere senfonisi); son illüstrasyonları; ikinci dönem modu.
+
+---
+
 ### 2026-11-30 — Ajan: Claude
 **Görev(ler):** F1-07 kapanışı
 **Yapılanlar:**

@@ -1,0 +1,210 @@
+// Oyun motoru — DOM'dan bağımsız saf mantık (Node ile simüle edilebilir).
+import { CARDS, WARNINGS, CRISES } from '../data/cards.js';
+
+export const TOTAL_MONTHS = 48;
+export const STAT_KEYS = ['halk', 'hazine', 'duzen', 'itibar'];
+const WARN_AT = 20;
+const WARN_COOLDOWN = 8;
+const ABSURD_CHANCE = 0.2;
+const MONTHLY_WEAR = 1;
+// Halk sabırsızlanır, düzen aşınır: yıpranma bu ikisine daha sık denk gelir
+const WEAR_POOL = ['halk', 'halk', 'halk', 'duzen', 'duzen', 'duzen', 'itibar', 'hazine'];
+const GENERAL_LIMIT = 10;
+export const POLL_MONTHS = [12, 24, 36];
+
+const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
+
+export function newState(name = 'Sayın Lider', rng = Math.random) {
+  return {
+    v: 1,
+    name,
+    month: 1,
+    stats: { halk: 50, hazine: 50, duzen: 50, itibar: 50 },
+    rel: { necla: 50, general: 50, baran: 50, nurten: 50, yildiz: 50, kasirga: 50, prof: 50, isinsan: 50 },
+    counters: { scandal: 0, risk: 0, authority: 0, pamuk: 0, loop: 0 },
+    flags: {},
+    seen: [],
+    crisisUsed: {},
+    warnedAt: {},
+    log: [],
+    current: null,   // { kind, id, key }
+    ending: null,
+    seed: Math.floor(rng() * 1e9),
+  };
+}
+
+const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
+
+// Bir kartın (veya uyarı/kriz kartının) tanımını döndür
+export function resolveCard(cur) {
+  if (!cur) return null;
+  if (cur.kind === 'warning') return { id: 'warn-' + cur.key, kind: 'warning', ...WARNINGS[cur.key] };
+  if (cur.kind === 'crisis') return { id: 'crisis-' + cur.key, kind: 'crisis', ...CRISES[cur.key] };
+  return CARD_BY_ID[cur.id];
+}
+
+// Krizde kurtuluş seçeneği yalnızca bir kez sunulur (adalet kuralı: önce uyarı, sonra tek şans)
+export function visibleChoices(s, card) {
+  if (card.kind !== 'crisis') return card.choices;
+  const key = card.id.replace('crisis-', '');
+  return card.choices.filter(c => !c.rescue || !s.crisisUsed[key]);
+}
+
+function crisisKey(s) {
+  for (const k of STAT_KEYS) if (s.stats[k] <= 0) return k;
+  if (s.rel.general <= GENERAL_LIMIT) return 'general';
+  if (s.counters.scandal >= 4) return 'scandal';
+  if (s.counters.risk >= 3) return 'risk';
+  return null;
+}
+
+function eligible(s, c) {
+  if (s.seen.includes(c.id) && !c.repeat) return false;
+  if (c.from && s.month < c.from) return false;
+  if (c.to && s.month > c.to) return false;
+  if (c.when && !c.when(s)) return false;
+  return true;
+}
+
+function pickWeighted(list, rng) {
+  const total = list.reduce((a, c) => a + (c.weight || 1), 0);
+  let r = rng() * total;
+  for (const c of list) { r -= (c.weight || 1); if (r <= 0) return c; }
+  return list[list.length - 1];
+}
+
+// Perde 2 dalını belirle (Ay 13)
+function assignBranch(s) {
+  if (s.flags.branch) return;
+  if (s.flags.llama === 'kept') s.flags.branch = 'A';
+  else if (s.flags.profListened) s.flags.branch = 'C';
+  else s.flags.branch = 'B';
+}
+
+// Sıradaki kartı seç ve s.current'a yaz. Seçim zamanı geldiyse null döner.
+export function drawNext(s, rng = Math.random) {
+  if (s.ending) return null;
+  if (s.month > TOTAL_MONTHS) { s.current = null; return null; }
+  if (s.month >= 13) assignBranch(s);
+
+  // 1) Kriz
+  const ck = crisisKey(s);
+  if (ck) { s.current = { kind: 'crisis', key: ck }; return s.current; }
+
+  // 2) Uyarı
+  for (const k of STAT_KEYS) {
+    const last = s.warnedAt[k] ?? -99;
+    if (s.stats[k] <= WARN_AT && s.month - last >= WARN_COOLDOWN) {
+      s.warnedAt[k] = s.month;
+      s.current = { kind: 'warning', key: k };
+      return s.current;
+    }
+  }
+
+  // 3) Hikâye kartı (bu ayın)
+  const story = CARDS.find(c => c.kind === 'story' && c.at === s.month && eligible(s, c));
+  if (story) { s.current = { kind: 'card', id: story.id }; return s.current; }
+
+  // 4) Absürt olay (şans + koşullu ağırlıklar)
+  const absurd = CARDS.filter(c => c.kind === 'absurd' && eligible(s, c));
+  if (absurd.length && rng() < ABSURD_CHANCE) {
+    const c = pickWeighted(absurd, rng);
+    s.current = { kind: 'card', id: c.id }; return s.current;
+  }
+
+  // 5) Rutin
+  let routine = CARDS.filter(c => c.kind === 'routine' && eligible(s, c));
+  if (!routine.length) routine = absurd.length ? absurd : CARDS.filter(c => c.kind === 'routine');
+  const c = pickWeighted(routine, rng);
+  s.current = { kind: 'card', id: c.id };
+  return s.current;
+}
+
+// Seçimi uygula. Dönüş: { deltas, res, ending }
+export function applyChoice(s, choiceIndex, rng = Math.random) {
+  const card = resolveCard(s.current);
+  const choice = visibleChoices(s, card)[choiceIndex];
+  const before = { ...s.stats };
+
+  for (const [k, v] of Object.entries(choice.fx || {})) s.stats[k] = clamp(s.stats[k] + v);
+  for (const [k, v] of Object.entries(choice.setStat || {})) s.stats[k] = v;
+  for (const [k, v] of Object.entries(choice.rel || {})) s.rel[k] = clamp((s.rel[k] ?? 50) + v);
+  for (const [k, v] of Object.entries(choice.setRel || {})) s.rel[k] = v;
+  for (const [k, v] of Object.entries(choice.add || {})) s.counters[k] = Math.max(0, (s.counters[k] || 0) + v);
+  for (const [k, v] of Object.entries(choice.setCounter || {})) s.counters[k] = v;
+  Object.assign(s.flags, choice.set || {});
+
+  if (card.kind === 'crisis' && choice.rescue) s.crisisUsed[card.id.replace('crisis-', '')] = true;
+  if (card.kind !== 'warning' && card.kind !== 'crisis') s.seen.push(card.id);
+
+  const deltas = {};
+  for (const k of STAT_KEYS) if (s.stats[k] !== before[k]) deltas[k] = s.stats[k] - before[k];
+
+  s.log.push({ m: s.month, id: card.id, who: card.who, t: choice.t, d: deltas, key: !!choice.key });
+
+  if (choice.end) s.ending = choice.end;
+
+  // Uyarı ve kriz kartları zaman harcamaz; diğerleri bir ay ilerletir.
+  // Zamanın yıpratması: her ay rastgele bir istatistik 1 puan düşer.
+  if (card.kind !== 'warning' && card.kind !== 'crisis') {
+    s.month += 1;
+    const k = WEAR_POOL[Math.floor(rng() * WEAR_POOL.length)];
+    s.stats[k] = clamp(s.stats[k] - MONTHLY_WEAR);
+  }
+  s.current = null;
+
+  return { deltas, res: choice.res || null, ending: s.ending };
+}
+
+// Oy oranı (seçim gecesi ve kamuoyu yoklamaları)
+export function voteShare(s) {
+  const st = s.stats;
+  let v = 0.30 * st.halk + 0.20 * st.hazine + 0.20 * st.duzen + 0.15 * st.itibar + 0.15 * (s.rel.nurten ?? 50);
+  if (s.flags.llama === 'kept') v += 4;
+  if (s.flags.llama === 'broken') v -= 5;
+  if (s.flags.branchWin) v += 4;
+  if (s.flags.munazara === 1) v += 3;
+  if (s.flags.munazara === -1) v -= 4;
+  if (s.flags.munazara === 'rakam') v += st.hazine >= 50 ? 5 : -5;
+  if (s.flags.vaat === 'tatil') v += 2;
+  v -= 2 * s.counters.scandal;
+  v -= Math.max(0, s.counters.authority - 1) * 1.5;
+  // Kasırga en zayıf noktanızı hedef alır
+  const weakest = Math.min(...STAT_KEYS.map(k => st[k]));
+  v -= Math.max(0, 40 - weakest) * 0.25;
+  return clamp(v, 3, 97);
+}
+
+export function pollShare(s, rng = Math.random) {
+  return clamp(voteShare(s) + (rng() * 6 - 3), 3, 97);
+}
+
+// Seçim gecesi sonucu → son id
+export function electionEnding(s) {
+  const v = voteShare(s);
+  if (s.counters.loop >= 1 && Math.abs(v - 50) < 1.5) return { vote: 50, ending: 'G2' };
+  const win = v > 50;
+  if (win && s.flags.branchWin) {
+    if (s.flags.branch === 'A' && s.flags.llama === 'kept') return { vote: v, ending: 'H1' };
+    if (s.flags.branch === 'B') return { vote: v, ending: 'H2' };
+    if (s.flags.branch === 'C') return { vote: v, ending: 'H3' };
+  }
+  if (v >= 60) return { vote: v, ending: 'S1' };
+  if (win) return { vote: v, ending: 'S2' };
+  if (v >= 40) return { vote: v, ending: 'S3' };
+  return { vote: v, ending: 'S4' };
+}
+
+// "Seni buraya getiren kararlar": son ile ilgili en etkili 3 karar
+export function blameDecisions(s, statKey) {
+  const entries = s.log.filter(e => !e.id.startsWith('warn-') && !e.id.startsWith('crisis-'));
+  let ranked;
+  if (statKey) ranked = entries.filter(e => (e.d[statKey] || 0) < 0).sort((a, b) => a.d[statKey] - b.d[statKey]);
+  else ranked = entries.filter(e => e.key).reverse();
+  if (ranked.length < 3) ranked = ranked.concat(entries.filter(e => e.key && !ranked.includes(e)).reverse());
+  return ranked.slice(0, 3).sort((a, b) => a.m - b.m);
+}
+
+export function fill(text, s) {
+  return text.replaceAll('{lider}', s.name);
+}

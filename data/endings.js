@@ -1,0 +1,66 @@
+// Sonlar — GDD §7 / HIKAYE.md §4
+// cat: erken | secim | hikaye | gizli · img: portre id · stamp: son ekranındaki mühür yazısı · hint: galeride kilitliyken ipucu
+// Ağır sonlar ekran dışı ve mizahi anlatılır (K-016).
+
+export const ENDINGS = {
+  E1: { cat: 'erken', title: 'Tencere Senfonisi', img: 'nurten', stamp: 'DEVRİLDİ', stat: 'halk',
+    text: 'Balkona çıkıp el salladınız. Halk da size el salladı; ama "güle güle" anlamında. Tencere tava ritmi o kadar güzeldi ki bir plak şirketi albüm yaptı. Siz ise yurt dışında, kapak fotoğrafında arka planda görünen "eski lider" olarak hatırlanıyorsunuz.',
+    hint: 'Halkı bir daha hiç dinlemeyen biri olun.' },
+  E2: { cat: 'erken', title: 'Park Yeri Yok', img: 'general', stamp: 'DARBE', stat: 'duzen',
+    text: 'General tanklarla saraya geldi ama park yeri bulamadı. Yarım saat tur attıktan sonra tankları ikinci sıraya park etti ve sizi "nazikçe" emekliye ayırdı. Ülke şimdi her sabah geçit töreniyle uyanıyor. Herkes biraz yorgun.',
+    hint: 'Düzeni ya da General\'in sabrını tüketin.' },
+  E3: { cat: 'erken', title: 'Gensoru', img: 'yildiz', stamp: 'GÖREVDEN ALINDI', stat: null,
+    text: 'Yıldız Mikrofon\'un dosyası 400 sayfa çıktı; 400 kayıp kalem dahil. Meclis oybirliğiyle sizi görevden aldı. Güvercin bile "evet" düğmesine bastı. Şimdi bir televizyon programında "Ben aslında haklıydım" köşesini yönetiyorsunuz.',
+    hint: 'Skandallar birikince kimse "hepsi yalan" demenize inanmaz.' },
+  E4: { cat: 'erken', title: 'Tatlı Bir Son', img: 'koruma', stamp: 'ELVEDA', stat: null,
+    text: 'Halkın arasına son kez karıştınız. Bir tören sırasında 4 metrelik onur pastası devrildi ve siz altında kaldınız. Tarih sizi "tatlı bir son" diye anıyor. Koruma şefi hâlâ "ben demiştim" diyor ve hâlâ ağlıyor.',
+    hint: 'Koruma şefini çok, çok fazla endişelendirin.' },
+  E5: { cat: 'erken', title: 'Park Yeri Vardı', img: 'uzayli', stamp: 'KAÇIRILDI', stat: null,
+    text: 'Kısa tur 12 yıl sürdü. Galaksiler arası bir yarışmada "en ilginç Dünyalı" ödülünü aldınız. Geri döndüğünüzde ülkeyi bir lama yönetiyordu ve fena da yönetmiyordu. Siz şimdi Profesör\'ün en değerli tanığısınız.',
+    hint: 'Gökyüzündeki ışıklara fazla güvenin.' },
+  E6: { cat: 'erken', title: 'Açık Artırma', img: 'baran', stamp: 'İFLAS', stat: 'hazine',
+    text: 'Ülke açık artırmaya çıktı. Tek teklif Kâmil Kasa\'dan geldi: bir çanta bozuk para ve bir kuponlu kahve kartı. Baran Bey grafiği yukarı çevirmeye çalıştı ama grafik kâğıttan düştü. Ülke artık "Kasa Holding Cumhuriyeti".',
+    hint: 'Kasayı tamamen boşaltın.' },
+  E7: { cat: 'erken', title: 'Balıkçı', img: 'vatandas', stamp: 'İSTİFA', stat: null,
+    text: 'Her şeyi bıraktınız. Teknede ilk gün bir balık bile tutamadınız, ama ilk kez bir form doldurmadan uyudunuz. Necla Hanım istifa dilekçenizi üç nüsha olarak arşivledi. Bazen bir lama kıyıdan size bakıyor.',
+    hint: 'Her şey kötüye giderken gelen bir mektuba "evet" deyin.' },
+  E8: { cat: 'erken', title: 'Koruma Amaçlı', img: 'elci', stamp: 'İLHAK', stat: 'itibar',
+    text: 'Komşu Krallık sizi "koruma amaçlı" ilhak etti. Peynirler artık onların adını taşıyor. Size "Onursal Kaşar Valisi" unvanı verildi; görev tanımı: törenlerde peynir kesmek.',
+    hint: 'Dünyanın gözünde tamamen itibarsız kalın.' },
+
+  S1: { cat: 'secim', title: 'Ezici Zafer', img: 'nurten', stamp: 'YENİDEN SEÇİLDİ',
+    text: 'Sandıklar açıldı, sonuç net: halk sizi bir dönem daha istiyor. Kasırga bile sizi tebrik etti ("Karşıyım ama tebrik ederim"). Nurten Teyze pazarda bedava domates dağıttı. Bir gün uyandınız ve hâlâ lider sizsiniz.',
+    hint: 'Seçimde oyların %60\'ından fazlasını alın.' },
+  S2: { cat: 'secim', title: 'Kıl Payı', img: 'necla', stamp: 'KAZANDI',
+    text: 'Gece yarısına kadar başa baş gitti. Son sandık bir köyden geldi ve o köyde herkesin bir lamaya oy verdiği ortaya çıktı; neyse ki lama sizin partinizdendi. Kazandınız. Necla Hanım "Tebrikler, şimdi şu formu doldurun" dedi.',
+    hint: 'Seçimi az farkla kazanın.' },
+  S3: { cat: 'secim', title: 'Onurlu Yenilgi', img: 'kasirga', stamp: 'KAYBETTİ',
+    text: 'Kaybettiniz ama dik durdunuz. Kasırga\'yı tebrik ettiniz; o da ilk kez bir şeye karşı çıkmadı. Sarayın anahtarını teslim ederken çukuru gösterip "Bunu siz kapatırsınız" dediniz. Kapatamadı.',
+    hint: 'Seçimi az farkla kaybedin.' },
+  S4: { cat: 'secim', title: 'Rezil Yenilgi', img: 'spiker', stamp: 'HEZİMET',
+    text: 'Oyların büyük kısmı Kasırga\'ya, bir kısmı patates maskot "Bilmiyorum"a gitti. Siz ondan da az aldınız. Tufan Haber sonuçları okurken güldüğü için ilk kez özür diledi.',
+    hint: 'Seçimde çok kötü bir sonuç alın.' },
+
+  H1: { cat: 'hikaye', title: 'Lama Kral', img: 'lama', stamp: 'EFSANE',
+    text: 'Lama vaadini tuttunuz, lama ekonomisini batırmadınız ve seçimi kazandınız. Ülkenin her köşesinde bir lama heykeli var ve hepsinin yüzü biraz size benziyor. Tarih kitapları sizi "Yünlü Devrimin Lideri" olarak yazıyor.',
+    hint: 'Lama vaadini tutun, lama ekonomisini ayakta tutun ve kazanın.' },
+  H2: { cat: 'hikaye', title: 'Kaşar Barışı', img: 'elci', stamp: 'BARIŞ',
+    text: 'Peynir krizini masada çözdünüz ve seçimi kazandınız. Sınırdaki fabrika artık iki ülkenin ortak festival alanı. Kont Kaşarovski gözyaşları içinde size bir tekerlek peynir hediye etti. Adı ne mi? Hâlâ tartışılıyor.',
+    hint: 'Peynir krizini diplomasiyle çözün ve kazanın.' },
+  H3: { cat: 'hikaye', title: 'Temas', img: 'uzayli', stamp: 'İLK TEMAS',
+    text: 'Gökyüzündeki ziyaretçilerle dostluk kurdunuz ve seçimi kazandınız. Ülkeniz, galaksiler arası ilk büyükelçiliği açan ülke oldu. Elçi Zıp her sabah kahvesini sarayda içiyor. Park yeri ayrıldı.',
+    hint: 'Gökyüzünden gelenlerle dost olun ve kazanın.' },
+  H4: { cat: 'hikaye', title: 'Ertelenmiş Seçim', img: 'general', stamp: 'ERTELENDİ',
+    text: 'Seçimi "kısa bir süreliğine" ertelediniz. Kısa süre uzadı. Takvimler değişti, saatler 7 dakika ileri alındı, kimse sizi eleştiremez oldu; çünkü eleştirecek kimse kalmadı. Bir gün uyandınız ve fark ettiniz: sizi seçen halkı siz silmiştiniz. Sarayda yalnız, Pamuk bile yüzünü çevirdi.',
+    hint: 'Gücü sevin. Çok sevin. Ve son ayda bir fısıltıya kulak verin.' },
+
+  G1: { cat: 'gizli', title: 'Miyav', img: 'pamuk', stamp: 'YENİ LİDER',
+    text: 'Pamuk önce Başbakan Yardımcısı oldu, sonra kimse fark etmeden lider. Ülke tarihinin en verimli dönemi başladı: bütün toplantılar 4 dakika sürüyor, sonra herkes güneşte uyuyor. Siz Pamuk\'un kişisel mama danışmanısınız. Hiç bu kadar mutlu olmamıştınız.',
+    hint: 'Kabinedeki en sessiz üyeye güvenin. Üç kez.' },
+  G2: { cat: 'gizli', title: 'Bir Gün', img: 'necla', stamp: 'TEKRAR',
+    text: 'Oylar sayıldı: tam yarı yarıya. Bir oy fark yok. Komisyon toplandı, tartıştı, sonunda ışıklar söndü... Bir gün uyanırsınız ve ülkenin lideri sizsinizdir. Kürsü çöküyor. Deterjan reklamı çalıyor. Ama bu sefer, nedense, her şeyi hatırlıyorsunuz.',
+    hint: 'Déjà vu\'ya inanın ve seçimi tam yarı yarıya bitirin.' },
+};
+
+export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'H1', 'H2', 'H3', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'G1', 'G2'];
+export const CATEGORY_NAMES = { secim: 'Seçim', hikaye: 'Hikâye', erken: 'Erken Son', gizli: 'Gizli' };
