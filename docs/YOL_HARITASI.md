@@ -11,7 +11,7 @@
 - [x] F0-01 Proje klasörü ve ortak kural dosyaları (AGENTS.md, GEMINI.md, CLAUDE.md, .agent/) — Claude
 - [x] F0-02 Dokümantasyon iskeleti (GDD, YOL_HARITASI, KARARLAR, DEVIR, PROMPTLAR) — Claude
 - [x] F0-03 Antigravity'de klasörü aç, kuralların ve iş akışlarının göründüğünü doğrula — Kullanıcı + Gemini
-- [~] Claude F0-04 Git deposu + GitHub reposu + .gitignore + ilk commit — yerel depo ve ilk commit hazır; GitHub repo linki kullanıcıdan bekleniyor
+- [x] F0-04 Git deposu + GitHub reposu (Viscora-Game/One-Day) + .gitignore + ilk commit — Claude
 
 ## Faz 1 — Temel Kararlar
 > Çıktı: KARARLAR.md'de onaylanmış K-003…K-009. GDD'deki `AÇIK` işaretleri kalkar.
@@ -22,7 +22,7 @@
 - [x] F1-05 Son yapısı & oyun sonu koşulları — Claude → GDD §7, K-016 (kesin liste F2-08'de)
 - [x] F1-06 Görev süresi, tur birimi & oturum uzunluğu — Kullanıcı → K-014 (4 yıl, 1 tur = 1 ay)
 - [ ] F1-07 Görsel stil yönü (3 alternatif moodboard, mobil dikey ekran) — (Gemini)
-- [ ] F1-08 Hikâye çerçevesi: seçim çerçevesi (K-015) onayı + `docs/HIKAYE.md` iskeleti (perdeler, ana karakterler) — (Claude)
+- [x] F1-08 Hikâye çerçevesi + `docs/HIKAYE.md` iskeleti (öncül, 8 karakter, 3 perde, 3 kriz dalı, son haritası) — Claude · kullanıcı incelemesi bekliyor
 - [x] F1-09 K-014 ve K-015 onayı — Kullanıcı (K-013 → K-017 PWA/TWA ile değiştirildi)
 
 ## Faz 2 — Tasarım Belgesi (GDD v1)

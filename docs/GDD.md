@@ -21,7 +21,7 @@ AÇIK — *(öneri)* "Kimsenin kazanmasını beklemediği bir seçimi kazandın;
 **(K-015)** Oyun beklenmedik bir seçim zaferiyle başlar → görev süresi boyunca ülke yönetilir → hikâye bir sonraki **seçim gecesinde** biter. Kötü yönetim veya bazı hikâye dalları **erken/alternatif sonlara** götürür.
 
 ## 5. Hikâye Yapısı
-> Detaylı hikâye, karakterler ve son listesi `docs/HIKAYE.md`'de tutulacak (F1-08, F2-07, F2-08).
+> Detaylı hikâye, karakterler ve son haritası: **`docs/HIKAYE.md`** (v0.1 iskelet — F1-08).
 
 *(öneri)* Üç perde:
 1. **Perde 1 — İlk 100 gün:** Göreve alışma, ana karakterlerle tanışma, ilk büyük tercihler (hangi danışmana güveneceksin, hangi vaadi tutacaksın).

@@ -5,7 +5,8 @@
 
 ## 1. Proje Özeti
 - **Proje:** Seçim temalı, hikâye odaklı ülke yönetimi oyunu (çalışma adı: *Seçim Temalı Oyun*)
-- **Hedef:** Önce tarayıcı, sonra native Android / Play Store
+- **Hedef:** Önce PWA (GitHub Pages'te uzun test), sonra TWA ile Play Store; native opsiyonel (K-017)
+- **Repo:** https://github.com/Viscora-Game/One-Day (`main`)
 - **Geliştirme ekibi:** Kullanıcı (proje sahibi, son karar verici) + Gemini Antigravity + Claude
 - **Durum:** Bkz. `docs/DEVIR.md` ve `docs/YOL_HARITASI.md`
 
@@ -79,7 +80,7 @@ Seçim Temalı Oyun/
 │  ├─ YOL_HARITASI.md   ← fazlar & görevler
 │  ├─ KARARLAR.md       ← karar günlüğü
 │  ├─ DEVIR.md          ← oturum devir notları
-│  ├─ HIKAYE.md         ← hikâye, karakterler, sonlar (F1-08 ile oluşturulacak)
+│  ├─ HIKAYE.md         ← hikâye, karakterler, perdeler, son haritası
 │  └─ PROMPTLAR.md      ← prompt kütüphanesi
 ├─ src/                 ← oyun kodu (prototip fazında oluşturulacak)
 ├─ data/                ← JSON oyun verisi

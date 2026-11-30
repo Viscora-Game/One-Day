@@ -18,6 +18,20 @@
 ---
 
 ### 2026-11-30 — Ajan: Claude
+**Görev(ler):** F0-04, F1-08
+**Yapılanlar:**
+- ⚠️ **Proje taşındı:** yeni konum `C:\Users\Acer\OneDrive\Masaüstü\PROJELER\Seçim Temalı Oyun`. Eski Masaüstü klasörü kilitli olduğu için **kopyalandı**; eski klasöre `TASINDI_BURADA_CALISMA.md` uyarısı bırakıldı. **Gemini: yalnızca yeni klasörde çalış.**
+- GitHub remote bağlandı ve push edildi: https://github.com/Viscora-Game/One-Day (`main`).
+- `docs/HIKAYE.md` v0.1: öncül ("Bir gün uyanırsın ve liderin sensin" — şaka parti, lama vaadi), 8 karakter (her biri istatistik + sona bağlı), 3 perde / 48 ay, Perde 2'de 3 kriz dalı (Lama Ekonomisi, Peynir Sınırı, Gökyüzündeki Işıklar), tam son haritası (E1–E8, S1–S4, H1–H4, G1–G2).
+**Değişen dosyalar:** AGENTS.md, docs/HIKAYE.md, docs/GDD.md, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** HIKAYE.md tamamen "öneri"; kullanıcı incelemesi bekliyor. Açık sorular HIKAYE.md §6'da (ülke adı, oyuncu karakteri, kriz dalı sayısı, oyun adı "One Day"?).
+**Yapılan varsayımlar:** Repo adı "One-Day" oyun adı olarak kesinleşmedi; yalnızca G2 gizli sonunda olası bağ olarak not edildi.
+**Sıradaki adım:** F1-07 görsel stil (Gemini) — karakter tablosu artık HIKAYE.md §2'de, moodboard bu karakterlere örnek portre içerebilir. Ardından Faz 2: F2-01 hayali evren (Claude).
+**Öneriler (kapsam dışı fikirler):** —
+
+---
+
+### 2026-11-30 — Ajan: Claude
 **Görev(ler):** F0-04 (devam), F1-05, F1-06, F1-09
 **Yapılanlar:**
 - **K-017:** Önce PWA, Play Store'a TWA ile; native sonra (K-013 Capacitor önerisi değiştirildi). **K-018:** GitHub repo + GitHub Pages test sürümleri + Issues ile geri bildirim; uzun test süreci.
