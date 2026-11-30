@@ -18,6 +18,23 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Prototip v0.2 — kullanıcı talebi: "görsellerden ana menüye, UI'dan HUD'a analiz + iyileştir; TR/EN dil desteği"
+**Yapılanlar:**
+- Analiz belgesi: `docs/ANALIZ_v0.2.md` (yapılanlar ✅ / sonraya kalanlar ⏳).
+- **Dil desteği (K-023):** TR + EN, cihaz diline göre otomatik; başlıkta TR/EN düğmesi + Ayarlar. `src/i18n.js`, `data/i18n/ui.js` (arayüz), `data/i18n/en.js` (tüm kartlar, uyarı/krizler, 18 son, karakterler — eksiksiz, doğrulandı). Kayıt defterine seçenek indeksi (`ci`) eklendi; "sizi buraya getiren kararlar" da çevriliyor.
+- **Yeni ekranlar:** Ayarlar (dil, ses, titreşim, galeriyi sıfırla) · Perde geçişleri (I / II — dal adıyla / III) · Kabine Dosyası (karakter güvenleri, skandal/güvenlik/otoriterlik sayaçları, verilen sözler).
+- **His:** WebAudio sesleri (`src/audio.js`, dosyasız), mobilde titreşim, daktilo efekti, kartın masadan kayarak çıkması, HUD'da önizleme parlaması (masaüstü hover/odak), çubuk parlaması, kriz kırmızı nabzı, başlıkta lamba titremesi + Ken Burns, vinyet ve oda ışığı, yoklama geçmişi, ay adlı takvim.
+- **Görsel:** `vatandas.webp`'deki İngilizce "PETITION" yazısı silindi.
+- **Service worker:** önce ağ, yoksa önbellek (K-024, Önerildi); v0.2.0.
+**Değişen dosyalar:** src/main.js (yeniden yazıldı), src/i18n.js, src/audio.js, src/save.js, src/engine.js (log'a `ci`), data/i18n/*, styles/main.css, service-worker.js, assets/portraits/vatandas.webp, AGENTS.md §5, README.md, docs/ANALIZ_v0.2.md, docs/KARARLAR.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** Kaydırma hareketi, karakter ifadeleri, son illüstrasyonları, müzik yok (⏳). Denge v0.1 ile aynı.
+**Yapılan varsayımlar:** İngilizce karakter adları kelime oyunlarına göre uyarlandı (Necla Paperstack, Gen. Tempest Ironpound, Count Cheddarovski…) — kullanıcı onayı bekliyor.
+**Sıradaki adım:** Kullanıcı v0.2'yi oynayıp geri bildirim verir. GitHub Pages için kullanıcının GitHub girişi gerekiyor. Gemini: yeni metin eklerken AGENTS.md §5'teki iki dil kuralına uy.
+**Öneriler (kapsam dışı fikirler):** Karakter başına 2–3 ifade portresi; son illüstrasyonları; ambiyans müziği (WebAudio ile üretilebilir).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Prototip v0.1 (kullanıcı talebi: "sağlam bir oynanabilir kopya, görselleri de kendin üret") — F3-01…F3-06b
 **Yapılanlar:**
 - **Oynanabilir prototip:** başlık ekranı → öncül + isim girişi → 48 aylık oyun → kamuoyu yoklamaları (12/24/36. ay) → seçim gecesi animasyonu → son ekranı ("seni buraya getiren kararlar") → sonlar galerisi (kalıcı). Otomatik kayıt / Devam Et.

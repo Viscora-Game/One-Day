@@ -1,19 +1,25 @@
-// Arayüz denetleyicisi — ekranlar: başlık, giriş, oyun, yoklama, seçim gecesi, son, galeri
+// Arayüz denetleyicisi — ekranlar: başlık, ayarlar, giriş, perde, oyun, kabine, yoklama, seçim gecesi, son, galeri
 import {
   newState, drawNext, applyChoice, resolveCard, visibleChoices, pollShare,
-  electionEnding, blameDecisions, fill, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
+  electionEnding, blameDecisions, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
 } from './engine.js';
 import { save } from './save.js';
-import { CHARACTERS, STATS } from '../data/characters.js';
-import { ENDINGS, ENDING_ORDER, CATEGORY_NAMES } from '../data/endings.js';
+import { ENDING_ORDER } from '../data/endings.js';
+import {
+  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending,
+} from './i18n.js';
+import { sfx, configure as configureAudio } from './audio.js';
 
 const app = document.getElementById('app');
 let state = null;
+let settings = save.loadSettings();
 
 // ───────── yardımcılar ─────────
-const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (x) => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const portrait = (id) => `./assets/portraits/${id}.webp`;
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const fill = (text) => String(text).replaceAll('{lider}', state ? state.name : t('defaultName'));
+const on = (sel, fn, root = app) => root.querySelector(sel)?.addEventListener('click', (e) => { sfx.tap(); fn(e); });
 
 const ICONS = {
   halk: '<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6H2Zm12 0c0-1.6-.5-3-1.4-4.2A6 6 0 0 1 22 20h-8Z"/>',
@@ -24,92 +30,139 @@ const ICONS = {
 const icon = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 
 function monthLabel(m) {
-  const y = Math.ceil(m / 12), mm = ((m - 1) % 12) + 1;
-  return `Yıl ${y} · Ay ${mm}`;
+  const mm = Math.min(m, TOTAL_MONTHS);
+  return t('monthLabel', { y: Math.ceil(mm / 12), m: t('months')[(mm - 1) % 12] });
 }
+const actOf = (m) => (m <= 12 ? 1 : m <= 36 ? 2 : 3);
 
 function persist() { if (state) save.saveRun(state); }
+function saveSettings() { save.saveSettings(settings); configureAudio(settings); }
+function setAlarm(onOff) { document.body.classList.toggle('alarm', !!onOff); }
 
 // ───────── BAŞLIK EKRANI ─────────
 function showTitle() {
+  setAlarm(false);
   const run = save.loadRun();
   const found = Object.keys(save.loadEndings()).length;
+  const canContinue = run && !run.ending;
   app.innerHTML = `
     <section class="screen title-screen">
       <div class="title-art" style="background-image:url(./assets/art/title.webp)"></div>
-      <div class="title-box">
-        <p class="kicker">Tuhafya Cumhuriyeti · Seçim Gecesi</p>
-        <h1>Bir Gün</h1>
-        <p class="tagline">Bir gün uyanırsın ve ülkenin lideri sensindir.</p>
-        <div class="menu">
-          ${run && !run.ending ? `<button class="btn primary" data-act="continue">Devam Et <small>${monthLabel(Math.min(run.month, TOTAL_MONTHS))}</small></button>` : ''}
-          <button class="btn ${run && !run.ending ? '' : 'primary'}" data-act="new">Yeni Görev Süresi</button>
-          <button class="btn" data-act="gallery">Sonlar Galerisi <small>${found}/${ENDING_ORDER.length}</small></button>
-          <button class="btn ghost" data-act="help">Nasıl oynanır?</button>
+      <div class="lamp-glow"></div>
+      <div class="top-bar">
+        <div class="lang-pill" role="group" aria-label="${t('language')}">
+          ${LANGUAGES.map(l => `<button data-lang="${l.code}" class="${getLang() === l.code ? 'on' : ''}">${l.code.toUpperCase()}</button>`).join('')}
         </div>
-        <p class="version">Prototip v0.1 · Tüm kişi ve yerler hayalidir.</p>
+        <button class="icon-btn" data-act="settings" aria-label="${t('settings')}">⚙</button>
+      </div>
+      <div class="title-box">
+        <p class="kicker">${t('kicker')}</p>
+        <h1>${t('gameTitle')}</h1>
+        <p class="tagline">${t('tagline')}</p>
+        <div class="menu">
+          ${canContinue ? `<button class="btn primary" data-act="continue">${t('continue')} <small>${monthLabel(run.month)}</small></button>` : ''}
+          <button class="btn ${canContinue ? '' : 'primary'}" data-act="new">${t('newGame')}</button>
+          <button class="btn" data-act="gallery">${t('gallery')} <small>${found}/${ENDING_ORDER.length}</small></button>
+          <button class="btn ghost" data-act="help">${t('help')}</button>
+        </div>
+        <p class="version">${t('version')}<br>${t('credits')}</p>
       </div>
     </section>`;
-  app.querySelector('[data-act="continue"]')?.addEventListener('click', () => { state = run; nextTurn(); });
-  app.querySelector('[data-act="new"]').addEventListener('click', showIntro);
-  app.querySelector('[data-act="gallery"]').addEventListener('click', () => showGallery(showTitle));
-  app.querySelector('[data-act="help"]').addEventListener('click', () => showHelp(showTitle));
+  app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { sfx.tap(); changeLang(b.dataset.lang); showTitle(); }));
+  on('[data-act="continue"]', () => { state = migrate(run); nextTurn(); });
+  on('[data-act="new"]', showIntro);
+  on('[data-act="gallery"]', () => showGallery(showTitle));
+  on('[data-act="help"]', () => showHelp(showTitle));
+  on('[data-act="settings"]', () => showSettings(showTitle));
+}
+
+function changeLang(code) {
+  const oldDefault = t('defaultName');
+  setLang(code);
+  if (!settings.name || settings.name === oldDefault) settings.name = null;
+  settings.lang = code;
+  saveSettings();
+}
+
+// Eski kayıtlarla uyumluluk
+function migrate(s) {
+  s.act ??= actOf(s.month);
+  s.polls ??= [];
+  return s;
+}
+
+// ───────── AYARLAR ─────────
+function showSettings(back) {
+  const toggle = (key, label) => `
+    <div class="setting-row"><span>${label}</span>
+      <button class="switch ${settings[key] ? 'on' : ''}" data-toggle="${key}" aria-pressed="${settings[key]}">${settings[key] ? t('on') : t('off')}</button>
+    </div>`;
+  app.innerHTML = `
+    <section class="screen paper settings">
+      <h2>${t('settingsTitle')}</h2>
+      <div class="setting-row"><span>${t('language')}</span>
+        <div class="lang-pill big">${LANGUAGES.map(l => `<button data-lang="${l.code}" class="${getLang() === l.code ? 'on' : ''}">${l.label}</button>`).join('')}</div>
+      </div>
+      ${toggle('sound', t('sound'))}
+      ${toggle('vibration', t('vibration'))}
+      <button class="btn danger" data-act="reset">${t('resetProgress')}</button>
+      <p class="muted" id="msg"></p>
+      <button class="btn primary" data-act="back">${t('back')}</button>
+    </section>`;
+  app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { changeLang(b.dataset.lang); sfx.tap(); showSettings(back); }));
+  app.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+    settings[b.dataset.toggle] = !settings[b.dataset.toggle]; saveSettings(); sfx.tap(); showSettings(back);
+  }));
+  on('[data-act="reset"]', () => {
+    if (confirm(t('resetConfirm'))) { save.resetEndings(); app.querySelector('#msg').textContent = t('resetDone'); }
+  });
+  on('[data-act="back"]', back);
 }
 
 // ───────── NASIL OYNANIR ─────────
 function showHelp(back) {
+  const items = t('helpItems').map(x => x.replace(/\{(halk|hazine|duzen|itibar)\}/g, (_, k) => icon(k)));
   app.innerHTML = `
     <section class="screen paper">
-      <h2>Nasıl oynanır?</h2>
-      <ul class="help">
-        <li>Her ay bir kişi kapınızı çalar ve bir karar ister. Seçeneklerden birine dokunun.</li>
-        <li>Üstteki dört gösterge ülkenin durumudur: ${icon('halk')} Halk, ${icon('hazine')} Hazine, ${icon('duzen')} Düzen, ${icon('itibar')} İtibar.</li>
-        <li>Seçeneklerin altındaki küçük simgeler, o kararın <b>hangi göstergeleri etkileyeceğini</b> söyler. Ne yönde etkileyeceğini söylemez.</li>
-        <li>Bir gösterge sıfıra inerse ülke krize girer. Kurtulmak için <b>tek bir şansınız</b> olur.</li>
-        <li>Kararlarınız unutulmaz: aylar sonra karşınıza geri dönebilir.</li>
-        <li>48 ay sonunda seçim gecesi gelir. Ya da… daha önce bambaşka bir son.</li>
-        <li>18 farklı son var. Hepsini bulabilir misiniz?</li>
-      </ul>
-      <button class="btn primary" data-act="back">Anladım</button>
+      <h2>${t('helpTitle')}</h2>
+      <ul class="help">${items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <button class="btn primary" data-act="back">${t('understood')}</button>
     </section>`;
-  app.querySelector('[data-act="back"]').addEventListener('click', back);
+  on('[data-act="back"]', back);
 }
 
 // ───────── GİRİŞ / ÖNCÜL ─────────
-const INTRO_PAGES = [
-  'Sıradan bir vatandaştınız. Arkadaşlarınızla şaka olsun diye bir parti kurdunuz: <b>Lama Partisi</b>.',
-  'Tek vaadiniz, bir gece yarısı yazılmış bir slogandı: <b>"Her vatandaşa bir lama!"</b>',
-  'Seçim haftasında büyük adaylardan biri canlı yayında yanlışlıkla rakibine oy verdiğini itiraf etti. Diğerinin oy pusulasındaki fotoğrafı bir matbaa hatasıyla patatesle değişti.',
-  'Protesto oyları size aktı. Ve bir gün uyandınız…',
-];
-
 function showIntro() {
-  const settings = save.loadSettings();
+  const pages = t('introPages');
   let page = 0;
   const render = () => {
-    const last = page === INTRO_PAGES.length;
+    const last = page === pages.length;
     app.innerHTML = `
       <section class="screen paper intro">
-        <div class="intro-dots">${INTRO_PAGES.map((_, i) => `<span class="${i <= page ? 'on' : ''}"></span>`).join('')}<span class="${last ? 'on' : ''}"></span></div>
+        <div class="intro-bg" style="background-image:url(./assets/art/title.webp)"></div>
+        <div class="intro-dots">${pages.map((_, i) => `<span class="${i <= page ? 'on' : ''}"></span>`).join('')}<span class="${last ? 'on' : ''}"></span></div>
         ${last ? `
-          <h2>…ve Tuhafya Cumhuriyeti'nin lideri sizsiniz.</h2>
-          <label class="name-field">Size nasıl hitap edilsin?
-            <input id="name" maxlength="24" autocomplete="off" value="${esc(settings.name)}">
+          <h2>${t('introFinal')}</h2>
+          <label class="name-field">${t('nameLabel')}
+            <input id="name" maxlength="24" autocomplete="off" value="${esc(settings.name || t('defaultName'))}">
           </label>
-          <p class="muted">Önünüzde 48 ay var. Ya da kararlarınıza bağlı olarak… daha az.</p>
-          <button class="btn primary" data-act="start">Yemin Et</button>
+          <p class="muted">${t('introNote')}</p>
+          <button class="btn primary" data-act="start">${t('swear')}</button>
         ` : `
-          <p class="intro-text">${INTRO_PAGES[page]}</p>
-          <button class="btn primary" data-act="next">Devam</button>
+          <p class="intro-text">${pages[page]}</p>
+          <button class="btn primary" data-act="next">${t('next')}</button>
         `}
-        <button class="btn ghost small" data-act="skip">${last ? 'Geri' : 'Atla'}</button>
+        <button class="btn ghost small" data-act="skip">${last ? t('back') : t('skip')}</button>
       </section>`;
-    app.querySelector('[data-act="next"]')?.addEventListener('click', () => { page++; render(); });
-    app.querySelector('[data-act="skip"]').addEventListener('click', () => { if (last) showTitle(); else { page = INTRO_PAGES.length; render(); } });
-    app.querySelector('[data-act="start"]')?.addEventListener('click', () => {
-      const name = (app.querySelector('#name').value || '').trim() || 'Sayın Lider';
-      save.saveSettings({ ...settings, name });
+    on('[data-act="next"]', () => { sfx.paper(); page++; render(); });
+    on('[data-act="skip"]', () => { if (last) showTitle(); else { page = pages.length; render(); } });
+    on('[data-act="start"]', () => {
+      const name = (app.querySelector('#name').value || '').trim() || t('defaultName');
+      settings.name = name === t('defaultName') ? null : name;
+      saveSettings();
       state = newState(name);
+      state.act = 0; state.polls = [];
+      sfx.stamp();
       persist();
       nextTurn();
     });
@@ -117,14 +170,34 @@ function showIntro() {
   render();
 }
 
+// ───────── PERDE GEÇİŞİ ─────────
+function showAct(n) {
+  const a = t('acts')[n];
+  const b = state.flags.branch;
+  const title = n === 2 && b ? t('branches')[b] : a.t;
+  const sub = n === 2 && b ? t('branchSub')[b] : a.s;
+  app.innerHTML = `
+    <section class="screen act-screen" data-act-n="${n}">
+      <p class="act-num">${a.n}</p>
+      <h2 class="act-title">${title}</h2>
+      ${n === 2 && b ? `<p class="kicker">${a.t}</p>` : ''}
+      <p class="act-sub">${sub}</p>
+      <button class="btn primary" data-act="cont">${t('cont')}</button>
+    </section>`;
+  sfx.act();
+  on('[data-act="cont"]', () => { state.act = n; persist(); nextTurn(); });
+}
+
 // ───────── OYUN EKRANI ─────────
 function statBar(k, value, delta) {
+  const s = stat(k);
   const low = value <= 20 ? 'low' : '';
+  const flash = delta ? (delta > 0 ? 'flash-up' : 'flash-down') : '';
   const d = delta ? `<span class="delta ${delta > 0 ? 'up' : 'down'}">${delta > 0 ? '▲' : '▼'}</span>` : '';
-  return `<div class="stat ${low}" title="${STATS[k].desc}">
+  return `<div class="stat ${low} ${flash}" data-stat="${k}" title="${s.desc}">
       ${icon(k)}${d}
       <div class="bar"><i style="width:${value}%"></i></div>
-      <span class="stat-name">${STATS[k].name}</span>
+      <span class="stat-name">${s.name}</span>
     </div>`;
 }
 
@@ -132,18 +205,16 @@ function header(deltas = {}) {
   return `<header class="hud">
       <div class="stats">${STAT_KEYS.map(k => statBar(k, state.stats[k], deltas[k])).join('')}</div>
       <div class="hud-row">
-        <span class="month">${monthLabel(Math.min(state.month, TOTAL_MONTHS))}</span>
-        <div class="progress"><i style="width:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></i></div>
-        <button class="icon-btn" data-act="menu" aria-label="Menü">☰</button>
+        <span class="month">${monthLabel(state.month)}</span>
+        <div class="progress" title="${state.month}/${TOTAL_MONTHS}"><i style="width:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></i><b style="left:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></b></div>
+        <button class="icon-btn" data-act="menu" aria-label="Menu">☰</button>
       </div>
     </header>`;
 }
 
-function choiceHints(c) {
-  const keys = new Set([...Object.keys(c.fx || {}), ...Object.keys(c.setStat || {})]);
-  const shown = STAT_KEYS.filter(k => keys.has(k) && ((c.fx || {})[k] !== 0));
-  if (c.end) return '<span class="hint-end">Bu kararın geri dönüşü yok</span>';
-  return shown.map(k => icon(k, 'mini')).join('');
+function affected(c) {
+  const keys = new Set([...Object.keys(c.fx || {}).filter(k => c.fx[k] !== 0), ...Object.keys(c.setStat || {})]);
+  return STAT_KEYS.filter(k => keys.has(k));
 }
 
 function nextTurn() {
@@ -152,61 +223,100 @@ function nextTurn() {
   if (!state.current) drawNext(state);
   persist();
   if (!state.current) return showElection();
+  const act = actOf(state.month);
+  if ((state.act || 0) < act) return showAct(act);
   renderCard();
 }
 
-function renderCard(deltas = {}) {
+let typer = null;
+function typewrite(el, text) {
+  clearInterval(typer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = text; return; }
+  let i = 0;
+  el.textContent = '';
+  el.classList.add('typing');
+  typer = setInterval(() => {
+    i += 2;
+    el.textContent = text.slice(0, i);
+    if (i >= text.length) { clearInterval(typer); el.classList.remove('typing'); }
+  }, 14);
+  el.closest('.card').addEventListener('click', () => { clearInterval(typer); el.textContent = text; el.classList.remove('typing'); }, { once: true });
+}
+
+function renderCard() {
   const card = resolveCard(state.current);
-  const who = CHARACTERS[card.who] || { name: '', title: '' };
+  const who = character(card.who);
   const choices = visibleChoices(state, card);
-  const badge = card.kind === 'crisis' ? '<span class="badge crisis">KRİZ</span>'
-    : card.kind === 'warning' ? '<span class="badge warn">UYARI</span>'
-    : card.kind === 'absurd' ? '<span class="badge absurd">BEKLENMEDİK</span>'
-    : card.kind === 'story' ? '<span class="badge story">HİKÂYE</span>' : '';
+  const kind = card.kind;
+  const badgeKey = { crisis: 'crisis', warning: 'warning', absurd: 'absurd', story: 'story' }[kind];
+  const badge = badgeKey ? `<span class="badge ${badgeKey}">${t('badge')[badgeKey]}</span>` : '';
 
   app.innerHTML = `
     <section class="screen game">
-      ${header(deltas)}
-      <article class="card ${card.kind}" id="card">
+      ${header()}
+      <article class="card ${kind}" id="card">
         <div class="frame"><img src="${portrait(card.who)}" alt="${esc(who.name)}" width="512" height="512"></div>
         <div class="speaker">${badge}<b>${esc(who.name)}</b><span>${esc(who.title)}</span></div>
-        <p class="card-text">${esc(fill(card.text, state))}</p>
+        <p class="card-text" id="text"></p>
       </article>
       <div class="choices">
-        ${choices.map((c, i) => `
-          <button class="choice ${c.end ? 'fatal' : ''}" data-i="${i}">
-            <span class="choice-label">${esc(fill(c.t, state))}</span>
-            <span class="choice-hints">${choiceHints(c)}</span>
-          </button>`).join('')}
+        ${choices.map((c, i) => {
+          const aff = affected(c);
+          return `<button class="choice ${c.end ? 'fatal' : ''}" data-i="${i}" data-aff="${aff.join(' ')}" data-stamp="${t('approved')}">
+            <span class="choice-label">${esc(fill(choiceLabel(card, c)))}</span>
+            <span class="choice-hints">${c.end ? `<span class="hint-end">${t('noReturn')}</span>` : aff.map(k => icon(k, 'mini')).join('')}</span>
+          </button>`;
+        }).join('')}
       </div>
     </section>`;
 
-  app.querySelector('[data-act="menu"]').addEventListener('click', showMenu);
-  app.querySelectorAll('.choice').forEach(btn => btn.addEventListener('click', () => choose(Number(btn.dataset.i), btn), { once: true }));
+  setAlarm(kind === 'crisis');
+  if (kind === 'crisis') sfx.crisis(); else if (kind === 'warning') sfx.warn(); else sfx.paper();
+  typewrite(app.querySelector('#text'), fill(cardText(card)));
+
+  on('[data-act="menu"]', showMenu);
+  app.querySelectorAll('.choice').forEach(btn => {
+    const preview = (onOff) => btn.dataset.aff.split(' ').filter(Boolean).forEach(k => app.querySelector(`.stat[data-stat="${k}"]`)?.classList.toggle('preview', onOff));
+    btn.addEventListener('pointerenter', () => preview(true));
+    btn.addEventListener('pointerleave', () => preview(false));
+    btn.addEventListener('focus', () => preview(true));
+    btn.addEventListener('blur', () => preview(false));
+    btn.addEventListener('click', () => choose(Number(btn.dataset.i), btn, card), { once: true });
+  });
 }
 
-async function choose(i, btn) {
-  app.querySelectorAll('.choice').forEach(b => b.disabled = true);
+async function choose(i, btn, card) {
+  clearInterval(typer);
+  const textEl = app.querySelector('#text');
+  textEl.textContent = fill(cardText(card)); textEl.classList.remove('typing');
+  app.querySelectorAll('.choice').forEach(b => { b.disabled = true; if (b !== btn) b.classList.add('dim'); });
   btn.classList.add('stamped');
+  sfx.stamp();
+  const choice = visibleChoices(state, card)[i];
+  const res = choiceRes(card, choice);
   const prevMonth = state.month;
-  const { deltas, res, ending } = applyChoice(state, i);
+  const { deltas, ending } = applyChoice(state, i);
   persist();
   await wait(380);
 
-  // Göstergeleri güncelle
-  const hud = app.querySelector('.hud');
-  hud.outerHTML = header(deltas);
-  app.querySelector('[data-act="menu"]').addEventListener('click', showMenu);
+  app.querySelector('.hud').outerHTML = header(deltas);
+  on('[data-act="menu"]', showMenu);
+  const vals = Object.values(deltas);
+  if (vals.some(v => v > 0) && !vals.some(v => v < 0)) sfx.up(); else if (vals.some(v => v < 0)) sfx.down();
 
   if (res) {
-    const cardEl = app.querySelector('#card');
+    app.querySelector('#card').insertAdjacentHTML('beforeend', `<p class="result">${esc(fill(res))}</p>`);
     const choicesEl = app.querySelector('.choices');
-    cardEl.insertAdjacentHTML('beforeend', `<p class="result">${esc(fill(res, state))}</p>`);
-    choicesEl.innerHTML = '<button class="btn primary" data-act="cont">Devam</button>';
-    await new Promise(r => choicesEl.querySelector('[data-act="cont"]').addEventListener('click', r, { once: true }));
+    choicesEl.innerHTML = `<button class="btn primary" data-act="cont">${t('cont')}</button>`;
+    await new Promise(r => choicesEl.querySelector('[data-act="cont"]').addEventListener('click', () => { sfx.tap(); r(); }, { once: true }));
   } else {
-    await wait(450);
+    await wait(520);
   }
+
+  // Kart masadan kayarak çıkar
+  app.querySelector('#card')?.classList.add('leave');
+  app.querySelector('.choices')?.classList.add('leave');
+  await wait(260);
 
   if (ending) return showEnding();
   const passedPoll = POLL_MONTHS.find(m => prevMonth === m && state.month > m);
@@ -215,115 +325,159 @@ async function choose(i, btn) {
 }
 
 // ───────── MENÜ ─────────
-function showMenu() {
+function sheet(html) {
   const overlay = document.createElement('div');
   overlay.className = 'overlay';
-  overlay.innerHTML = `
-    <div class="sheet">
-      <h3>Makam Odası</h3>
-      <p class="muted">Oyun otomatik kaydedilir.</p>
-      <button class="btn" data-act="resume">Oyuna Dön</button>
-      <button class="btn" data-act="gallery">Sonlar Galerisi</button>
-      <button class="btn" data-act="help">Nasıl oynanır?</button>
-      <button class="btn ghost" data-act="title">Ana Menü</button>
-    </div>`;
+  overlay.innerHTML = `<div class="sheet">${html}</div>`;
   document.body.appendChild(overlay);
   const close = () => overlay.remove();
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
-  overlay.querySelector('[data-act="resume"]').addEventListener('click', close);
-  overlay.querySelector('[data-act="gallery"]').addEventListener('click', () => { close(); showGallery(() => nextTurn()); });
-  overlay.querySelector('[data-act="help"]').addEventListener('click', () => { close(); showHelp(() => nextTurn()); });
-  overlay.querySelector('[data-act="title"]').addEventListener('click', () => { close(); showTitle(); });
+  return { overlay, close };
+}
+
+function showMenu() {
+  const { overlay, close } = sheet(`
+      <h3>${t('menuTitle')}</h3>
+      <p class="muted">${t('autosave')}</p>
+      <button class="btn primary" data-act="resume">${t('resume')}</button>
+      <button class="btn" data-act="cabinet">${t('cabinet')}</button>
+      <button class="btn" data-act="gallery">${t('gallery')}</button>
+      <button class="btn" data-act="help">${t('help')}</button>
+      <button class="btn" data-act="settings">${t('settings')}</button>
+      <button class="btn ghost" data-act="title">${t('mainMenu')}</button>`);
+  on('[data-act="resume"]', close, overlay);
+  on('[data-act="cabinet"]', () => { close(); showCabinet(); }, overlay);
+  on('[data-act="gallery"]', () => { close(); showGallery(() => renderCard()); }, overlay);
+  on('[data-act="help"]', () => { close(); showHelp(() => renderCard()); }, overlay);
+  on('[data-act="settings"]', () => { close(); showSettings(() => renderCard()); }, overlay);
+  on('[data-act="title"]', () => { close(); showTitle(); }, overlay);
+}
+
+// ───────── KABİNE DOSYASI ─────────
+function showCabinet() {
+  const people = ['necla', 'general', 'baran', 'nurten', 'yildiz', 'prof', 'kasirga'];
+  const dots = (n, max) => Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+  const promises = [];
+  if (state.flags.llama) promises.push(t('llamaPromise')[state.flags.llama]);
+  if (state.flags.branch) promises.push(t('branchNow', { b: t('branches')[state.flags.branch] }));
+  const { overlay, close } = sheet(`
+      <h3>${t('cabinet')}</h3>
+      <h4 class="sub">${t('cabinetTrust')}</h4>
+      <div class="trust-list">
+        ${people.map(id => {
+          const c = character(id); const v = state.rel[id] ?? 50;
+          return `<div class="trust"><img src="${portrait(id)}" alt=""><div><b>${esc(c.name)}</b><div class="bar"><i class="${v <= 25 ? 'bad' : v >= 70 ? 'good' : ''}" style="width:${v}%"></i></div></div></div>`;
+        }).join('')}
+      </div>
+      <h4 class="sub">${t('cabinetFiles')}</h4>
+      <div class="files">
+        <div><span>${t('scandal')}</span><span class="dots">${dots(state.counters.scandal, 4)}</span></div>
+        <div><span>${t('risk')}</span><span class="dots">${dots(state.counters.risk, 3)}</span></div>
+        <div><span>${t('authority')}</span><span class="dots">${dots(state.counters.authority, 3)}</span></div>
+      </div>
+      <h4 class="sub">${t('promises')}</h4>
+      <ul class="promises">${promises.length ? promises.map(p => `<li>${p}</li>`).join('') : `<li class="muted">${t('nothingYet')}</li>`}</ul>
+      <button class="btn primary" data-act="close">${t('resume')}</button>`);
+  on('[data-act="close"]', close, overlay);
 }
 
 // ───────── KAMUOYU YOKLAMASI ─────────
 function showPoll(m) {
+  setAlarm(false);
   const p = pollShare(state);
-  const year = m / 12;
-  const comment = p >= 55 ? 'Pazarda adın iyi anılıyor evladım. Ama şımarma.'
-    : p >= 45 ? 'Yarısı seviyor, yarısı söyleniyor. Benim mahalle gibi.'
-    : 'Valla evladım, pazarda seni anan kalmadı. Anan da anmıyor.';
+  state.polls = state.polls || [];
+  const prev = [...state.polls];
+  state.polls.push({ m, p });
+  persist();
+  const comment = p >= 55 ? t('pollHigh') : p >= 45 ? t('pollMid') : t('pollLow');
   app.innerHTML = `
     <section class="screen paper poll">
-      <p class="kicker">${year}. yıl sonu</p>
-      <h2>Kamuoyu Yoklaması</h2>
+      <p class="kicker">${t('yearEnd', { y: m / 12 })}</p>
+      <h2>${t('pollTitle')}</h2>
       <div class="gauge"><div class="gauge-fill" style="--p:${p}"></div><span class="gauge-num">%${p.toFixed(0)}</span></div>
-      <p class="muted">"Bugün seçim olsa size oy verir miydiniz?" diyenlerin oranı</p>
-      <div class="quote"><img src="${portrait('nurten')}" alt=""><p>${comment}<br><small>— Nurten Teyze</small></p></div>
-      <button class="btn primary" data-act="cont">Göreve Devam</button>
+      <p class="muted">${t('pollQ')}</p>
+      ${prev.length ? `<div class="poll-hist"><span class="muted">${t('pollPrev')}:</span>${prev.map(x => `<b>${t('yearEnd', { y: x.m / 12 })}: %${x.p.toFixed(0)}</b>`).join('')}</div>` : ''}
+      <div class="quote"><img src="${portrait('nurten')}" alt=""><p>${comment}<br><small>— ${esc(character('nurten').name)}</small></p></div>
+      <button class="btn primary" data-act="cont">${t('continueDuty')}</button>
     </section>`;
-  app.querySelector('[data-act="cont"]').addEventListener('click', nextTurn);
+  sfx.chime();
+  on('[data-act="cont"]', nextTurn);
 }
 
 // ───────── SEÇİM GECESİ ─────────
 async function showElection() {
-  const { vote, ending } = electionEnding(state);
+  setAlarm(false);
+  const { vote, ending: endId } = electionEnding(state);
   app.innerHTML = `
     <section class="screen paper election">
-      <p class="kicker">Ay 48 · Seçim Gecesi</p>
-      <h2>Sandıklar açılıyor…</h2>
-      <div class="tv"><img src="${portrait('spiker')}" alt=""><p>Tufan Haber: "Sayın seyirciler, sonuçlar geliyor!"</p></div>
+      <p class="kicker">${t('electionKicker')}</p>
+      <h2>${t('electionTitle')}</h2>
+      <div class="tv"><img src="${portrait('spiker')}" alt=""><p>${esc(character('spiker').name)}: ${t('anchorLine')}</p></div>
       <div class="race">
         <div class="cand"><span>${esc(state.name)}</span><div class="bar big"><i id="v-you" style="width:0%"></i></div><b id="n-you">%0</b></div>
-        <div class="cand"><span>Hikmet Kasırga</span><div class="bar big rival"><i id="v-rival" style="width:0%"></i></div><b id="n-rival">%0</b></div>
+        <div class="cand"><span>${esc(character('kasirga').name)}</span><div class="bar big rival"><i id="v-rival" style="width:0%"></i></div><b id="n-rival">%0</b></div>
       </div>
-      <p class="muted" id="opened">Açılan sandık: %0</p>
-      <button class="btn primary hidden" data-act="cont">Sonucu Gör</button>
+      <p class="muted" id="opened">${t('opened', { p: 0 })}</p>
+      <button class="btn primary hidden" data-act="cont">${t('seeResult')}</button>
     </section>`;
   const steps = 40;
+  sfx.roll(steps);
   for (let i = 1; i <= steps; i++) {
-    const t = i / steps;
-    const noise = (1 - t) * (Math.sin(i * 1.7) * 6);
+    const k = i / steps;
+    const noise = (1 - k) * (Math.sin(i * 1.7) * 6);
     const you = Math.max(0, Math.min(100, vote + noise));
-    const rival = 100 - you;
     app.querySelector('#v-you').style.width = `${you}%`;
-    app.querySelector('#v-rival').style.width = `${rival}%`;
+    app.querySelector('#v-rival').style.width = `${100 - you}%`;
     app.querySelector('#n-you').textContent = `%${you.toFixed(1)}`;
-    app.querySelector('#n-rival').textContent = `%${rival.toFixed(1)}`;
-    app.querySelector('#opened').textContent = `Açılan sandık: %${Math.round(t * 100)}`;
+    app.querySelector('#n-rival').textContent = `%${(100 - you).toFixed(1)}`;
+    app.querySelector('#opened').textContent = t('opened', { p: Math.round(k * 100) });
     await wait(90);
   }
-  state.ending = ending;
+  state.ending = endId;
   state.vote = vote;
   persist();
+  if (vote > 50) sfx.win(); else sfx.lose();
   const btn = app.querySelector('[data-act="cont"]');
   btn.classList.remove('hidden');
-  btn.addEventListener('click', showEnding);
+  btn.addEventListener('click', () => { sfx.tap(); showEnding(); });
 }
 
 // ───────── SON EKRANI ─────────
 function showEnding() {
+  setAlarm(false);
   const id = state.ending;
-  const e = ENDINGS[id];
+  const e = ending(id);
   const isNew = save.unlockEnding(id);
   const blame = blameDecisions(state, e.stat);
   const found = Object.keys(save.loadEndings()).length;
+  const s = state;
   save.clearRun();
   app.innerHTML = `
     <section class="screen paper ending">
-      <p class="kicker">${CATEGORY_NAMES[e.cat]} sonu${isNew ? ' · <span class="new">YENİ!</span>' : ''}</p>
+      <p class="kicker">${t('endingOf', { c: t('categories')[e.cat] })}${isNew ? ` · <span class="new">${t('newBadge')}</span>` : ''}</p>
       <div class="ending-art">
         <img src="${portrait(e.img)}" alt="">
-        <span class="stamp">${e.stamp}</span>
+        <span class="stamp">${esc(e.stamp)}</span>
       </div>
-      <h2>${e.title}</h2>
-      ${state.vote ? `<p class="muted">Oy oranınız: %${state.vote.toFixed(1)}</p>` : ''}
-      <p class="ending-text">${esc(e.text)}</p>
+      <h2>${esc(e.title)}</h2>
+      ${s.vote ? `<p class="muted">${t('yourVote', { v: s.vote.toFixed(1) })}</p>` : ''}
+      <p class="ending-text">${esc(fill(e.text))}</p>
       ${blame.length ? `
         <div class="blame">
-          <h4>${e.cat === 'erken' ? 'Sizi buraya getiren kararlar' : 'Görev sürenizi belirleyen kararlar'}</h4>
-          <ol>${blame.map(b => `<li><span>${monthLabel(b.m)} · ${esc(CHARACTERS[b.who]?.name || '')}</span>"${esc(fill(b.t, state))}"</li>`).join('')}</ol>
+          <h4>${e.cat === 'erken' ? t('blameEarly') : t('blameOther')}</h4>
+          <ol>${blame.map(b => `<li><span>${monthLabel(b.m)} · ${esc(character(b.who).name)}</span>"${esc(fill(logLabel(b)))}"</li>`).join('')}</ol>
         </div>` : ''}
-      <p class="muted">Bulunan sonlar: ${found}/${ENDING_ORDER.length} · Görevde geçen süre: ${Math.min(state.month, TOTAL_MONTHS)} ay</p>
+      <p class="muted">${t('foundServed', { f: found, t: ENDING_ORDER.length, m: Math.min(s.month, TOTAL_MONTHS) })}</p>
       <div class="menu">
-        <button class="btn primary" data-act="new">Yeniden Başla</button>
-        <button class="btn" data-act="gallery">Sonlar Galerisi</button>
-        <button class="btn ghost" data-act="title">Ana Menü</button>
+        <button class="btn primary" data-act="new">${t('restart')}</button>
+        <button class="btn" data-act="gallery">${t('gallery')}</button>
+        <button class="btn ghost" data-act="title">${t('mainMenu')}</button>
       </div>
     </section>`;
-  app.querySelector('[data-act="new"]').addEventListener('click', () => { state = newState(save.loadSettings().name); persist(); nextTurn(); });
-  app.querySelector('[data-act="gallery"]').addEventListener('click', () => showGallery(showTitle));
-  app.querySelector('[data-act="title"]').addEventListener('click', showTitle);
+  if (e.cat === 'erken') sfx.lose(); else sfx.chime();
+  on('[data-act="new"]', () => { state = null; showIntro(); });
+  on('[data-act="gallery"]', () => showGallery(showTitle));
+  on('[data-act="title"]', showTitle);
   state = null;
 }
 
@@ -332,33 +486,36 @@ function showGallery(back) {
   const got = save.loadEndings();
   app.innerHTML = `
     <section class="screen paper gallery">
-      <h2>Sonlar Galerisi</h2>
-      <p class="muted">${Object.keys(got).length} / ${ENDING_ORDER.length} son bulundu</p>
+      <h2>${t('gallery')}</h2>
+      <p class="muted">${t('galleryFound', { f: Object.keys(got).length, t: ENDING_ORDER.length })}</p>
       <div class="grid">
         ${ENDING_ORDER.map(id => {
-          const e = ENDINGS[id];
+          const e = ending(id);
           const open = !!got[id];
           return `<button class="g-item ${open ? 'open' : 'locked'}" data-id="${id}">
               <img src="${portrait(e.img)}" alt="">
-              <span class="g-cat">${CATEGORY_NAMES[e.cat]}</span>
-              <b>${open ? e.title : '???'}</b>
+              <span class="g-cat">${t('categories')[e.cat]}</span>
+              <b>${open ? esc(e.title) : '???'}</b>
             </button>`;
         }).join('')}
       </div>
-      <p class="g-detail muted" id="detail">Bir sona dokunun.</p>
-      <button class="btn primary" data-act="back">Geri</button>
+      <p class="g-detail muted" id="detail">${t('tapEnding')}</p>
+      <button class="btn primary" data-act="back">${t('back')}</button>
     </section>`;
   app.querySelectorAll('.g-item').forEach(b => b.addEventListener('click', () => {
-    const e = ENDINGS[b.dataset.id];
+    sfx.tap();
+    const e = ending(b.dataset.id);
     const open = !!got[b.dataset.id];
     app.querySelector('#detail').innerHTML = open
-      ? `<b>${e.title}</b> — ${esc(e.text)}`
-      : `<b>İpucu:</b> ${esc(e.hint)}`;
+      ? `<b>${esc(e.title)}</b> — ${esc(fill(e.text))}`
+      : `<b>${t('hint')}:</b> ${esc(e.hint)}`;
   }));
-  app.querySelector('[data-act="back"]').addEventListener('click', back);
+  on('[data-act="back"]', back);
 }
 
 // ───────── BAŞLAT ─────────
+setLang(detectLang(settings.lang));
+configureAudio(settings);
 showTitle();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

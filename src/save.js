@@ -25,6 +25,7 @@ export const save = {
     return isNew;
   },
 
-  loadSettings: () => read(SETTINGS_KEY, { name: 'Sayın Lider', tutorialSeen: false }),
+  loadSettings: () => ({ name: null, lang: null, sound: true, vibration: true, ...read(SETTINGS_KEY, {}) }),
   saveSettings: (s) => write(SETTINGS_KEY, s),
+  resetEndings: () => { try { localStorage.removeItem(ENDINGS_KEY); } catch {} },
 };

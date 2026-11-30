@@ -32,6 +32,11 @@ node tools/simulate.mjs 5000 careful   # dikkatli oynayan oyuncu
 ```
 Her sonun ne sıklıkla görüldüğünü ve hiç ulaşılamayan son olup olmadığını raporlar.
 
+## Çeviri doğrulama (yeni kart ekledikten sonra çalıştır)
+```
+node -e "import('./data/i18n/en.js').then(m=>import('./data/cards.js').then(c=>{const miss=c.CARDS.filter(x=>!m.CARDS[x.id]||m.CARDS[x.id].c.length!==x.choices.length).map(x=>x.id);console.log(miss.length?'Eksik/uyumsuz: '+miss:'Tüm kartlar çevrili')}))"
+```
+
 ## Kod yapısı
 - `src/engine.js` — oyun mantığı (DOM'suz, simüle edilebilir)
 - `src/main.js` — ekranlar ve arayüz
@@ -39,3 +44,5 @@ Her sonun ne sıklıkla görüldüğünü ve hiç ulaşılamayan son olup olmad�
 - `data/cards.js` — tüm kartlar (hikâye, rutin, absürt, uyarı, kriz)
 - `data/endings.js` — 18 son
 - `data/characters.js` — karakterler ve istatistikler
+- `data/i18n/ui.js` — arayüz metinleri (TR/EN) · `data/i18n/en.js` — İngilizce içerik
+- `src/i18n.js` — dil algılama ve metin seçimi · `src/audio.js` — WebAudio ses efektleri

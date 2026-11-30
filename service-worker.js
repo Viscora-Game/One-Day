@@ -1,6 +1,6 @@
 // Service worker — çevrimdışı oyun (AGENTS.md §6)
 // Yeni dosya eklenince ASSETS listesini ve VERSION'u güncelle.
-const VERSION = 'oneday-v0.1.0';
+const VERSION = 'oneday-v0.2.0';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,10 @@ const ASSETS = [
   './src/main.js',
   './src/engine.js',
   './src/save.js',
+  './src/i18n.js',
+  './src/audio.js',
+  './data/i18n/ui.js',
+  './data/i18n/en.js',
   './data/cards.js',
   './data/characters.js',
   './data/endings.js',
@@ -46,8 +50,15 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Önce önbellek, yoksa ağ
+// Önce ağ (test sürecinde güncellemeler hemen görünsün), ağ yoksa önbellek
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+  );
 });

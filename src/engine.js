@@ -140,7 +140,7 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
   const deltas = {};
   for (const k of STAT_KEYS) if (s.stats[k] !== before[k]) deltas[k] = s.stats[k] - before[k];
 
-  s.log.push({ m: s.month, id: card.id, who: card.who, t: choice.t, d: deltas, key: !!choice.key });
+  s.log.push({ m: s.month, id: card.id, who: card.who, t: choice.t, ci: card.choices.indexOf(choice), d: deltas, key: !!choice.key });
 
   if (choice.end) s.ending = choice.end;
 

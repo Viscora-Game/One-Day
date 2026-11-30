@@ -50,7 +50,10 @@ Bu dosyaları okumadan kod yazma, tasarım değiştirme.
 - **Kumar benzeri mekanik yok** (loot box, şans çarkı ile ödeme vb.).
 - **Tüm varlıklar özgün veya lisansı uygun** olmalı; kaynakları `assets/KAYNAKLAR.md`'ye yazılır.
 - Tür benzerliği serbesttir, ancak **belirli bir mevcut oyunun adı, karakterleri, görselleri veya birebir sistemi kopyalanmaz.**
-- Oyun içi metin dili: **Türkçe** (ileride çeviri için metinler `data/` altında tutulur).
+- **Oyun dilleri: Türkçe + İngilizce (K-023).** Dil cihaz diline göre otomatik seçilir (`tr*` → Türkçe, diğer → İngilizce), ayarlardan değiştirilebilir.
+  - Türkçe kaynak metin `data/cards.js`, `data/endings.js`, `data/characters.js`'te; İngilizce çeviri `data/i18n/en.js`'te (kart id'sine göre, **seçenek sırası birebir aynı**); arayüz metinleri `data/i18n/ui.js`'te.
+  - **Yeni kart/son/arayüz metni eklerken iki dili birlikte ekle.** Kontrol: README'deki çeviri doğrulama komutu.
+  - Koda sabit (hard-coded) arayüz metni yazma; `t('anahtar')` kullan.
 
 ## 6. Teknik Kurallar
 > Platform: **K-006** (HTML/CSS/JS) + **K-017** (önce PWA, Play Store'a TWA ile; native sonra). Dağıtım: **K-018** (GitHub + GitHub Pages).
