@@ -7,6 +7,7 @@
 - **Proje:** Seçim temalı, hikâye odaklı ülke yönetimi oyunu (çalışma adı: *Seçim Temalı Oyun*)
 - **Hedef:** Önce PWA (GitHub Pages'te uzun test), sonra TWA ile Play Store; native opsiyonel (K-017)
 - **Repo:** https://github.com/Viscora-Game/One-Day (`main`)
+- **Canlı test sürümü:** https://viscora-game.github.io/One-Day/ — `main`'e her push yayına girer, bu yüzden `main` her zaman oynanabilir olmalı
 - **Geliştirme ekibi:** Kullanıcı (proje sahibi, son karar verici) + Gemini Antigravity + Claude
 - **Durum:** Bkz. `docs/DEVIR.md` ve `docs/YOL_HARITASI.md`
 

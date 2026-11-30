@@ -68,7 +68,7 @@
 - [ ] F6-01 Otomatik simülasyon: 1000 oyun, hangi son ne sıklıkla, ulaşılamayan son var mı — (Claude)
 - [ ] F6-02 Hata taraması & kod incelemesi — (Claude)
 - [ ] F6-03 Mobil/farklı ekran testi — (Gemini)
-- [ ] F6-04 GitHub Pages test sürümü + test kullanıcıları (uzun test süreci, Issues ile geri bildirim) — (Kullanıcı)
+- [~] Kullanıcı F6-04 GitHub Pages test sürümü (yayında: https://viscora-game.github.io/One-Day/) + test kullanıcıları (uzun test süreci, Issues ile geri bildirim) — (Kullanıcı)
 - [ ] F6-05 Geri bildirimlere göre düzeltme turları — (Claude + Gemini)
 
 ## Faz 7 — Yayın

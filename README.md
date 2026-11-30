@@ -2,6 +2,9 @@
 
 Hayali bir ülkede geçen, seçim temalı bir tarayıcı oyunu. **Gemini Antigravity** ve **Claude** ortak çalışmasıyla geliştiriliyor.
 
+## ▶ Oyna
+**https://viscora-game.github.io/One-Day/** (GitHub Pages, `main` dalı kökü — her push'ta otomatik güncellenir)
+
 ## Nereden başlamalı?
 - Kurallar: [AGENTS.md](AGENTS.md)
 - Son durum: [docs/DEVIR.md](docs/DEVIR.md)

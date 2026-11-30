@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** F6-04 (GitHub Pages)
+**Yapılanlar:** Kullanıcı Pages'i `main` / kök olarak açtı. Site yayında: **https://viscora-game.github.io/One-Day/** — index, JS modülleri, çeviri dosyaları, service worker, manifest ve portrelerin 200 döndüğü doğrulandı. README ve AGENTS.md'ye canlı adres eklendi.
+**Yarım kalan / bilinen sorunlar:** Claude'un tarayıcı panelinde github.io için site izni yok; canlı sitede oynanış testi kullanıcı tarafından (telefonda) yapılmalı.
+**Sıradaki adım:** Kullanıcı telefonda oynar, geri bildirimleri GitHub Issues'a veya sohbete yazar.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Prototip v0.2 — kullanıcı talebi: "görsellerden ana menüye, UI'dan HUD'a analiz + iyileştir; TR/EN dil desteği"
 **Yapılanlar:**
 - Analiz belgesi: `docs/ANALIZ_v0.2.md` (yapılanlar ✅ / sonraya kalanlar ⏳).
