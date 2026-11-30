@@ -1,7 +1,14 @@
 // Service worker — çevrimdışı oyun (AGENTS.md §6)
 // Yeni dosya eklenince ASSETS listesini ve VERSION'u güncelle.
-const VERSION = 'oneday-v0.2.0';
+const VERSION = 'oneday-v0.2.1';
 const ASSETS = [
+  './assets/icons/apple-touch-icon-180.png',
+  './assets/icons/favicon-32.png',
+  './assets/icons/favicon-48.png',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/maskable-192.png',
+  './assets/icons/maskable-512.png',
   './',
   './index.html',
   './manifest.webmanifest',
@@ -32,10 +39,6 @@ const ASSETS = [
   './assets/portraits/uzayli.webp',
   './assets/portraits/vatandas.webp',
   './assets/portraits/yildiz.webp',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/icons/maskable-192.png',
-  './assets/icons/maskable-512.png',
 ];
 
 self.addEventListener('install', (e) => {

@@ -50,6 +50,7 @@ Bu dosyaları okumadan kod yazma, tasarım değiştirme.
 - Nefret söylemi, ayrımcılık, gerçek seçimlerle ilgili yanıltıcı bilgi yok.
 - **Kumar benzeri mekanik yok** (loot box, şans çarkı ile ödeme vb.).
 - **Tüm varlıklar özgün veya lisansı uygun** olmalı; kaynakları `assets/KAYNAKLAR.md`'ye yazılır.
+- **Görsel üretmeden önce `docs/SANAT_REHBERI.md` okunur** (Stil D sabitleri, ana prompt bloğu, "AI slop" ret listesi, `tools/art_pipeline.py` ile ton eşleme). Uygulama ikonu lamadır (K-025).
 - Tür benzerliği serbesttir, ancak **belirli bir mevcut oyunun adı, karakterleri, görselleri veya birebir sistemi kopyalanmaz.**
 - **Oyun dilleri: Türkçe + İngilizce (K-023).** Dil cihaz diline göre otomatik seçilir (`tr*` → Türkçe, diğer → İngilizce), ayarlardan değiştirilebilir.
   - Türkçe kaynak metin `data/cards.js`, `data/endings.js`, `data/characters.js`'te; İngilizce çeviri `data/i18n/en.js`'te (kart id'sine göre, **seçenek sırası birebir aynı**); arayüz metinleri `data/i18n/ui.js`'te.

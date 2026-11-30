@@ -18,6 +18,18 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Sanat rehberi + lama uygulama ikonu (kullanıcı talebi: "kartlar aynı tonda, AI slop olmasın; lama Play Store ikonu olsun")
+**Yapılanlar:**
+- `docs/SANAT_REHBERI.md`: Stil D sabitleri, ana prompt bloğu, AI slop ret listesi, üretim sonrası hat, ikon dosya tablosu. AGENTS.md §5'ten bağlandı (K-026).
+- `tools/art_pipeline.py`: kırp → 512 → referans portrelere kısmi ton eşleme → vinyet + tuval greni → webp; `--check` ile ton raporu.
+- **Lama ikonu (K-025):** `assets/icons/store/` (Play Store 512, adaptive 432, master 1024) + PWA any/maskable + favicon 32/48 + apple-touch 180. Kuşaktaki yeşil ve yaka rozeti pirince boyandı. 32–192 px okunaklılık testi yapıldı.
+- `lama.webp` ve `general.webp` ton hattından geçirildi. index.html ikon bağlantıları ve service worker (v0.2.1) güncellendi.
+**Yarım kalan / bilinen sorunlar:** Higgsfield ücretsiz planında kredi bitti (GPT Image ücretli plan istiyor) → ikon 403 px kaynaktan büyütüldü; yayın öncesi 1024 px özel üretim önerilir. Play Store "feature graphic" (1024×500) henüz yok.
+**Sıradaki adım:** Oyunlar arası kart hafızası + 30–40 yeni kart (TR+EN). Yeni portre gerekirse SANAT_REHBERI §4–5'e göre.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** F6-04 (GitHub Pages)
 **Yapılanlar:** Kullanıcı Pages'i `main` / kök olarak açtı. Site yayında: **https://viscora-game.github.io/One-Day/** — index, JS modülleri, çeviri dosyaları, service worker, manifest ve portrelerin 200 döndüğü doğrulandı. README ve AGENTS.md'ye canlı adres eklendi.
 **Yarım kalan / bilinen sorunlar:** Claude'un tarayıcı panelinde github.io için site izni yok; canlı sitede oynanış testi kullanıcı tarafından (telefonda) yapılmalı.
