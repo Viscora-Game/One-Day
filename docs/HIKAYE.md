@@ -103,3 +103,17 @@ Her dalın **kendi hikâye sonları** ve **kendi erken son riski** vardır (A �
 2. Oyuncu karakterinin cinsiyeti/adı seçilebilir mi, yoksa nötr "Sayın Lider" mi? (öneri: nötr + isim girme)
 3. Kriz dalları tek mi seçilir, yoksa Perde 2'de iki dal birden açılabilir mi? (öneri: tek ana dal + diğerlerinden sızan yan kartlar)
 4. Oyunun adı *One Day* mı olacak? (repo adı)
+
+---
+
+## 7. ÖNERİ — Perde 2 / Dal D: "Ulusal Maskot Krizi" (v0.5 için, onay bekliyor)
+Tetik (öneri): ulusal maskot seçiminde patates "Bilmiyorum"u kabul eden oyuncu (absürt kart `x-maskot`) → maskot bir halk hareketine dönüşür.
+| Karakter (geçici ad) | Portre id | Rol |
+|---|---|---|
+| Maskot Adam ("Bilmiyorum"un içindeki kişi) | `maskot` | Hareketin isteksiz yüzü |
+| Reklamcı Cem Slogan | `reklamci` | Maskotu ticarileştirmek ister |
+| Sendika Başkanı Hatice Çuval | `ciftci` | Patates çiftçileri; maskotun gerçek sahibi olduğunu iddia eder |
+| Maskot Kurulu Başkanı Saadet Rozet | `kurul` | Kurallara takıntılı, seçimi iptal etmek ister |
+| Mahalleden Defne (11) | `cocuk` | Maskotu çizen çocuk; telif hakkı ister |
+| Güvercin Milletvekili | `guvercin` | Meclise giren güvercin (x-guvercin) geri döner, rakip maskot olur |
+Portre sayfası promptu: `docs/PROMPTLAR.md` §8.

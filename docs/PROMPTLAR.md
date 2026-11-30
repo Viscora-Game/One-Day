@@ -59,3 +59,46 @@ Bulguları önem sırasıyla listele; düzeltmeleri kullanıcı onayıyla yap.
 ```
 /oturum-bitir
 ```
+
+## 8. Gemini — 4. Dal portre sayfası (F5-02b)
+**Ekle (referans görseller):** `assets/moodboard/ornek-portre-sayfasi.png` (düzen + stil), `assets/portraits/nurten.webp`, `assets/portraits/baran.webp`
+
+**Gemini'ye verilecek görev:**
+```
+Önce AGENTS.md ve docs/SANAT_REHBERI.md'yi oku. Görev: F5-02b — 4. kriz dalı için 6 karakterlik portre sayfası.
+Ekteki referans görsellerin stilini ve düzenini birebir koru. Aşağıdaki görsel promptunu kullan.
+Çıktıyı kırpmadan assets/raw/dal-d-sayfa-1.png olarak kaydet (en az 1200 px genişlik).
+SANAT_REHBERI §3 "AI slop" listesine göre kendin kontrol et; bir madde bile tutuyorsa yeniden üret (en fazla 3 deneme, en iyisini kaydet).
+Kesme, ton eşleme ve oyuna ekleme işini Claude yapacak — sen sadece ham sayfayı kaydet.
+assets/KAYNAKLAR.md'ye bir satır ekle, YOL_HARITASI'nda F5-02b'yi [x] yap ve DEVIR.md'ye not düş.
+```
+
+**Görsel promptu (İngilizce — modele olduğu gibi ver):**
+```
+A character portrait sheet in exactly the same style and layout as the attached reference sheet:
+a precise 3 columns by 2 rows grid of six separate, equal-sized square portrait panels separated by
+thin straight solid black gutters. No text, no labels, no numbers anywhere.
+
+Every panel: semi-realistic digital oil painting with visible confident brushstrokes and subtle canvas
+texture; formal head-and-shoulders state portrait, subject centered, face in the upper third; single warm
+brass desk-lamp light from the LEFT, right side in soft shadow; plain dark charcoal background (#121417),
+at most one brass floor lamp; palette limited to charcoal, aged brass #C8A24A, burgundy #8B2635,
+sage green #4E6E58 and ivory. Deadpan satire: the painting is serious, the subject is slightly absurd.
+Each character has exactly ONE signature absurd detail and ONE clear expression.
+
+Panel 1 (top left): a tired middle-aged man wearing a giant brown potato mascot costume, only his face
+visible through the hole, completely serious dignified expression.
+Panel 2 (top middle): a flamboyant advertising executive with a silk scarf and sunglasses pushed up on his
+head, holding a tiny potato-shaped trophy, over-confident smile.
+Panel 3 (top right): a sturdy potato farmers' union leader, a strong woman in her fifties with a headscarf
+and a burlap sack over her shoulder, stern determined look.
+Panel 4 (bottom left): an elderly woman, head of the National Mascot Committee, wearing an enormous
+ceremonial rosette, peering suspiciously through half-moon glasses.
+Panel 5 (bottom middle): a clever 11-year-old girl from the neighbourhood with a crayon drawing of a potato,
+proud and slightly smug expression, school uniform cardigan.
+Panel 6 (bottom right): a grey city pigeon standing upright like a statesman, wearing a tiny burgundy
+parliamentary badge on its chest, solemn expression.
+
+All characters are fictional and must not resemble any real person. No flags, no real insignia,
+no logos, no readable text, no lens flare, no glow halo, no busy background, no plastic-looking skin.
+```
