@@ -23,6 +23,11 @@
 **Düzeltme (o repoda, kullanıcının işi/onayı):** ikinci intent-filter'ı silip yalnızca `pathPrefix` olanı bırakmak → yeni AAB derleyip Play'e yüklemek (imza anahtarı kullanıcıda). Maze of Fear manifestinde host'u sahiplenen filtre görülmedi; `com.viscoragame.app` (Viscora) Android projesi repoda yok, kontrol edilemedi.
 **İkincil sorun:** `viscora/sw.js`, `esle-gitsin-3d/sw.js`, `Maze-of-Fear/sw.js` `activate`'te kendi önbellekleri dışındaki **tüm** önbellekleri siliyor (One-Day'inkini de); `viscora/index.html`'de tüm önbellekleri temizleyen bir kod var. Öneri: her biri yalnızca kendi önekli önbelleklerini silsin (One-Day'deki K-037 gibi). Kök kapsamlı (`/`) SW bulunmadı; `Word-World-`'de SW kaydı görülmedi.
 **One-Day için:** F7-04'e not eklendi — TWA intent-filter yalnızca `/One-Day/` yoluyla.
+**Uygulanan düzeltmeler (kullanıcı onayıyla, 2026-12-02; diğer repoların YEREL kopyalarında, commit'lenmedi, push edilmedi):**
+- `PROJELER/Eşleme Oyunu/twa_project/app/src/main/AndroidManifest.xml`: host'un tamamını sahiplenen ikinci intent-filter kaldırıldı (yerine açıklama yorumu). Etkisi için yeni AAB derlenip Play'e yüklenmeli (versionCode artırılmalı). `bubblewrap update` çalıştırılırsa manifest yeniden üretilip filtre geri gelebilir — sonra kontrol edilmeli.
+- `PROJELER/Eşleme Oyunu/sw.js`: `activate` yalnızca `esle-gitsin-3d-` önekli önbellekleri siler.
+- `PROJELER/Maze of Fear/sw.js` (kullanıcının commit'lenmemiş v1049 değişikliklerinin üzerine): yalnızca `maze-of-fear-` önekli önbellekleri siler.
+- VISCORA'ya dokunulmadı: `viscoragame.com` (farklı köken) üzerinde çalışıyor, One-Day'i etkileyemez. `com.viscoragame.app` Android projesinin intent-filter'ı repoda olmadığı için kontrol edilemedi.
 
 ---
 
