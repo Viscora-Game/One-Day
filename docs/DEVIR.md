@@ -17,6 +17,16 @@
 
 ---
 
+### 2026-12-01 — Ajan: Claude — ⏭ SIRADAKİ İŞ (kullanıcı isteği, henüz başlanmadı)
+**Kullanıcı geri bildirimi:** "Seçim gecesinde hep Hikmet Kasırga ile kapışıyoruz; oyunun başındaki ilk seçim gecesi/giriş diyalogları da hep aynı."
+**Yapılacaklar:**
+1. **Seçimdeki rakip değişken olsun:** Kasırga'ya ek 2–3 rakip aday (mevcut karakterlerden veya yeni; örn. Kâmil Kasa, General, Nurten'in adaylığıyla çakışmadan). Rakip, oyun içi olaylara göre belirlensin (ör. Kasırga ile koalisyon yapıldıysa başka biri; General güveni çok yüksek/düşükse General; iş insanı ilişkisi yüksekse Kâmil Kasa). Seçim gecesi ekranı (`src/main.js` `showElection`), 40. ay kampanya kartı (`kasirga-start`), münazara kartı (`munazara`) ve S3/S4 son metinleri rakibe göre uyarlanmalı (TR+EN).
+2. **Seçim gecesi diyalogları çeşitlensin:** Tufan Haber'in açılış cümlesi ve sayım sırasındaki yorumlar için birden fazla versiyon (`data/dialogue.js` yaklaşımı gibi).
+3. **Oyun başı (giriş) çeşitlensin:** `introPages` (ui.js) her oyunda aynı → rakiplerin nasıl çöktüğüne dair 3–4 farklı absürt versiyon; ilk kart `yemin` için 2–3 varyant (kürsü çöktü / mikrofon / yanlış marş).
+**Kurallar:** her metin TR+EN, `node tools/test.mjs` geçmeli, tarayıcı testleri **ayrı sekmede** (kullanıcının oyununa dokunma).
+
+---
+
 ### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Diyalog çeşitliliği (kullanıcı geri bildirimi: "yıl sonu anketinde Nurten hep aynı şeyi söylüyor")
 **Yapılanlar:** `data/dialogue.js`: 22 yoklama yorumu, 9 konuşmacı (Nurten, Yıldız, Kasırga, Tufan, Necla, Baran, General, Kuzgun, Lama), oy bandı (yüksek/orta/düşük) + gidişat (yükseliş/düşüş) + koşul (lama sözü, skandal). Aynı oyunda satır ve konuşmacı tekrar etmez (`state.pollLines`). Uyarı kartları her gösterge için 3 versiyon (`WARNINGS[k]` dizi, `s.warnVariant` ile ardışık tekrar yok). EN: `POLL`, `warn-<k>-2/3`. Ölçüm: oyun içi tekrar 0/2000, ardışık oyunda aynı yorum %17. Test: yoklama çeviri/konuşmacı kontrolü eklendi (13 test).
