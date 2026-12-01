@@ -485,6 +485,32 @@ export const CARDS = [
   { id: 'k-lama-rapor', kind: 'absurd', from: 22, weight: 3, when: s => s.flags.lamaDanisman, who: 'lama',
     text: 'Danışman lama ilk resmî raporunu sundu. Rapor tek kelime: "Saman." Kabine çok etkilendi.',
     choices: [{ t: 'Raporu uygula', fx: { halk: 5, hazine: -4 } }, { t: 'Teşekkürler, sıradaki rapor', fx: { duzen: 2 } }] },
+
+  // ───────────── PARTİ 4 — YENİ KARAKTERLER (v0.7) ─────────────
+  { id: 'r4-denetim', kind: 'routine', weight: 2, when: s => s.counters.scandal >= 1, who: 'karga',
+    text: 'Hesapları denetledik. 400 kalem, bir altın tuvalet ve "Diğer" etiketli bir kasa buldum. Raporu yayımlayayım mı?',
+    choices: [{ t: 'Yayımla, şeffaf olalım', fx: { itibar: 6, halk: 3, duzen: -3 }, add: { scandal: -1 }, rel: { yildiz: 5 } }, { t: 'Raporu kanatlarının altına sakla', fx: { duzen: 2 }, add: { scandal: 1 }, rel: { yildiz: -5 } }] },
+  { id: 'r4-atas', kind: 'routine', who: 'karga', text: 'Bakanlıkların yarısı aynı ataşı üç kez satın almış. Ataş tasarrufu genelgesi yayımlayalım mı?',
+    choices: [{ t: 'Genelgeyi yayımla', fx: { hazine: 6, duzen: -2 } }, { t: 'Ataş kültürdür', fx: { halk: 2, hazine: -1 } }] },
+  { id: 'r4-grip', kind: 'routine', who: 'zebra', text: 'Grip mevsimi geliyor. Aşı kampanyası mı yapalım, yoksa "bol çay için" bildirisi mi?',
+    choices: [{ t: 'Aşı kampanyası', fx: { hazine: -8, halk: 6, itibar: 2 } }, { t: '"Bol çay için"', fx: { halk: -4, hazine: 2 } }] },
+  { id: 'r4-bekleme', kind: 'routine', who: 'zebra', text: 'Hastanelerde bekleme süresi 6 saat. Bekleme salonlarına koltuk yerine yatak koyalım mı?',
+    choices: [{ t: 'Yeni doktor kadrosu aç', fx: { hazine: -9, halk: 7 } }, { t: 'Yatak koyun', fx: { halk: 2, duzen: -2 }, res: 'Hastalar bekleme salonunda o kadar rahat ki muayeneye girmek istemiyorlar.' }] },
+  { id: 'r4-havayolu', kind: 'routine', who: 'rakun', text: 'Ulusal havayolu batmak üzere. Tek uçağımız var ve onu da ben uçuruyorum. Özelleştirelim mi?',
+    choices: [{ t: 'Özelleştir', fx: { hazine: 10, itibar: -3, halk: -3 } }, { t: 'Devlet desteği ver', fx: { hazine: -8, itibar: 4 } }] },
+  { id: 'r4-sut', kind: 'routine', who: 'manda', text: 'Süt fiyatları yerlerde. Hayvancılar sarayın önüne 300 manda getirdi; bahçeyi yiyorlar.',
+    choices: [{ t: 'Süt alım garantisi ver', fx: { hazine: -9, halk: 6 } }, { t: 'Mandaları geri gönder', fx: { halk: -5, duzen: 3 } }] },
+  { id: 'r4-mera', kind: 'routine', who: 'manda', text: 'Lamalar meralarımızı işgal etti! Ya lamalar gider ya biz gideriz.',
+    when: s => s.flags.llama === 'kept' || s.flags.llama === 'late',
+    choices: [{ t: 'Meraları paylaştır', fx: { duzen: 4, halk: 2, hazine: -3 } }, { t: 'Lamalar önceliklidir', fx: { halk: -6 }, rel: { nurten: 5 } }] },
+  { id: 'x4-rota', kind: 'absurd', who: 'rakun', text: 'Uçağı yanlışlıkla Krallık\'a indirdim. Yolcular peynir alıp döndü; çok memnunlar.',
+    choices: [{ t: 'Yeni hat aç: Peynir Ekspresi', fx: { itibar: 5, hazine: 3 } }, { t: 'Pilotu uyar', fx: { duzen: 2, halk: -2 } }] },
+  { id: 'r4-mufettis', kind: 'routine', when: s => s.flags.branch === 'B', from: 15, who: 'fare',
+    text: 'Krallık adına geldim. Peynirlerinizi "delik sayısı" açısından denetleyeceğim. Lütfen peynirleri sıraya dizin.',
+    choices: [{ t: 'Müfettişi ağırla', fx: { itibar: 6, hazine: -3 } }, { t: 'Peynirlerimiz deliklerini kimseye göstermez', fx: { itibar: -6, halk: 4 } }] },
+  { id: 'r4-yumru', kind: 'routine', when: s => s.flags.branch === 'D', from: 15, who: 'patates',
+    text: 'Ben gerçek bir patatesim. Yani yüzüm öyle. O maskot kostüm giyiyor; ben doğuştan böyleyim. Asıl maskot ben olmalıyım!',
+    choices: [{ t: 'Onu maskot yardımcısı yap', fx: { halk: 5, itibar: -2 } }, { t: 'Kostümlü maskot kalsın', fx: { halk: -2, duzen: 2 } }] },
 ];
 
 // ───────────── UYARI KARTLARI (istatistik ≤ 20) ─────────────

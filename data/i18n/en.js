@@ -23,6 +23,12 @@ export const CHARACTERS = {
   kurul:    { name: 'Saadet Rosette',        title: 'Chair of the Mascot Committee' },
   cocuk:    { name: 'Defne',                 title: 'From the neighbourhood, age 11' },
   guvercin: { name: 'The Pigeon MP',         title: 'Coo' },
+  fare:     { name: 'Monsieur Nibbles',      title: 'Royal Cheese Inspector' },
+  patates:  { name: 'Ziya Lumpy',            title: 'Potato Grower' },
+  karga:    { name: 'Chief Auditor Raven',   title: 'Court of Accounts' },
+  zebra:    { name: 'Dr. Stripes',           title: 'Minister of Health' },
+  rakun:    { name: 'Captain Raccoon',       title: 'Oddavia Airlines' },
+  manda:    { name: 'Rıza Buffalo',          title: 'Livestock Breeders\' Union' },
 };
 
 export const STATS = {
@@ -250,6 +256,18 @@ export const CARDS = {
   'k-nurten-aday': { text: 'That\'s enough, dear. I\'m running for office. From the market stall to the palace!', c: [['Apologise, go to the market', 'Auntie Nurten handed you a tomato. You\'ve made up; probably.'], 'Good luck, Auntie Nurten'] },
   'k-kasirga-dost': { text: 'A confession: I\'m not as against you as I used to be. If the election is neck and neck… we could work together.', c: ['The door is open', 'There\'s no friendship in politics'] },
   'k-lama-rapor': { text: 'The llama advisor has submitted its first official report. One word: "Hay." The cabinet was deeply impressed.', c: ['Implement the report', 'Thank you, next report'] },
+
+  // ── BATCH 4 — NEW CHARACTERS (v0.7) ──
+  'r4-denetim': { text: 'We audited the books. I found 400 pens, a golden toilet and a safe labelled "Other". Shall I publish the report?', c: ['Publish it, let\'s be transparent', 'Hide the report under your wing'] },
+  'r4-atas': { text: 'Half the ministries bought the same paperclip three times. Shall we issue a paperclip-saving circular?', c: ['Issue the circular', 'Paperclips are culture'] },
+  'r4-grip': { text: 'Flu season is coming. A vaccination campaign, or a "drink plenty of tea" notice?', c: ['Vaccination campaign', '"Drink plenty of tea"'] },
+  'r4-bekleme': { text: 'Hospital waiting times are 6 hours. Shall we replace the waiting-room chairs with beds?', c: ['Hire new doctors', ['Put in beds', 'Patients are so comfy in the waiting room they don\'t want to see the doctor.']] },
+  'r4-havayolu': { text: 'The national airline is about to go under. We have one plane and I fly it. Shall we privatise?', c: ['Privatise', 'State support'] },
+  'r4-sut': { text: 'Milk prices have collapsed. Breeders brought 300 buffalo to the palace; they\'re eating the garden.', c: ['Guarantee milk purchases', 'Send the buffalo home'] },
+  'r4-mera': { text: 'The llamas have invaded our pastures! Either the llamas go or we do.', c: ['Share the pastures', 'Llamas come first'] },
+  'x4-rota': { text: 'I accidentally landed the plane in the Kingdom. The passengers bought cheese and came back; they\'re delighted.', c: ['Open a new route: the Cheese Express', 'Warn the pilot'] },
+  'r4-mufettis': { text: 'I come on behalf of the Kingdom. I shall inspect your cheeses for "hole count". Please line them up.', c: ['Welcome the inspector', 'Our cheeses show their holes to no one'] },
+  'r4-yumru': { text: 'I am a real potato. Well, my face is. That mascot wears a costume; I was born this way. I should be the real mascot!', c: ['Make him deputy mascot', 'Keep the costumed mascot'] },
   // ── WARNINGS ──
   'warn-halk':   { text: 'Dear, nobody mentions your name at the market any more. The pots and pans are talking. Be careful.', c: ['Hand out a bonus', 'I hear you, Auntie Nurten'] },
   'warn-hazine': { text: 'The treasury is at a critical level. There\'s a ballpoint pen and a coin for heads-or-tails left in the safe.', c: ['Emergency austerity package', 'We\'ll find a way'] },

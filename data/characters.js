@@ -23,6 +23,13 @@ export const CHARACTERS = {
   kurul:    { name: 'Saadet Rozet',          title: 'Maskot Kurulu Başkanı' },
   cocuk:    { name: 'Defne',                 title: 'Mahalleden, 11 yaşında' },
   guvercin: { name: 'Güvercin Milletvekili', title: 'Gruu' },
+  // Parti 4 — kullanıcının portre arşivinden (assets/raw/arsiv)
+  fare:     { name: 'Mösyö Kemirgen',        title: 'Krallık Peynir Müfettişi' },
+  patates:  { name: 'Ziya Yumru',            title: 'Patates Üreticisi' },
+  karga:    { name: 'Başdenetçi Kuzgun',     title: 'Sayıştay' },
+  zebra:    { name: 'Dr. Çizgili',           title: 'Sağlık Bakanı' },
+  rakun:    { name: 'Kaptan Rakun',          title: 'Tuhafya Havayolları' },
+  manda:    { name: 'Rıza Manda',            title: 'Hayvancılar Birliği' },
 };
 
 export const STATS = {

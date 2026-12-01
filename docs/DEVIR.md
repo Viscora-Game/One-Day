@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Parti 4 — kullanıcının portre arşivinden yeni karakterler (v0.7)
+**Yapılanlar:** 8 sayfa / 48 portre değerlendirildi → `docs/GORSEL_ARSIV.md` (eklenen / yedek / kullanılamaz + nedenleri). 6 yeni karakter (fare, patates, karga, zebra, rakun, manda) + 10 kart TR/EN (Sayıştay denetimi, sağlık, havayolu, hayvancılar, Peynir dalında Krallık müfettişi, Maskot dalında "gerçek patates"). `tools/crop_sheet.py`: ızgara sayfasını otomatik keser. Toplam **161 kart**.
+**Önemli:** Arşivde gerçek bir kişiye benzeyen portre, gerçek markalar ve ulusal/dinî stereotipler var — bunlar kesinlikle kullanılmaz (GORSEL_ARSIV.md).
+**Sıradaki adım:** Adım 6 — ilk oyun ipuçları, kaydırma, yazı boyutu, 5 yeni son.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** F5-02b — Dal D portre güncellemesi (kullanıcının 3. sayfası)
 **Yapılanlar:** `assets/raw/dal-d-sayfa-3.webp`'den **maskot, Hatice (çiftçi), Defne** yeni portreleri alındı (kullanıcı seçti). Hatice artık Nurten'den farklı → **ikiz şakası kaldırıldı**; Defne gerçekten 11 yaşında → **çocuk karakter geri geldi** (kart metinleri ve unvanlar TR/EN eski haline). Güvercin (3. sayfada askeri üniforma) ve kurul (rozette bozuk yazı) 1. sayfadan kaldı. Takım elbiseli boğa `assets/raw/boga-arsiv.png` olarak arşivlendi (HIKAYE.md §7 notu).
 
