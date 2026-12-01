@@ -60,7 +60,7 @@
 ## Faz 5 — Görsel & UI Cilası
 - [ ] F5-01 Stil rehberi (renk, font, ikon) — (Gemini)
 - [ ] F5-02 Karakter portreleri & hayali ülke amblemleri — (Gemini)
-- [ ] F5-02b 4. kriz dalı portre sayfası (6 karakter, ham) → `assets/raw/dal-d-sayfa-1.png` — (Gemini) · prompt: PROMPTLAR.md §8 · sonra kesme/ton eşleme (Claude)
+- [~] Gemini F5-02b 4. kriz dalı portre sayfası (6 karakter, ham) → `assets/raw/dal-d-sayfa-1.png` — prompt: PROMPTLAR.md §8 · sonra kesme/ton eşleme (Claude)
 - [ ] F5-03 Son illüstrasyonları & arka planlar — (Gemini)
 - [ ] F5-04 Animasyonlar & geçişler — (Gemini)
 - [ ] F5-05 Ses & müzik (opsiyonel) — (Gemini)

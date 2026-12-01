@@ -1,0 +1,129 @@
+// Otomatik testler — commit öncesi çalıştır: node tools/test.mjs   (hızlı mod: --quick)
+// Bağımlılık yok. Hata varsa çıkış kodu 1.
+import { existsSync, readFileSync } from 'node:fs';
+import { CARDS, WARNINGS, CRISES } from '../data/cards.js';
+import { ENDINGS, ENDING_ORDER } from '../data/endings.js';
+import { CHARACTERS, STATS } from '../data/characters.js';
+import * as EN from '../data/i18n/en.js';
+import { UI } from '../data/i18n/ui.js';
+import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS } from '../src/engine.js';
+
+const quick = process.argv.includes('--quick');
+let failed = 0, warned = 0, passed = 0;
+const fail = (msg) => { failed++; console.log('  ✗ ' + msg); };
+const warn = (msg) => { warned++; console.log('  ! ' + msg); };
+function check(name, fn) {
+  const before = failed;
+  try { fn(); } catch (e) { fail(`${name}: ${e.message}`); }
+  if (failed === before) { passed++; console.log('  ✓ ' + name); }
+}
+
+const REL_KEYS = new Set(['necla', 'general', 'baran', 'nurten', 'yildiz', 'kasirga', 'prof', 'isinsan']);
+const COUNTER_KEYS = new Set(['scandal', 'risk', 'authority', 'pamuk', 'loop']);
+const ALL = [...CARDS,
+  ...Object.entries(WARNINGS).map(([k, w]) => ({ id: 'warn-' + k, ...w })),
+  ...Object.entries(CRISES).map(([k, c]) => ({ id: 'crisis-' + k, ...c }))];
+
+console.log('\nVeri bütünlüğü');
+check('kart id\'leri benzersiz', () => {
+  const ids = CARDS.map(c => c.id); const d = ids.filter((x, i) => ids.indexOf(x) !== i);
+  if (d.length) throw new Error('tekrar: ' + d.join(', '));
+});
+check('her kartın konuşmacısı tanımlı ve portresi var', () => {
+  for (const c of ALL) {
+    if (!CHARACTERS[c.who]) fail(`${c.id}: bilinmeyen konuşmacı "${c.who}"`);
+    else if (!existsSync(`assets/portraits/${c.who}.webp`) && !c.placeholder) fail(`${c.id}: portre yok assets/portraits/${c.who}.webp`);
+  }
+});
+check('kart türleri ve seçenekler geçerli', () => {
+  const kinds = new Set(['story', 'routine', 'absurd']);
+  for (const c of CARDS) {
+    if (!kinds.has(c.kind)) fail(`${c.id}: geçersiz tür "${c.kind}"`);
+    if (!c.text) fail(`${c.id}: metin yok`);
+    if (!c.choices?.length) fail(`${c.id}: seçenek yok`);
+    if (c.kind === 'story' && !c.at) fail(`${c.id}: hikâye kartının "at" ayı yok`);
+  }
+});
+check('seçenek etkilerindeki anahtarlar geçerli', () => {
+  for (const c of ALL) for (const ch of c.choices) {
+    for (const k of Object.keys({ ...ch.fx, ...ch.setStat })) if (!STAT_KEYS.includes(k)) fail(`${c.id}: bilinmeyen istatistik "${k}"`);
+    for (const k of Object.keys({ ...ch.rel, ...ch.setRel })) if (!REL_KEYS.has(k)) fail(`${c.id}: bilinmeyen ilişki "${k}"`);
+    for (const k of Object.keys({ ...ch.add, ...ch.setCounter })) if (!COUNTER_KEYS.has(k)) fail(`${c.id}: bilinmeyen sayaç "${k}"`);
+    if (ch.end && !ENDINGS[ch.end]) fail(`${c.id}: tanımsız son "${ch.end}"`);
+  }
+});
+check('sonlar: sıra listesi ile tanımlar uyumlu, portre var', () => {
+  for (const k of ENDING_ORDER) {
+    if (!ENDINGS[k]) fail(`ENDING_ORDER içinde tanımsız ${k}`);
+    else if (!existsSync(`assets/portraits/${ENDINGS[k].img}.webp`)) fail(`${k}: portre yok`);
+  }
+  for (const k of Object.keys(ENDINGS)) if (!ENDING_ORDER.includes(k)) fail(`${k} galeri sırasında yok`);
+});
+
+console.log('\nÇeviri (EN)');
+check('her kartın İngilizce çevirisi var ve seçenek sayısı aynı', () => {
+  for (const c of ALL) {
+    const e = EN.CARDS[c.id];
+    if (!e) fail(`${c.id}: çeviri yok`);
+    else if (e.c.length !== c.choices.length) fail(`${c.id}: seçenek sayısı TR ${c.choices.length} ≠ EN ${e.c.length}`);
+  }
+  for (const id of Object.keys(EN.CARDS)) if (!ALL.find(c => c.id === id)) warn(`en.js'te sahipsiz çeviri: ${id}`);
+});
+check('sonlar ve karakterler çevrili', () => {
+  for (const k of ENDING_ORDER) for (const f of ['title', 'text', 'hint', 'stamp']) if (!EN.ENDINGS[k]?.[f]) fail(`son ${k}: EN "${f}" yok`);
+  for (const k of Object.keys(CHARACTERS)) if (!EN.CHARACTERS[k]) fail(`karakter ${k}: EN yok`);
+  for (const k of Object.keys(STATS)) if (!EN.STATS[k]) fail(`istatistik ${k}: EN yok`);
+});
+check('arayüz metinleri: TR ve EN anahtarları birebir aynı', () => {
+  const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v)) ? keys(v, p + k + '.') : [p + k]);
+  const tr = new Set(keys(UI.tr)), en = new Set(keys(UI.en));
+  for (const k of tr) if (!en.has(k)) fail(`ui.en eksik: ${k}`);
+  for (const k of en) if (!tr.has(k)) fail(`ui.tr eksik: ${k}`);
+  for (const k of ['helpItems', 'introPages', 'months']) if (UI.tr[k].length !== UI.en[k].length) fail(`ui ${k}: dizi uzunluğu farklı`);
+});
+
+console.log('\nPWA');
+check('service worker listesindeki tüm dosyalar mevcut', () => {
+  const sw = readFileSync('service-worker.js', 'utf8');
+  for (const f of sw.match(/'\.\/[^']*'/g).map(x => x.slice(1, -1))) if (f !== './' && !existsSync(f)) fail(`eksik: ${f}`);
+});
+check('kod ve veri dosyaları service worker listesinde', () => {
+  const sw = readFileSync('service-worker.js', 'utf8');
+  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './data/cards.js', './data/endings.js', './data/i18n/en.js', './data/i18n/ui.js']) {
+    if (!sw.includes(`'${f}'`)) fail(`listede yok: ${f}`);
+  }
+});
+
+console.log('\nMotor');
+const N = quick ? 600 : 4000;
+const counts = Object.fromEntries(ENDING_ORDER.map(k => [k, 0]));
+check(`${N} rastgele oyun hatasız biter`, () => {
+  for (let i = 0; i < N; i++) {
+    const s = newState('Test');
+    let steps = 0;
+    while (!s.ending) {
+      if (++steps > 250) throw new Error('oyun bitmedi (sonsuz döngü?)');
+      if (!drawNext(s)) { s.ending = electionEnding(s).ending; break; }
+      const card = resolveCard(s.current);
+      if (!card) throw new Error('kart çözülemedi: ' + JSON.stringify(s.current));
+      const ch = visibleChoices(s, card);
+      if (!ch.length) throw new Error(`${card.id}: görünür seçenek yok`);
+      const safe = ch.map((c, j) => j).filter(j => !ch[j].end || Math.random() < 0.15);
+      applyChoice(s, safe.length ? safe[Math.floor(Math.random() * safe.length)] : 0);
+      for (const k of STAT_KEYS) if (s.stats[k] < 0 || s.stats[k] > 100) throw new Error(`istatistik sınır dışı: ${k}=${s.stats[k]}`);
+    }
+    if (!ENDINGS[s.ending]) throw new Error('tanımsız son: ' + s.ending);
+    counts[s.ending]++;
+  }
+});
+if (!quick) {
+  check('tüm sonlara ulaşılabiliyor', () => {
+    const zero = ENDING_ORDER.filter(k => counts[k] === 0);
+    if (zero.length) fail('hiç görülmeyen: ' + zero.join(', '));
+    const rare = ENDING_ORDER.filter(k => counts[k] > 0 && counts[k] / N < 0.005);
+    if (rare.length) warn('nadir (<%0,5): ' + rare.join(', '));
+  });
+}
+
+console.log(`\n${passed} geçti · ${failed} hata · ${warned} uyarı\n`);
+process.exit(failed ? 1 : 0);

@@ -95,6 +95,7 @@ Seçim Temalı Oyun/
 ## 8. Git & GitHub Kuralları (K-018)
 - İki ajan **aynı yerel klasörde** çalışır → dal (branch) değiştirmek diğer ajanı bozar. Varsayılan: **`main` dalında** çalışılır; deneysel iş için dal açmak kullanıcı onayı gerektirir.
 - **Her görev bitince bir commit:** mesaj formatı `F3-02: kısa açıklama [Gemini]` / `[Claude]`.
+- **Commit öncesi testler zorunlu:** `node tools/test.mjs` (tam) / `--quick`. `.githooks/pre-commit` kancası hızlı testleri otomatik çalıştırır — yeni klonda bir kez `git config core.hooksPath .githooks`. Testleri atlamak (`--no-verify`) yasak; test bozuksa düzelt.
 - `main` her zaman çalışır halde olmalı (bkz. §3.6).
 - **Push kullanıcı onayıyla** yapılır; force push, geçmişi yeniden yazma, dal silme yok.
 - Gizli bilgi (anahtar, keystore, `.env`) asla commit edilmez; `.gitignore`'a uy. Play Store imzalama anahtarı repoda **tutulmaz**.

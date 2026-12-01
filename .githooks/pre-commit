@@ -1,0 +1,8 @@
+#!/bin/sh
+# Commit öncesi hızlı testler (AGENTS.md §8). Kurulum (bir kez): git config core.hooksPath .githooks
+out=$(node tools/test.mjs --quick 2>&1)
+if [ $? -ne 0 ]; then
+  echo "$out" | grep "✗"
+  echo "✗ Testler başarısız — commit durduruldu. Ayrıntı için: node tools/test.mjs"
+  exit 1
+fi

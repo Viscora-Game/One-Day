@@ -28,6 +28,13 @@ python -m http.server 8123
 ```
 Sonra tarayıcıda: http://localhost:8123 (telefon görünümü için geliştirici araçlarında mobil boyut seçin).
 
+## Testler
+```
+node tools/test.mjs          # tam (veri, çeviri, PWA, 4000 oyun, son ulaşılabilirliği)
+node tools/test.mjs --quick  # hızlı (commit kancası bunu çalıştırır)
+git config core.hooksPath .githooks   # yeni klonda bir kez
+```
+
 ## Denge simülasyonu
 ```
 node tools/simulate.mjs 5000 random    # rastgele oynayan oyuncu
