@@ -1,6 +1,6 @@
 # Bir Gün — Sayın Lider (çalışma adı)
 
-Hayali bir ülkede geçen, seçim temalı bir tarayıcı oyunu. **Gemini Antigravity** ve **Claude** ortak çalışmasıyla geliştiriliyor.
+Hayali bir ülkede geçen, seçim temalı bir tarayıcı oyunu. **Geliştirici: CyberCore Interactive** · iletişim: viscoragames@gmail.com **Gemini Antigravity** ve **Claude** ortak çalışmasıyla geliştiriliyor.
 
 ## ▶ Oyna
 **https://viscora-game.github.io/One-Day/** (GitHub Pages, `main` dalı kökü — her push'ta otomatik güncellenir)

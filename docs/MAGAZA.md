@@ -75,10 +75,15 @@ More than 150 cards; the game remembers what you saw recently and shows you some
 All people, parties and places are fictional. The satire targets behaviours like power, bureaucracy and populism — not real people or groups.
 ```
 
-## 3. Kategori ve etiketler
+## 3. Geliştirici bilgileri
+- **Geliştirici adı:** CyberCore Interactive
+- **İletişim e-postası:** viscoragames@gmail.com
+- **Web sitesi:** (isteğe bağlı) https://viscora-game.github.io/One-Day/
+
+## 3b. Kategori ve etiketler
 - **Uygulama türü:** Oyun · **Kategori:** Simülasyon (alternatif: Kart)
 - **Etiketler:** Simülasyon, Karar verme, Hikâye, Tek oyunculu, Çevrimdışı
-- **Gizlilik politikası URL'si:** `https://viscora-game.github.io/One-Day/privacy.html` (iletişim e-postası doldurulunca)
+- **Gizlilik politikası URL'si:** `https://viscora-game.github.io/One-Day/privacy.html` ✅
 
 ## 4. İçerik derecelendirme anketi (IARC) — önerilen cevaplar
 > Amaç PEGI 12 / Teen (K-012). Anketi Play Console'da **kullanıcı** doldurur; cevaplar oyunun gerçek içeriğine göredir.
@@ -111,7 +116,7 @@ All people, parties and places are fictional. The satire targets behaviours like
 | Telefon ekran görüntüleri (en az 2, dikey) | ⏳ Yayın öncesi canlı sürümden alınacak (TR + EN) |
 
 ## 7. Yayından önce kullanıcının yapacakları
-1. `privacy.html` içindeki iletişim e-postasını doldurmak (Claude kişisel bilgiyi kendiliğinden yazmaz).
+1. ~~İletişim e-postası~~ ✅ (viscoragames@gmail.com, CyberCore Interactive — kullanıcı verdi, 2026-12-01)
 2. Google Play geliştirici hesabı (tek seferlik ücret — kullanıcı öder).
 3. TWA paketleme (F7-04): imzalama anahtarı **repoya konmaz**.
 4. IARC anketi ve Veri güvenliği formunu Play Console'da doldurmak (yukarıdaki cevaplar rehberdir).
