@@ -82,7 +82,14 @@ export const ENDINGS = {
   E9: { cat: 'erken', title: 'Güncelleme', img: 'isinsan', stamp: 'GÜNCELLENDİ',
     text: 'Güncellemeyi kabul ettiniz. Robot bakan sizi nazikçe "bekleme moduna" aldı ve ülkeyi yönetmeye başladı. Trenler zamanında kalkıyor, formlar 3 saniyede onaylanıyor; ama kimse gülmüyor. Hata 404: Lider bulunamadı.',
     hint: 'Bir robot bakana güvenin. Sonra ona fazla güvenin.' },
+
+  H8: { cat: 'hikaye', title: 'Bilmiyorum Zaferi', img: 'maskot', stamp: 'MASKOT',
+    text: 'Seçimi kazandınız ve Bilmiyorum, ülkenin ilk resmî "Ulusal Duygu Durumu" oldu. Her pazartesi sabahı halk kostümlü bir muhasebeciye el sallıyor. Defne\'nin çizimi para birimlerinin üstünde; bisikleti de müzede.',
+    hint: 'Maskota sahip çıkın, onu çizeni ya da yetiştireni unutmayın ve kazanın.' },
+  H9: { cat: 'hikaye', title: 'Gruu', img: 'guvercin', stamp: 'GRUU',
+    text: 'Seçimi kaybettiniz. Patates ile kurul arasındaki kavgada asıl kazanan güvercin oldu: yeni ulusal maskot. İlk resmî açıklaması "Gruu" oldu ve herkes ne demek istediğini anladı. Siz Bilmiyorum ile birlikte bir muhasebe bürosu açtınız.',
+    hint: 'Maskot kurulunu dağıtın ve seçimi kaybedin.' },
 };
 
-export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'K1', 'N1', 'H1', 'H2', 'H3', 'H5', 'H6', 'H7', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'G1', 'G2', 'G3'];
+export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'K1', 'N1', 'H1', 'H2', 'H3', 'H8', 'H5', 'H6', 'H7', 'H9', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'G1', 'G2', 'G3'];
 export const CATEGORY_NAMES = { secim: 'Seçim', hikaye: 'Hikâye', erken: 'Erken Son', gizli: 'Gizli' };

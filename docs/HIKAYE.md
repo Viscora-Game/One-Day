@@ -106,8 +106,8 @@ Her dalın **kendi hikâye sonları** ve **kendi erken son riski** vardır (A �
 
 ---
 
-## 7. ÖNERİ — Perde 2 / Dal D: "Ulusal Maskot Krizi" (v0.5 için, onay bekliyor)
-Tetik (öneri): ulusal maskot seçiminde patates "Bilmiyorum"u kabul eden oyuncu (absürt kart `x-maskot`) → maskot bir halk hareketine dönüşür.
+## 7. Perde 2 / Dal D: "Ulusal Maskot Krizi" (v0.5 — kullanıcı onayladı, portreler bekleniyor)
+Tetik: 8. ay hikâye kartı `x-maskot`'ta patates "Bilmiyorum" kabul edilirse (lama sözü tutulmadıysa) Perde 2 bu dalda geçer. Kartlar: D1 (14), D2 (20), D-cocuk (23), D3 (26), D4-iyi / D4-kriz (32), D5 (38). Başarı: maskota resmî görev + (çiftçiye pay veya çocuğa telif). Sonlar: **H8 Bilmiyorum Zaferi** (başarı + kazanma), **H9 Gruu** (kurulu dağıtma + kaybetme).
 | Karakter (geçici ad) | Portre id | Rol |
 |---|---|---|
 | Maskot Adam ("Bilmiyorum"un içindeki kişi) | `maskot` | Hareketin isteksiz yüzü |

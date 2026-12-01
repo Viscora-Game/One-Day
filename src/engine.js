@@ -99,6 +99,7 @@ const UNPROMPTED_LIGHTS = 0.35;
 function assignBranch(s, rng = Math.random) {
   if (s.flags.branch) return;
   if (s.flags.llama === 'kept') s.flags.branch = 'A';
+  else if (s.flags.maskotKabul) s.flags.branch = 'D';
   else if (s.flags.profListened) s.flags.branch = 'C';
   else s.flags.branch = rng() < UNPROMPTED_LIGHTS ? 'C' : 'B';
 }
@@ -211,13 +212,14 @@ export function electionEnding(s) {
     if (s.flags.branch === 'A' && s.flags.llama === 'kept') return { vote: v, ending: 'H1' };
     if (s.flags.branch === 'B') return { vote: v, ending: 'H2' };
     if (s.flags.branch === 'C') return { vote: v, ending: 'H3' };
+    if (s.flags.branch === 'D') return { vote: v, ending: 'H8' };
   }
   // Başa baş + Kasırga ile yakınlaşma → koalisyon
   if (s.flags.koalisyon && Math.abs(v - 50) < 5) return { vote: v, ending: 'K1' };
   if (!win) {
     if (s.flags.nurtenAday) return { vote: v, ending: 'N1' };
     if (s.flags.branch === 'A' && s.flags.lamaDanisman && v < 40) return { vote: v, ending: 'G3' };
-    if (s.flags.branchFail) return { vote: v, ending: { A: 'H5', B: 'H6', C: 'H7' }[s.flags.branch] };
+    if (s.flags.branchFail) return { vote: v, ending: { A: 'H5', B: 'H6', C: 'H7', D: 'H9' }[s.flags.branch] };
   }
   if (v >= LANDSLIDE) return { vote: v, ending: 'S1' };
   if (win) return { vote: v, ending: 'S2' };

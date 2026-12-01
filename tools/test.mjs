@@ -29,10 +29,17 @@ check('kart id\'leri benzersiz', () => {
   const ids = CARDS.map(c => c.id); const d = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (d.length) throw new Error('tekrar: ' + d.join(', '));
 });
+const pendingPortraits = new Set();
+// Portresi henüz üretilmemiş karakter (pending: true) hata değil uyarıdır; oyunda yer tutucu gösterilir
+const portraitOk = (id, where) => {
+  if (existsSync(`assets/portraits/${id}.webp`)) return;
+  if (CHARACTERS[id]?.pending) pendingPortraits.add(id);
+  else fail(`${where}: portre yok assets/portraits/${id}.webp`);
+};
 check('her kartın konuşmacısı tanımlı ve portresi var', () => {
   for (const c of ALL) {
     if (!CHARACTERS[c.who]) fail(`${c.id}: bilinmeyen konuşmacı "${c.who}"`);
-    else if (!existsSync(`assets/portraits/${c.who}.webp`) && !c.placeholder) fail(`${c.id}: portre yok assets/portraits/${c.who}.webp`);
+    else portraitOk(c.who, c.id);
   }
 });
 check('kart türleri ve seçenekler geçerli', () => {
@@ -55,10 +62,11 @@ check('seçenek etkilerindeki anahtarlar geçerli', () => {
 check('sonlar: sıra listesi ile tanımlar uyumlu, portre var', () => {
   for (const k of ENDING_ORDER) {
     if (!ENDINGS[k]) fail(`ENDING_ORDER içinde tanımsız ${k}`);
-    else if (!existsSync(`assets/portraits/${ENDINGS[k].img}.webp`)) fail(`${k}: portre yok`);
+    else portraitOk(ENDINGS[k].img, 'son ' + k);
   }
   for (const k of Object.keys(ENDINGS)) if (!ENDING_ORDER.includes(k)) fail(`${k} galeri sırasında yok`);
 });
+if (pendingPortraits.size) warn('portresi bekleyen (yer tutucu gösteriliyor): ' + [...pendingPortraits].join(', '));
 
 console.log('\nÇeviri (EN)');
 check('her kartın İngilizce çevirisi var ve seçenek sayısı aynı', () => {

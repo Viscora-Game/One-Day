@@ -17,6 +17,12 @@ export const CHARACTERS = {
   vatandas: { name: 'Master Hüsnü',            title: 'Citizen' },
   isinsan:  { name: 'Kâmil Cashbox',           title: 'Businessman' },
   spiker:   { name: 'Tufan Newsly',            title: 'Evening News Anchor' },
+  maskot:   { name: 'Dunno',                 title: 'National Mascot' },
+  reklamci: { name: 'Cem Slogan',            title: 'Advertising Executive' },
+  ciftci:   { name: 'Hatice Sack',           title: 'Potato Farmers\' Union' },
+  kurul:    { name: 'Saadet Rosette',        title: 'Chair of the Mascot Committee' },
+  cocuk:    { name: 'Defne',                 title: 'From the neighbourhood, age 11' },
+  guvercin: { name: 'The Pigeon MP',         title: 'Coo' },
 };
 
 export const STATS = {
@@ -87,6 +93,22 @@ export const CARDS = {
   'C5': { text: 'News: the visitors have booked an orbit spot to watch election night. They\'d also like popcorn.',
     c: ['Send popcorn from the national reserve', 'Everyone brings their own popcorn'] },
 
+  // ── ACT II / D — THE NATIONAL MASCOT CRISIS ──
+  'D1': { text: 'Hello, {lider}. I\'m… Dunno. I mean, the person inside the costume. Everyone wants my autograph. I\'m actually an accountant.',
+    c: ['Give him an official role', 'Tell him to take the costume off'] },
+  'D2': { text: 'The "Dunno" brand is worth millions! Crisps, T-shirts, an anthem remix… Half the income for me, half for the state.',
+    c: ['Grant the licence', 'The mascot is not for sale'] },
+  'D-cocuk': { text: 'I drew the mascot! It was art homework. I want my copyright. And a bicycle.',
+    c: ['Copyright and a bicycle', ['A medal, but no copyright', 'She thought the medal was a bicycle. She was very upset.']] },
+  'D3': { text: 'That mascot is OUR potato! The farmers want their due: a share of the income, or we close the fields.',
+    c: ['Give the farmers a share', 'The mascot belongs to the state'] },
+  'D4-iyi': { text: 'On National Mascot Day, Dunno gave a speech: "I don\'t know either. But let\'s not know together." The nation wept.',
+    c: ['Have schools read the speech', 'Be quietly proud'] },
+  'D4-kriz': { text: 'As the Mascot Committee we have found an irregularity: the potato was never a candidate. The vote must be annulled. The streets are split in two.',
+    c: ['Compromise, hold a new vote', ['Dissolve the Committee', 'The Committee is gone. Its rosettes are sold cheap on the street.']] },
+  'D5': { text: 'That pigeon from parliament is now running as a rival mascot. Campaign slogan: "Coo." It\'s rising in the polls.',
+    c: ['Stand by the potato', 'Ally with the pigeon'] },
+
   // ── ACT III ──
   'kasirga-start': { text: 'Do you know what I\'ve been against for four years, {lider}? You! My campaign starts today.',
     c: ['Wish him luck', 'Block his rally with "roadworks"'] },
@@ -136,7 +158,7 @@ export const CARDS = {
   'x-cukur': { text: 'The pothole outside the palace has grown. Tourists take photos. Someone opened a café in it.', c: ['Declare it a tourist site', 'Finally fill the thing in'] },
   'x-mars': { text: 'The detergent jingle from your swearing-in hit number 1 in the charts. The company wants royalties.', c: ['Make it the official anthem', 'Pay the royalties, move on'] },
   'x-tost': { text: 'We want to set a record with the world\'s biggest toastie. We need all the cheese in the country.', c: ['The record will be ours!', 'Cheese is a strategic asset'] },
-  'x-maskot': { text: 'The national mascot vote is in. The winner: a potato called "Dunno". The people insist.', c: ['Welcome, Mr Dunno', 'Annul the vote'] },
+  'x-maskot': { text: 'The national mascot vote is in. The winner: a potato called "Dunno". The people insist.', c: ['Welcome, Mr Dunno', 'Annul the vote', 'Make the llama the mascot'] },
   'x-mail': { text: 'An advisor accidentally sent an email to "all citizens". Its content: your ice cream order.', c: ['Ice cream for everyone', 'Issue an apology'] },
   'x-robot': { text: 'My company built a robot minister. Never tires, never objects, just sometimes says "ERROR 404".', c: [['Take it on trial', 'The robot minister approved 3,000 forms on day one. Necla feels threatened.'], 'Human ministers will do'] },
   'x-dejavu': { text: 'Haven\'t we had this meeting before, {lider}? Same coffee, same stain, same Pamuk...', c: ['No, first time', ['One day I woke up and...', 'For a moment the clock seemed to run backwards. Then it passed. Probably.']] },
@@ -292,6 +314,10 @@ export const ENDINGS = {
     text: 'The votes were counted: neither you nor Hurricane won. The llama advisor did. No application, no campaign; it had simply never spat in parliament. For the people, that was enough. You are now the llama\'s advisor. Your reports are one word long: "Hay."' },
   E9: { title: 'The Update', stamp: 'UPDATED', hint: 'Trust a robot minister. Then trust it too much.',
     text: 'You accepted the update. The robot minister gently put you into "standby mode" and started running the country. Trains leave on time, forms are approved in 3 seconds; but nobody laughs any more. Error 404: Leader not found.' },
+  H8: { title: 'The Dunno Victory', stamp: 'MASCOT', hint: 'Stand by the mascot, don\'t forget who drew or grew it, and win.',
+    text: 'You won the election and Dunno became the nation\'s first official "National Mood". Every Monday morning people wave at an accountant in a costume. Defne\'s drawing is on the banknotes; her bicycle is in a museum.' },
+  H9: { title: 'Coo', stamp: 'COO', hint: 'Dissolve the Mascot Committee and lose the election.',
+    text: 'You lost the election. In the fight between the potato and the committee, the real winner was the pigeon: the new national mascot. Its first official statement was "Coo", and everyone understood. You and Dunno have opened an accounting firm together.' },
   G1: { title: 'Meow', stamp: 'NEW LEADER', hint: 'Trust the quietest member of the cabinet. Three times.',
     text: 'Pamuk became Deputy Prime Minister, then, without anyone noticing, Leader. The most efficient era in national history began: every meeting lasts 4 minutes, then everyone naps in the sun. You are Pamuk\'s personal food advisor. You have never been happier.' },
   G2: { title: 'One Day', stamp: 'AGAIN', hint: 'Believe in déjà vu, and end the election exactly half and half.',

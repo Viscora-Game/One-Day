@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Adım 3 — Dal D "Ulusal Maskot Krizi" (K-031)
+**Yapılanlar:** `x-maskot` 8. ay hikâye kartı oldu (3 seçenek). 7 dal kartı (D1, D2, D-cocuk, D3, D4-iyi, D4-kriz, D5), 6 yeni karakter (`pending: true`), 2 yeni son (H8, H9) → **27 son, 151 kart**, hepsi TR+EN. Yer tutucu portre `assets/portraits/_bekliyor.webp` + `main.js` resim hatası yedeği. Testler bekleyen portreleri uyarı olarak raporlar.
+**Gemini için:** F5-02b portre sayfası geldiğinde Claude keser; karakter id'leri: maskot, reklamci, ciftci, kurul, cocuk, guvercin (PROMPTLAR.md §8'deki panel sırasıyla). Kesimden sonra `data/characters.js`'te `pending: true` kaldırılır.
+**Sıradaki adım:** Adım 4 — sayfa geçişleri ve sonlara/olaylara özel efektler (AI slop olmayan, Stil D'ye uygun).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Adım 1 (testler) + Adım 2 (denge)
 **Yapılanlar:**
 - **Testler:** `tools/test.mjs` (veri bütünlüğü, EN çeviri eşleşmesi, UI anahtar eşliği, SW dosya listesi, 4000 oyun karışık nüfus, son ulaşılabilirliği). `.githooks/pre-commit` hızlı testleri her commit'te çalıştırır (`git config core.hooksPath .githooks` bu klasörde ayarlı). **Gemini: commit öncesi testler zorunlu (AGENTS.md §8).**

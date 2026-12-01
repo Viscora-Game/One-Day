@@ -5,6 +5,7 @@ import {
 } from './engine.js';
 import { save } from './save.js';
 import { ENDING_ORDER } from '../data/endings.js';
+import { CHARACTERS as CHAR_DATA } from '../data/characters.js';
 import {
   t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending,
 } from './i18n.js';
@@ -16,7 +17,13 @@ let settings = save.loadSettings();
 
 // ───────── yardımcılar ─────────
 const esc = (x) => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const portrait = (id) => `./assets/portraits/${id}.webp`;
+// Portresi henüz üretilmemiş karakterler (pending) için Stil D yer tutucusu
+const PLACEHOLDER = './assets/portraits/_bekliyor.webp';
+const portrait = (id) => (CHAR_DATA[id]?.pending ? PLACEHOLDER : `./assets/portraits/${id}.webp`);
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (img.tagName === 'IMG' && !img.dataset.fallback) { img.dataset.fallback = '1'; img.src = PLACEHOLDER; }
+}, true);
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 const fill = (text) => String(text).replaceAll('{lider}', state ? state.name : t('defaultName'));
 const on = (sel, fn, root = app) => root.querySelector(sel)?.addEventListener('click', (e) => { sfx.tap(); fn(e); });
