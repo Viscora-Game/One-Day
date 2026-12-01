@@ -185,7 +185,7 @@ check('service worker listesindeki tüm dosyalar mevcut', () => {
 });
 check('kod ve veri dosyaları service worker listesinde', () => {
   const sw = readFileSync('service-worker.js', 'utf8');
-  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './data/dialogue.js', './data/cards.js', './data/endings.js', './data/i18n/en.js', './data/i18n/ui.js']) {
+  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './src/report.js', './data/dialogue.js', './data/cards.js', './data/endings.js', './data/i18n/en.js', './data/i18n/ui.js']) {
     if (!sw.includes(`'${f}'`)) fail(`listede yok: ${f}`);
   }
 });

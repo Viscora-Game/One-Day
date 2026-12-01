@@ -11,6 +11,7 @@ import {
   t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText, electionText,
 } from './i18n.js';
 import { sfx, configure as configureAudio } from './audio.js';
+import { renderReport, shareReport, downloadReport } from './report.js';
 import { playEndingEffect, cardEnterEffect, reducedMotion, applyMotionSetting } from './effects.js';
 
 const app = document.getElementById('app');
@@ -606,6 +607,7 @@ async function showEnding() {
         </div>` : ''}
       <p class="muted">${t('foundServed', { f: found, t: ENDING_ORDER.length, m: Math.min(s.month, TOTAL_MONTHS) })}</p>
       <div class="menu">
+        <button class="btn report-btn" data-act="report">${t('report.button')}</button>
         <button class="btn primary" data-act="new">${t('restart')}</button>
         <button class="btn" data-act="gallery">${t('gallery')}</button>
         <button class="btn ghost" data-act="title">${t('mainMenu')}</button>
@@ -613,10 +615,65 @@ async function showEnding() {
     </section>`);
   if (e.cat === 'erken') sfx.lose(); else sfx.chime();
   playEndingEffect(id, e.cat, app.querySelector('.ending'));
+  on('[data-act="report"]', () => showReport(s, e, found));
   on('[data-act="new"]', () => { state = null; showIntro(); });
   on('[data-act="gallery"]', () => showGallery(showTitle));
   on('[data-act="title"]', showTitle);
   state = null;
+}
+
+// ───────── DÖNEM KARNESİ (paylaşılabilir görsel) ─────────
+const GAME_URL = 'viscora-game.github.io/One-Day';
+function reportData(s, e, found) {
+  const entries = s.log.filter(x => !x.id.startsWith('warn-') && !x.id.startsWith('crisis-'));
+  const kindOf = (x) => resolveCard({ kind: 'card', id: x.id })?.kind;
+  // Akılda kalan karar: önce absürt kartta verilmiş önemli karar, sonra absürt, sonra son önemli karar
+  const pick = [...entries].reverse().find(x => x.key && kindOf(x) === 'absurd')
+    || [...entries].reverse().find(x => kindOf(x) === 'absurd')
+    || [...entries].reverse().find(x => x.key) || entries[entries.length - 1];
+  const polls = (s.polls || []).map(p => p.p);
+  const pollLabels = (s.polls || []).map(p => t('report.yearShort', { y: p.m / 12 }));
+  if (s.vote != null) { polls.push(s.vote); pollLabels.push(t('report.election')); }
+  const months = Math.min(s.month, TOTAL_MONTHS);
+  return {
+    L: { ...t('report'), served: t('report.served', { m: months }) },
+    leader: s.name, months,
+    endingTitle: e.title, endingStamp: e.stamp,
+    category: t('endingOf', { c: t('categories')[e.cat] }),
+    vote: s.vote ?? null,
+    rivalName: s.vote != null ? character(rivalOf(s)).name : null,
+    found, total: ENDING_ORDER.length,
+    portrait: portrait(e.img),
+    stats: STAT_KEYS.map(k => ({ label: stat(k).name, value: s.stats[k] })),
+    polls, pollLabels,
+    quote: pick ? { who: character(pick.who).name, when: monthLabel(pick.m), text: fill(logLabel(pick)).replace(/^"|"$/g, '') } : null,
+    url: GAME_URL,
+  };
+}
+
+async function showReport(s, e, found) {
+  const { overlay, close } = sheet(`
+      <h3>${t('report.title')}</h3>
+      <div class="report-preview"><p class="muted">${t('report.making')}</p></div>
+      <div class="report-actions hidden">
+        <button class="btn primary" data-act="share">${t('report.share')}</button>
+        <button class="btn" data-act="download">${t('report.download')}</button>
+      </div>
+      <button class="btn ghost" data-act="close">${t('report.close')}</button>`);
+  on('[data-act="close"]', close, overlay);
+  let blob = null;
+  try { blob = await renderReport(reportData(s, e, found)); } catch { blob = null; }
+  const box = overlay.querySelector('.report-preview');
+  if (!blob) { box.innerHTML = `<p class="muted">${t('report.failed')}</p>`; return; }
+  const url = URL.createObjectURL(blob);
+  box.innerHTML = `<img src="${url}" alt="${esc(t('report.title'))}">`;
+  overlay.querySelector('.report-actions').classList.remove('hidden');
+  const name = `${t('report.file')}-${(s.name || '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'lider'}.png`;
+  on('[data-act="share"]', () => shareReport(blob, name, `${t('report.shareText', { e: e.title })} https://${GAME_URL}/`), overlay);
+  on('[data-act="download"]', () => downloadReport(blob, name), overlay);
+  const remove = () => URL.revokeObjectURL(url);
+  overlay.addEventListener('click', ev => { if (ev.target === overlay) remove(); });
+  overlay.querySelector('[data-act="close"]').addEventListener('click', remove);
 }
 
 // ───────── SONLAR GALERİSİ ─────────

@@ -18,6 +18,15 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Dönem Karnesi (K-035)
+**Yapılanlar:** `src/report.js` (yeni modül): canvas ile 1080×1350 PNG, Stil D — kömür zemin, soldan lamba ışığı, çift pirinç çerçeve, portre + bordo son mührü + mühür mumu, son adı, oy oranı / rakip / bulunan sonlar şeridi, 4 gösterge çubuğu, yıl sonu yoklamaları + seçim eğrisi, "akılda kalan karar" (önce absürt kartta verilen önemli karar), oyun adresi. Son ekranında "Dönem Karnesi" düğmesi → önizleme penceresi + Paylaş (Web Share, dosya; desteklenmezse indirir) / İndir. Metinler `ui.js report.*` (TR/EN). Uzun metin tek satıra "…" ile kırpılır. Erken sonda oy yerine "Erken son", rakip "—". SW `v0.8.8` (report.js listede), test listesine eklendi.
+**Test:** Tarayıcıda (8124) tam bir oyun oynatılıp seçim sonu (Kâmil Kasa rakip) karnesi; EN + erken son + uzun ad/karar örnek verisi; telefon boyutunda önizleme penceresi. İlk denemede alt bölüm taşıyordu → yerleşim sıkıştırıldı.
+**Bilinen:** Paylaş düğmesi masaüstü tarayıcıda genelde dosyayı indirir (Web Share dosya desteği çoğunlukla mobilde).
+**Sıradaki adım:** Kullanıcı geri bildirimi; öneri: Ayarlar'a "Geri bildirim gönder" bağlantısı.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Son yolları (K-034) — "geri dönüşü yok" seçenekleri artık oyunu anında bitirmiyor
 **Yapılanlar:**
 - **Motor:** `state.pending` + seçenekte `next: { id, in }` → sonuç kartı 1–3 ay sonra gelir (kriz/uyarı/hikâye kartından sonra; hikâye kartı aynı aydaysa bir ay bekler; Ay 48'den sonra kalan seçimden önce gelir). `followup: true` kartlar rastgele havuza girmez.
