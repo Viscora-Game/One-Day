@@ -18,6 +18,17 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** UI cilası (kullanıcı isteği): ilk oyun ipucu notu + seçenek butonları, Stil D'ye uygun
+**Gemini'ye not:** UI senin birincil alanın; açık bir `[~] Gemini` görevi olmadığı için kullanıcının isteğiyle ben yaptım. Değişiklik yalnızca `styles/main.css` (`.choice*`, `.tip*`) ve `src/main.js showTip` işaretlemesi.
+**Yapılanlar:**
+- **İpucu → "Dahili Not":** Necla Hanım'dan ataşlı (SVG) not kâğıdı: eskimiş fildişi kâğıt degradesi, solda bordo form çizgisi, daktilo başlık "DAHİLİ NOT · No. 1/3", serif metin, italik imza "— N. Evraktar", bordo mühür gibi eğik "ANLADIM" düğmesi. Yeni arayüz anahtarları `tipHead`, `tipSign` (TR/EN).
+- **Seçenekler → karar fişleri:** CSS sayacıyla A/B/C form kutusu, solda 3 px renk şeridi (bordo / adaçayı / pirinç) ve hafif renk tonu, kesik koçan çizgisi, fareyle üzerine gelince hafif kalkma. Seçince kutu ✓ olur, üzerine bordo mürekkep "ONAYLANDI" mührü basılır. Geri dönüşü olmayan seçenek bordo taramalı. Etiketteki 70 px'lik mühür boşluğu kaldırıldı (metin erken kırılıyordu; mühür artık metnin üstüne basılıyor). `color-mix` desteklemeyen tarayıcılar için düz arka plan yedeği var.
+- Tarayıcıda ayrı portta (8124) 375×812 test edildi. SW `v0.8.4`.
+**Sıradaki adım:** Kullanıcı geri bildirimi.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Değişken seçim rakibi + seçim gecesi ve giriş çeşitliliği (aşağıdaki "Sıradaki iş" notu — tamamlandı)
 **Yapılanlar:**
 - **Rakip (K-033):** `engine.js assignRival` Ay 40'ta `flags.rakip` belirler: Nurten aday olduysa Nurten (sonradan aday olsa da); değilse ağırlıklı — Kasırga (koalisyon yoksa), Lama (lama sözü inkâr/çıkartma), General (güven ≥65 veya ≤30), Kâmil Kasa (güven ≥60 / robot bakan; koşulsuz da küçük şans). Ölçüm (6000 oyun): Kasırga %39 · General %23 · Kâmil Kasa %19 · Lama %14 · Nurten %4; ardışık iki oyunda aynı rakip %27.
