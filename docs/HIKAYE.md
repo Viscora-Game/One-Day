@@ -112,8 +112,8 @@ Tetik: 8. ay hikâye kartı `x-maskot`'ta patates "Bilmiyorum" kabul edilirse (l
 |---|---|---|
 | Maskot Adam ("Bilmiyorum"un içindeki kişi) | `maskot` | Hareketin isteksiz yüzü |
 | Reklamcı Cem Slogan | `reklamci` | Maskotu ticarileştirmek ister |
-| Sendika Başkanı Hatice Çuval | `ciftci` | Patates çiftçileri; maskotun gerçek sahibi olduğunu iddia eder |
+| Sendika Başkanı Hatice Çuval | `ciftci` | **Nurten Teyze'nin ikiz kardeşi**; patates çiftçileri; maskotun gerçek sahibi olduğunu iddia eder |
 | Maskot Kurulu Başkanı Saadet Rozet | `kurul` | Kurallara takıntılı, seçimi iptal etmek ister |
-| Mahalleden Defne (11) | `cocuk` | Maskotu çizen çocuk; telif hakkı ister |
+| Defne, güzel sanatlar öğrencisi | `cocuk` | Maskotu dönem ödevi olarak çizdi; telif hakkı ister (portre yetişkin çıktığı için çocuk yerine öğrenci yapıldı) |
 | Güvercin Milletvekili | `guvercin` | Meclise giren güvercin (x-guvercin) geri döner, rakip maskot olur |
 Portre sayfası promptu: `docs/PROMPTLAR.md` §8.

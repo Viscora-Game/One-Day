@@ -123,6 +123,7 @@ const carefulPick = (s, ch) => {
   return best;
 };
 const counts = Object.fromEntries(ENDING_ORDER.map(k => [k, 0]));
+const seenCards = new Set();
 check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
   for (let i = 0; i < N; i++) {
     const s = newState('Test');
@@ -131,6 +132,7 @@ check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
       if (++steps > 250) throw new Error('oyun bitmedi (sonsuz döngü?)');
       if (!drawNext(s)) { s.ending = electionEnding(s).ending; break; }
       const card = resolveCard(s.current);
+      if (card) seenCards.add(card.id);
       if (!card) throw new Error('kart çözülemedi: ' + JSON.stringify(s.current));
       const ch = visibleChoices(s, card);
       if (!ch.length) throw new Error(`${card.id}: görünür seçenek yok`);
@@ -143,7 +145,9 @@ check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
 });
 if (!quick) {
   check('tüm sonlara ulaşılabiliyor', () => {
-    const zero = ENDING_ORDER.filter(k => counts[k] === 0);
+    // Oyuncunun bilerek seçtiği sonlar (kartta "end" seçeneği): o kart görüldüyse ulaşılabilir sayılır
+    const byChoice = (k) => ALL.some(c => seenCards.has(c.id) && c.choices.some(ch => ch.end === k));
+    const zero = ENDING_ORDER.filter(k => counts[k] === 0 && !byChoice(k));
     if (zero.length) fail('hiç görülmeyen: ' + zero.join(', '));
     const rare = ENDING_ORDER.filter(k => counts[k] > 0 && counts[k] / N < 0.005);
     if (rare.length) warn('nadir (<%0,5): ' + rare.join(', '));

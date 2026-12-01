@@ -20,3 +20,5 @@
 | `assets/fonts/PlayfairDisplay-Variable.ttf` | Font (başlıklar) | Google Fonts GitHub deposu (github.com/google/fonts, ofl/playfairdisplay), değiştirilmeden | SIL OFL 1.1 (`assets/fonts/OFL-PlayfairDisplay.txt`), Reserved Font Name: Playfair Display | Adım 4 | 2026-12-01 |
 | `assets/fonts/CourierPrime-Bold.ttf` | Font (mühür/tarih) | Google Fonts GitHub deposu (ofl/courierprime), değiştirilmeden | SIL OFL 1.1 (`assets/fonts/OFL-CourierPrime.txt`) | Adım 4 | 2026-12-01 |
 | `assets/portraits/_bekliyor.webp` | Yer tutucu portre | Pillow ile özgün üretim (siluet, mühür, vinyet) | Oyun içi | Adım 3 | 2026-12-01 |
+| `assets/portraits/maskot, ciftci, kurul, cocuk, guvercin.webp` | Karakter portresi (Dal D) | fal.ai Playground, Nano Banana edit (kullanıcı üretti, ücretsiz kota) — `assets/raw/dal-d-sayfa-1.webp` kesildi, `art_pipeline` ton eşleme; Hatice'nin hırkası bordodan kahverengiye boyandı | Oyun içi | F5-02b | 2026-12-01 |
+| `assets/portraits/reklamci.webp` | Karakter portresi (Dal D) | fal.ai Playground, Nano Banana edit — `assets/raw/dal-d-alternatif.webp` sol panel (1. sayfadaki versiyon Baran'a çok benziyordu) | Oyun içi | F5-02b | 2026-12-01 |

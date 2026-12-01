@@ -16,13 +16,13 @@ export const CHARACTERS = {
   vatandas: { name: 'Hüsnü Usta',            title: 'Vatandaş' },
   isinsan:  { name: 'Kâmil Kasa',            title: 'İş İnsanı' },
   spiker:   { name: 'Tufan Haber',           title: 'Ana Haber Spikeri' },
-  // Dal D — portreler gelene kadar yer tutucu (pending)
-  maskot:   { name: 'Bilmiyorum',            title: 'Ulusal Maskot', pending: true },
-  reklamci: { name: 'Cem Slogan',            title: 'Reklamcı', pending: true },
-  ciftci:   { name: 'Hatice Çuval',          title: 'Patates Çiftçileri Sendikası', pending: true },
-  kurul:    { name: 'Saadet Rozet',          title: 'Maskot Kurulu Başkanı', pending: true },
-  cocuk:    { name: 'Defne',                 title: 'Mahalleden, 11 yaşında', pending: true },
-  guvercin: { name: 'Güvercin Milletvekili', title: 'Gruu', pending: true },
+  // Dal D — Ulusal Maskot Krizi (portreler: fal.ai Nano Banana, assets/raw/dal-d-*)
+  maskot:   { name: 'Bilmiyorum',            title: 'Ulusal Maskot' },
+  reklamci: { name: 'Cem Slogan',            title: 'Reklamcı' },
+  ciftci:   { name: 'Hatice Çuval',          title: 'Çiftçi Sendikası · Nurten\'in ikizi' },
+  kurul:    { name: 'Saadet Rozet',          title: 'Maskot Kurulu Başkanı' },
+  cocuk:    { name: 'Defne',                 title: 'Güzel Sanatlar öğrencisi' },
+  guvercin: { name: 'Güvercin Milletvekili', title: 'Gruu' },
 };
 
 export const STATS = {

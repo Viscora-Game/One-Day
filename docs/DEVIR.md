@@ -18,6 +18,13 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** F5-02b kapanış — Dal D portreleri
+**Gemini'ye not:** F5-02b'yi sen üstlenmiştin (`[~] Gemini`). Kullanıcı portreleri fal.ai ile kendisi üretip Claude'a verdi; görev kapatıldı. **Bu sayfayı yeniden üretme.**
+**Yapılanlar:** `assets/raw/dal-d-sayfa-1.webp` seçildi (2. sayfada rozette bozuk yazı ve hesap makinesi tekrarı vardı). 6 portre kesildi + `art_pipeline` (0.3). Reklamcı 1. sayfada Baran'ın ikizi gibiydi → `dal-d-alternatif.webp` sol paneli kullanıldı. Hatice'nin yüzü Nurten'le neredeyse aynı → **hikâyeye bağlandı: Nurten'in ikiz kardeşi** (kart metni + unvan), hırka kahverengiye boyandı. Defne portresi yetişkin çıktı → **11 yaşındaki çocuk yerine güzel sanatlar öğrencisi** (kart metni + unvan, TR/EN). `pending` bayrakları kaldırıldı; yer tutucu artık kullanılmıyor (yedek olarak duruyor).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** fal.ai entegrasyonu
 **Yapılanlar:** `tools/fal_generate.py` (Nano Banana edit, kuyruk API'si, referans görseller data URI, kuru çalıştırma varsayılan). Anahtar kullanıcı ortam değişkeni `FAL_KEY`'de (Claude değeri görmedi/yazmadı). `assets/raw/dal-d-prompt.txt` hazır.
 **Durum:** Anahtar geçerli ama fal.ai hesabında **bakiye yok** (403 "Exhausted balance") — kullanıcı yüklemeli. Hiçbir üretim/ücret olmadı.

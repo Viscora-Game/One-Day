@@ -24,3 +24,7 @@ twa/app/build/
 node_modules/
 *.log
 tmp/
+
+# Python önbelleği
+__pycache__/
+*.pyc
