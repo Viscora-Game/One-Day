@@ -304,9 +304,13 @@ async function renderCard() {
       <div class="choices">
         ${choices.map((c, i) => {
           const aff = affected(c);
-          return `<button class="choice ${c.end ? 'fatal' : ''}" data-i="${i}" data-aff="${aff.join(' ')}" data-stamp="${t('approved')}">
+          // end: oyunu bitirir · next: son yolunu açar (birkaç ay sonra sonuç kartı gelir)
+          const hint = c.end ? `<span class="hint-end">${t('noReturn')}</span>`
+            : c.next ? `${aff.map(k => icon(k, 'mini')).join('')}<span class="hint-path">${t('mayChange')}</span>`
+            : aff.map(k => icon(k, 'mini')).join('');
+          return `<button class="choice ${c.end ? 'fatal' : c.next ? 'path' : ''}" data-i="${i}" data-aff="${aff.join(' ')}" data-stamp="${t('approved')}">
             <span class="choice-label">${esc(fill(choiceLabel(card, c)))}</span>
-            <span class="choice-hints">${c.end ? `<span class="hint-end">${t('noReturn')}</span>` : aff.map(k => icon(k, 'mini')).join('')}</span>
+            <span class="choice-hints">${hint}</span>
           </button>`;
         }).join('')}
       </div>

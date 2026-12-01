@@ -18,6 +18,19 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Son yolları (K-034) — "geri dönüşü yok" seçenekleri artık oyunu anında bitirmiyor
+**Yapılanlar:**
+- **Motor:** `state.pending` + seçenekte `next: { id, in }` → sonuç kartı 1–3 ay sonra gelir (kriz/uyarı/hikâye kartından sonra; hikâye kartı aynı aydaysa bir ay bekler; Ay 48'den sonra kalan seçimden önce gelir). `followup: true` kartlar rastgele havuza girmez.
+- **8 kart dönüştürüldü** (TR/EN): uzay turu (`C4-davet` → `y-uzay`: kal → E5 / dön → antlaşma, Dal C kazanılır ama düzen bedeli), seçimi erteleme (`iptal` → `y-ertele`: Nurten sandıkla gelir; sürdür → H4 / seçim olsun → General küser, skandal), balık (`x-balik` → `y-balik`: istifa → E7 / dön / kabineyi tekneye çağır), Pamuk (`x-pamuk3` → `y-pamuk`, 3 ay), robot güncelleme (`k-robot` → `y-robot`, %97'de iptal şansı), karantina (`k5-salgin` → `y-karantina`), Peynir Ekspresi (`k5-ekspres` → `y-ekspres`: son istasyonda in → skandal), Ataş Müzesi (`k5-atas` → `y-atas`, 3 ay sonra küratörlük teklifi). İlk seçeneklerin artık sonuç metni ve küçük etkileri var.
+- **UI:** yol açan seçenek amber taramalı fiş + "Bu karar her şeyi değiştirebilir" (`ui.js mayChange`); "geri dönüşü yok" (bordo) yalnızca son adımda.
+- **Testler (20):** next → followup bağlantıları, her sonuç kartında son + geri dönüş, sonuç kartının zamanında gelmesi (Ay 48 dahil). GDD §7.5 madde 5 eklendi.
+- **Ölçüm:** Simülasyonda bu sonların oranı yaklaşık yarıya indi (bot "son" seçeneğinden %85 kaçınıyor, artık iki kez soruluyor — gerçek oyuncu için iki bilinçli tıklama). Seçim sonları neredeyse aynı. Tarayıcıda (8124) balık yolu uçtan uca test edildi. SW `v0.8.7`.
+**Bilinen:** G1 (Miyav) ve E9 (Güncelleme) rastgele botta %0,1 — önceden de nadirdi.
+**Sıradaki adım:** Kullanıcı geri bildirimi. Öneri: bazı geri dönüşler duruma göre yeni bir son açabilir (ör. balıktan dönerken göstergeler iyiyse "Uzaktan Yönetilen Ülke").
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Kart türüne göre mühür (öneri 1, kullanıcı onayladı)
 **Yapılanlar:** Kriz kartı → `muhur-kriz.svg` (kömür grisi/siyah mum, bordo kurdele, ortadan çatlak; gelişte kısa titreme). Absürt kart → `muhur-absurd.svg` (adaçayı mum, pirinç kurdele, lamanın örtüsü bordo; −14° eğik, iki kez sallanır). Uyarı kartı → köşede amber mürekkep çift çizgili "ACİL / URGENT" damgası (`ui.js urgent`, kartta `data-urgent`). Rutin kartlar sade kaldı. Varyantlar temel mühürden renk eşlemesiyle üretildi (betik tekrar gerekirse: renk haritası DEVIR'de değil, SVG yorumlarında tür adı var). **Düzeltme:** "UYARI" rozeti hiç stillenmiyordu (kod `badge warning`, CSS `.badge.warn`) → ikisi de tanımlı. Tarayıcıda ayrı portta üç tür de test edildi. SW `v0.8.6`.
 **Sıradaki adım:** Kullanıcı geri bildirimi; kalan öneriler: dosya klasörü kart, portre çerçevesi köşe süsleri, "Sıradaki evrak →" düğmesi.

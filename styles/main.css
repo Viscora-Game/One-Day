@@ -203,6 +203,16 @@ h2 { font-size: 1.55rem; line-height: 1.2; }
 .choice-label { font-family: var(--serif); font-size: 1.02rem; line-height: 1.3; padding-right: 4px; color: var(--ivory); }
 .choice-hints { display: flex; gap: 7px; min-height: 14px; align-items: center; }
 .ic.mini { width: 14px; height: 14px; fill: var(--ivory-dim); opacity: .75; }
+/* Son yolu açan karar: amber taramalı, daha az ürkütücü */
+.choice.path {
+  --accent: #b9813f;
+  background: linear-gradient(180deg, #2a2620, #1f1c19);
+  background:
+    repeating-linear-gradient(-45deg, rgba(208,138,68,.06) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, #2a2620, #1f1c19);
+  border-color: rgba(208,138,68,.35);
+}
+.hint-path { font-family: var(--type); font-size: .68rem; color: #d08a44; letter-spacing: .06em; text-transform: uppercase; margin-left: 2px; }
 .hint-end { font-family: var(--type); font-size: .68rem; color: #d0545f; letter-spacing: .06em; text-transform: uppercase; }
 
 /* ── Menü katmanı ── */

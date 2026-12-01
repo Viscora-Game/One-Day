@@ -40,6 +40,7 @@ export function newState(name = 'Sayın Lider', rng = Math.random, recent = []) 
     flags: {},
     seen: [],
     crisisUsed: {},
+    pending: [],     // gecikmeli sonuç kartları: [{ id, at }] (seçenekteki next alanından)
     warnedAt: {},
     log: [],
     current: null,   // { kind, id, key }
@@ -79,6 +80,7 @@ function crisisKey(s) {
 }
 
 function eligible(s, c) {
+  if (c.followup) return false;   // sonuç kartları yalnızca sıradan (pending) gelir
   if (s.seen.includes(c.id) && !c.repeat) return false;
   if (c.from && s.month < c.from) return false;
   if (c.to && s.month > c.to) return false;
@@ -134,6 +136,11 @@ export const rivalOf = (s) => s.flags.rakip || 'kasirga';
 // Sıradaki kartı seç ve s.current'a yaz. Seçim zamanı geldiyse null döner.
 export function drawNext(s, rng = Math.random) {
   if (s.ending) return null;
+  // Seçimden önce bekleyen sonuç kartı kaldıysa (ör. Ay 48'de açılan son yolu) önce o gelir
+  if (s.month > TOTAL_MONTHS && s.pending?.length) {
+    const p = s.pending.shift();
+    s.current = { kind: 'card', id: p.id }; return s.current;
+  }
   if (s.month > TOTAL_MONTHS) { s.current = null; return null; }
   if (s.month >= 13) assignBranch(s, rng);
   if (s.month >= RIVAL_MONTH) assignRival(s, rng);
@@ -160,6 +167,12 @@ export function drawNext(s, rng = Math.random) {
 
   // 3) Hikâye kartı (bu ayın)
   let story = CARDS.find(c => c.kind === 'story' && c.at === s.month && eligible(s, c));
+  // Zamanı gelen sonuç kartı (son yolu): hikâye kartı yoksa bu ay gelir, varsa bir ay bekler
+  const due = !story && (s.pending || []).find(p => p.at <= s.month);
+  if (due) {
+    s.pending = s.pending.filter(p => p !== due);
+    s.current = { kind: 'card', id: due.id }; return s.current;
+  }
   // Aynı gruptaki varyantlardan biri seçilir (ör. yemin töreninin farklı versiyonları)
   if (story?.group) story = pickWeighted(CARDS.filter(c => c.kind === 'story' && c.group === story.group && c.at === s.month && eligible(s, c)), rng, s.recent || []);
   if (story) { s.current = { kind: 'card', id: story.id }; return s.current; }
@@ -192,6 +205,8 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
   for (const [k, v] of Object.entries(choice.add || {})) s.counters[k] = Math.max(0, (s.counters[k] || 0) + v);
   for (const [k, v] of Object.entries(choice.setCounter || {})) s.counters[k] = v;
   Object.assign(s.flags, choice.set || {});
+  // Son yolu: oyun hemen bitmez; birkaç ay sonra bir sonuç kartı gelir (orada son ya da geri dönüş)
+  if (choice.next) (s.pending ||= []).push({ id: choice.next.id, at: s.month + (choice.next.in || 1) });
 
   if (card.kind === 'crisis' && choice.rescue) s.crisisUsed[card.id.replace('crisis-', '')] = true;
   if (card.kind !== 'warning' && card.kind !== 'crisis') s.seen.push(card.id);

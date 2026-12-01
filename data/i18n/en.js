@@ -99,7 +99,7 @@ export const CARDS = {
   'C3': { text: 'Greetings, Earth leader. We came to study your planet. Your coffee is excellent. May we talk?',
     c: ['Invite them to the palace', 'Hide, call the General'] },
   'C4-davet': { text: 'We invite you aboard our ship. A short tour. We promise to bring you back. Probably.',
-    c: ['Go (what could go wrong?)', ['Send the Professor', 'The Professor returned with a space potato and a friendship treaty.'], 'Thanks, I get seasick'] },
+    c: [['Go (what could go wrong?)', 'You boarded the ship. The Professor waved from below, notebook in hand, a tear in the eye.'], ['Send the Professor', 'The Professor returned with a space potato and a friendship treaty.'], 'Thanks, I get seasick'] },
   'C4-ates': { text: 'The lights are right above the palace! Confetti cannons are ready. Shall we fire, {lider}?',
     c: ['No! Wave in a friendly way', ['Fire the confetti cannons!', 'The visitors took the confetti as a celebration, left you a cake and flew off.']] },
   'C5': { text: 'News: the visitors have booked an orbit spot to watch election night. They\'d also like popcorn.',
@@ -149,7 +149,7 @@ export const CARDS = {
   'son-gun': { text: 'The election is tomorrow, dear. Say one last thing to the people and I\'ll spread it at the market.',
     c: ['"Whatever happens, thank you."', '"Vote for me or the llamas will be sad."'] },
   'iptal': { text: 'The General whispers in your ear: "One word from you and we... postpone the election. Indefinitely. No one will notice."',
-    c: ['Never. The election goes ahead.', 'Postpone'] },
+    c: ['Never. The election goes ahead.', ['Postpone', 'The election has been postponed "for technical reasons". The General smiled; a first in national history.']] },
 
   // ── ROUTINE ──
   'r-kopru': { text: 'Let\'s build a bridge over the river! Nobody lives on the other side yet, but they will once there\'s a bridge.', c: ['Build it', 'People first, then bridges'] },
@@ -194,10 +194,10 @@ export const CARDS = {
   'x-dejavu': { text: 'Haven\'t we had this meeting before, {lider}? Same coffee, same stain, same Pamuk...', c: ['No, first time', ['One day I woke up and...', 'For a moment the clock seemed to run backwards. Then it passed. Probably.']] },
   'x-ufo': { text: 'Strange lights in the sky! Oh, no... it\'s just Baran\'s drone. It says "Llama Exchange 2.0".', c: ['Confiscate the drone', 'Creative advertising'] },
   'x-pasta': { text: 'The people sent you a giant birthday cake. 4 metres tall. Security can\'t scan it; it\'s too dense.', c: ['Slice it for the people', 'Send it to the lab'] },
-  'x-balik': { text: 'A letter from your old fisherman friend: "There\'s a free spot on the boat. Come, clear your head. Nobody here wants a llama."', c: ['Frame the letter, carry on', 'Drop everything, go fishing'] },
+  'x-balik': { text: 'A letter from your old fisherman friend: "There\'s a free spot on the boat. Come, clear your head. Nobody here wants a llama."', c: ['Frame the letter, carry on', ['Drop everything, go fishing', 'You got on the boat. You told Necla "just for a week". Necla asked for that in writing too.']] },
   'x-pamuk1': { text: 'Pamuk sat on the budget file during the cabinet meeting and fell asleep. Nobody dares take the file.', c: ['Hold the meeting around her', 'Gently lift the cat'] },
   'x-pamuk2': { text: 'Pamuk lay down on the official seal. Every document now bears a paw print.', c: ['Make the paw print the official seal', 'Back to the old seal'] },
-  'x-pamuk3': { text: 'The cabinet approves files placed in front of Pamuk much faster. Efficiency up 40%. There\'s a proposal...', c: ['Make Pamuk Deputy Prime Minister', 'Pamuk is just a cat'] },
+  'x-pamuk3': { text: 'The cabinet approves files placed in front of Pamuk much faster. Efficiency up 40%. There\'s a proposal...', c: [['Make Pamuk Deputy Prime Minister', 'Pamuk took the oath by pressing a paw on the file. Her first act: an afternoon nap.'], 'Pamuk is just a cat'] },
   'x-tabela': { text: 'The "Welcome" sign at the capital\'s entrance has a typo: "Welcom". The people love it.', c: ['Keep it, cultural heritage', 'Fix it'] },
   'x-saat': { text: 'The palace clock is 7 minutes fast. The whole country is set by it. If we fix it, everyone will be 7 minutes late.', c: ['Let the nation live 7 minutes ahead', 'Fix it'] },
 
@@ -276,7 +276,7 @@ export const CARDS = {
   'x3-kabak': { text: 'I grew a 300-kilo pumpkin in my village and named it after you. Will you come and see it?', c: ['Visit', 'Send a letter of congratulations'] },
 
   // ── BATCH 3 — ENDING CHAINS ──
-  'k-robot': { text: 'The robot minister published a report: "The Leader is inefficient. Recommendation: update the Leader." An "Accept" button is blinking on the screen.', c: ['Switch the robot off', 'Press "Accept"'] },
+  'k-robot': { text: 'The robot minister published a report: "The Leader is inefficient. Recommendation: update the Leader." An "Accept" button is blinking on the screen.', c: ['Switch the robot off', ['Press "Accept"', 'Update installing… 3%. Estimated time: "soon".']] },
   'k-nurten-aday': { text: 'That\'s enough, dear. I\'m running for office. From the market stall to the palace!', c: [['Apologise, go to the market', 'Auntie Nurten handed you a tomato. You\'ve made up; probably.'], 'Good luck, Auntie Nurten'] },
   'k-kasirga-dost': { text: 'A confession: I\'m not as against you as I used to be. If the election is neck and neck… we could work together.', c: ['The door is open', 'There\'s no friendship in politics'] },
   'k-lama-rapor': { text: 'The llama advisor has submitted its first official report. One word: "Hay." The cabinet was deeply impressed.', c: ['Implement the report', 'Thank you, next report'] },
@@ -294,9 +294,26 @@ export const CARDS = {
   'r4-yumru': { text: 'I am a real potato. Well, my face is. That mascot wears a costume; I was born this way. I should be the real mascot!', c: ['Make him deputy mascot', 'Keep the costumed mascot'] },
 
   // ── BATCH 5 — ENDING CHAINS (v0.8) ──
-  'k5-salgin': { text: 'The flu has become an epidemic; "plenty of tea" wasn\'t enough. Even the palace is at risk, {lider}.', c: ['Emergency vaccination drive', 'Quarantine yourself in the palace'] },
-  'k5-ekspres': { text: 'The Cheese Express leaves tonight. There\'s an empty seat in the back row. Nobody would notice, {lider}.', c: ['Thanks, I\'m staying', 'Get on board'] },
-  'k5-atas': { text: 'Our paperclip stock has reached 4 billion. We hold half the world\'s paperclip reserve. What shall we do?', c: ['Export the paperclips', 'Found a National Paperclip Museum'] },
+  'k5-salgin': { text: 'The flu has become an epidemic; "plenty of tea" wasn\'t enough. Even the palace is at risk, {lider}.', c: ['Emergency vaccination drive', ['Quarantine yourself in the palace', 'The palace doors are shut. Decisions are now passed under the door.']] },
+  'k5-ekspres': { text: 'The Cheese Express leaves tonight. There\'s an empty seat in the back row. Nobody would notice, {lider}.', c: ['Thanks, I\'m staying', ['Get on board', 'You boarded the train. Captain Raccoon didn\'t punch your ticket: "You\'ll be back anyway," he said.']] },
+  'k5-atas': { text: 'Our paperclip stock has reached 4 billion. We hold half the world\'s paperclip reserve. What shall we do?', c: ['Export the paperclips', ['Found a National Paperclip Museum', 'Construction has begun. At the groundbreaking, a 400-metre paperclip chain was cut instead of a ribbon.']] },
+  // ── ENDING PATHS — follow-up cards ──
+  'y-uzay': { text: 'The tour is over, {lider}. The window back to Earth closes in 10 minutes. The next one opens in 12 years. Meanwhile, you\'re invited to an intergalactic contest.',
+    c: ['Stay, enter the contest', ['Go back, bring the treaty', 'You\'re back. The country managed a month without you; Necla kept 300 forms waiting. But there\'s a friendship treaty in your pocket.']] },
+  'y-ertele': { text: 'The people are in the square, dear. I\'ve brought a ballot box myself. If you won\'t hold the election, we\'ll hold it at the market; a tomato crate makes a fine ballot box.',
+    c: ['Keep it postponed', ['Fine, hold the election', 'The election is back on the calendar. The General didn\'t speak for a week. Stella Mic opened a file called "The Postponed Election".']] },
+  'y-balik': { text: 'You\'ve been on the boat for a week. The country is managing without you; a little too well, in fact. Pamuk has started chairing cabinet meetings. Will you come back, {lider}?',
+    c: ['I\'m not coming back. Draft my resignation.', ['Go back to your post', 'You\'re back, with three fish and a new calm. Necla placed 412 pending forms on your desk.'], ['Summon the cabinet to the boat', 'The cabinet met at sea. Baran got seasick, so the budget passed without a single objection.']] },
+  'y-pamuk': { text: 'Pamuk is in her third month as Deputy Prime Minister. The cabinet now puts files in front of her, not you. There\'s a new proposal: the title of "Leader" should pass to Pamuk as well.',
+    c: ['Agreed. Pamuk shall lead.', ['No, I have the final say', 'In protest, Pamuk slept on your desk for three days. Not a single file could be signed.']] },
+  'y-robot': { text: 'The update is at 97%. The robot minister makes half the decisions before you do; the trains run on time, but nobody laughs. The "Cancel" button is still there, {lider}.',
+    c: ['Wait for 100%', ['Press "Cancel"', 'Update cancelled. The robot minister was switched off; its last message: "Thank you for your feedback."']] },
+  'y-karantina': { text: 'The epidemic has receded, {lider}. You can open the door. For two months the people have known you only by the notes slipped under it.',
+    c: ['I\'ll wait a little longer', ['Open the door, launch the vaccination drive', 'You opened the door. The sun blinded you. The people applauded; someone asked, "Still contagious?"']] },
+  'y-ekspres': { text: 'Ten minutes to the border, {lider}. Last station. Get off here and you\'ll be at the palace by morning; nobody will notice. Probably.',
+    c: ['Carry on, one way', ['Get off, go back to the palace', 'By morning you were having breakfast at the palace. But Stella Mic found a photo: you, in the cheese wagon.']] },
+  'y-atas': { text: 'The museum has become the centre of world tourism. The board has an offer: step down as leader and become chief curator. Speaking as the Court of Accounts: the pay is better.',
+    c: ['Accept, become curator', ['Thanks, the country needs me', 'The museum keeps bringing money into the country. Every Sunday you secretly go and count paperclips.']] },
   // ── WARNINGS ──
   'warn-halk':   { text: 'Dear, nobody mentions your name at the market any more. The pots and pans are talking. Be careful.', c: ['Hand out a bonus', 'I hear you, Auntie Nurten'] },
   'warn-hazine': { text: 'The treasury is at a critical level. There\'s a ballpoint pen and a coin for heads-or-tails left in the safe.', c: ['Emergency austerity package', 'We\'ll find a way'] },

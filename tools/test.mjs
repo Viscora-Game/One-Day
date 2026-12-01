@@ -61,6 +61,41 @@ check('seçenek etkilerindeki anahtarlar geçerli', () => {
     if (ch.end && !ENDINGS[ch.end]) fail(`${c.id}: tanımsız son "${ch.end}"`);
   }
 });
+check('son yolları: next → sonuç kartı geçerli, her sonuç kartında son + geri dönüş var', () => {
+  const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
+  const referenced = new Set();
+  for (const c of CARDS) for (const ch of c.choices) if (ch.next) {
+    const f = byId[ch.next.id];
+    referenced.add(ch.next.id);
+    if (!f) fail(`${c.id}: next → tanımsız kart ${ch.next.id}`);
+    else if (!f.followup) fail(`${c.id}: next → ${ch.next.id} followup değil (rastgele de çıkar)`);
+    if (ch.end) fail(`${c.id}: aynı seçenekte hem end hem next`);
+  }
+  for (const c of CARDS.filter(c => c.followup)) {
+    if (!referenced.has(c.id)) fail(`${c.id}: hiçbir seçenek bu sonuç kartına yol açmıyor`);
+    if (!c.choices.some(ch => ch.end)) fail(`${c.id}: son seçeneği yok`);
+    if (!c.choices.some(ch => !ch.end)) fail(`${c.id}: geri dönüş seçeneği yok`);
+  }
+});
+check('son yolları: sonuç kartı zamanında gelir (Ay 48\'de açılsa bile seçimden önce)', () => {
+  for (const [id, month] of [['x-balik', 20], ['x-pamuk3', 30], ['iptal', 47], ['iptal', 48]]) {
+    const card = CARDS.find(c => c.id === id);
+    const ci = card.choices.findIndex(ch => ch.next);
+    const s = newState('Test'); s.month = month; s.counters.authority = 3; s.counters.pamuk = 2;
+    s.stats = { halk: 30, hazine: 50, duzen: 50, itibar: 50 }; s.rel.general = 60;
+    s.current = { kind: 'card', id };
+    applyChoice(s, ci);
+    let got = null;
+    for (let i = 0; i < 6 && !got; i++) {
+      if (!drawNext(s)) break;
+      const c = resolveCard(s.current);
+      if (c.id === card.choices[ci].next.id) got = s.month;
+      else applyChoice(s, visibleChoices(s, c).findIndex(ch => !ch.end && !ch.next));
+    }
+    if (!got) fail(`${id} (Ay ${month}): sonuç kartı gelmedi`);
+    else if (got - month > card.choices[ci].next.in + 2) fail(`${id}: sonuç kartı geç geldi (Ay ${got})`);
+  }
+});
 check('sonlar: sıra listesi ile tanımlar uyumlu, portre var', () => {
   for (const k of ENDING_ORDER) {
     if (!ENDINGS[k]) fail(`ENDING_ORDER içinde tanımsız ${k}`);

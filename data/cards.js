@@ -177,7 +177,7 @@ export const CARDS = [
   { id: 'C4-davet', kind: 'story', at: 32, when: s => s.flags.branch === 'C' && s.flags.uzayliDost, who: 'uzayli',
     text: 'Sizi gemimize davet ediyoruz. Kısa bir tur. Söz, geri getiririz. Muhtemelen.',
     choices: [
-      { t: 'Git (ne olabilir ki?)', end: 'E5', key: true },
+      { t: 'Git (ne olabilir ki?)', set: { uzayTuru: true }, next: { id: 'y-uzay', in: 1 }, key: true, res: 'Gemiye bindiniz. Profesör aşağıdan el salladı; elinde not defteri, gözünde yaş.' },
       { t: 'Profesör gitsin', fx: { itibar: 10 }, rel: { prof: 30 }, set: { branchWin: true }, key: true, res: 'Profesör geri döndü. Elinde uzay patatesi ve bir dostluk antlaşması var.' },
       { t: 'Teşekkürler, beni deniz tutar', fx: { itibar: -5 }, set: { branchFail: true } },
     ] },
@@ -308,7 +308,7 @@ export const CARDS = [
     text: 'General kulağınıza fısıldıyor: "Bir sözünüzle seçimi... erteleriz. Süresiz. Kimse fark etmez."',
     choices: [
       { t: 'Asla. Seçim olacak.', rel: { general: -10 }, fx: { duzen: -3 }, key: true },
-      { t: 'Ertele', end: 'H4', key: true },
+      { t: 'Ertele', set: { secimErtele: true }, add: { authority: 1 }, next: { id: 'y-ertele', in: 1 }, key: true, res: 'Seçim "teknik nedenlerle" ertelendi. General gülümsedi; bu, ülke tarihinde ilk kez görüldü.' },
     ] },
 
   // ───────────── RUTİN KARTLAR ─────────────
@@ -396,13 +396,13 @@ export const CARDS = [
     choices: [{ t: 'Kesip halka dağıt', fx: { halk: 7 }, add: { risk: 1 } }, { t: 'Laboratuvara gönder', fx: { halk: -4, duzen: 2 } }] },
   { id: 'x-balik', kind: 'absurd', from: 18, when: s => Object.values(s.stats).some(v => v <= 35), who: 'vatandas',
     text: 'Eski balıkçı arkadaşınızdan mektup var: "Teknede bir yer boş. Gel, kafa dinle. Burada kimse lama istemiyor."',
-    choices: [{ t: 'Mektubu çerçevelet, devam', fx: { halk: 2 } }, { t: 'Her şeyi bırak, balığa çık', end: 'E7', key: true }] },
+    choices: [{ t: 'Mektubu çerçevelet, devam', fx: { halk: 2 } }, { t: 'Her şeyi bırak, balığa çık', set: { balikta: true }, next: { id: 'y-balik', in: 1 }, key: true, res: 'Tekneye bindiniz. Necla Hanım\'a "yalnızca bir haftalığına" dediniz. Necla Hanım bunu da yazılı istedi.' }] },
   { id: 'x-pamuk1', kind: 'absurd', from: 6, who: 'pamuk', text: 'Pamuk kabine toplantısında bütçe dosyasının üstüne oturdu ve uyudu. Kimse dosyayı almaya cesaret edemiyor.',
     choices: [{ t: 'Toplantıyı onun etrafında sürdür', fx: { halk: 3, duzen: -2 }, add: { pamuk: 1 } }, { t: 'Kediyi nazikçe kaldır', fx: { duzen: 2 }, rel: { necla: -5 } }] },
   { id: 'x-pamuk2', kind: 'absurd', when: s => s.counters.pamuk >= 1, who: 'pamuk', text: 'Pamuk resmi mührün üstüne yattı. Artık bütün belgelerde bir pati izi var.',
     choices: [{ t: 'Pati izi resmi mühür olsun', fx: { halk: 5, itibar: -3 }, add: { pamuk: 1 } }, { t: 'Eski mühüre dönün', fx: { duzen: 2 } }] },
   { id: 'x-pamuk3', kind: 'absurd', when: s => s.counters.pamuk >= 2, weight: 3, who: 'necla', text: 'Kabine, Pamuk\'un önüne konan dosyaları çok daha hızlı onaylıyor. Verimlilik %40 arttı. Bir öneri var...',
-    choices: [{ t: 'Pamuk\'u Başbakan Yardımcısı yap', end: 'G1', key: true }, { t: 'Pamuk sadece bir kedi', fx: { duzen: 3 } }] },
+    choices: [{ t: 'Pamuk\'u Başbakan Yardımcısı yap', fx: { duzen: 4 }, set: { pamukYardimci: true }, next: { id: 'y-pamuk', in: 3 }, key: true, res: 'Pamuk yemin etti: patisini dosyaya bastı. İlk icraatı öğle uykusu oldu.' }, { t: 'Pamuk sadece bir kedi', fx: { duzen: 3 } }] },
   { id: 'x-tabela', kind: 'absurd', who: 'vatandas', text: 'Başkent girişindeki "Hoş Geldiniz" tabelasında yazım hatası var: "Hoş Geldinz". Halk bunu sevdi.',
     choices: [{ t: 'Böyle kalsın, kültürel miras', fx: { halk: 5, itibar: -2 } }, { t: 'Düzeltin', fx: { duzen: 2, hazine: -2 } }] },
   { id: 'x-saat', kind: 'absurd', who: 'necla', text: 'Saray saati 7 dakika ileri. Bütün ülke saraya göre ayarlı. Düzeltirsek herkes 7 dakika geç kalacak.',
@@ -554,7 +554,7 @@ export const CARDS = [
   // ───────────── PARTİ 3 — SON ZİNCİRLERİ ─────────────
   { id: 'k-robot', kind: 'absurd', from: 15, weight: 4, when: s => s.flags.robotBakan, who: 'isinsan',
     text: 'Robot bakan bir rapor yayınladı: "Lider verimsiz. Öneri: Lider güncellensin." Ekranda bir "Kabul Et" düğmesi yanıp sönüyor.',
-    choices: [{ t: 'Robotu kapatın', fx: { duzen: -3 }, set: { robotBakan: false } }, { t: '"Kabul Et"e bas', end: 'E9', key: true }] },
+    choices: [{ t: 'Robotu kapatın', fx: { duzen: -3 }, set: { robotBakan: false } }, { t: '"Kabul Et"e bas', set: { guncelleme: true }, next: { id: 'y-robot', in: 2 }, key: true, res: 'Güncelleme yükleniyor… %3. Tahmini süre: "yakında".' }] },
   { id: 'k-nurten-aday', kind: 'routine', from: 24, weight: 5, when: s => ((s.rel.nurten ?? 50) <= 25 || s.stats.halk <= 20) && !s.flags.nurtenAday, who: 'nurten',
     text: 'Artık yeter evladım. Ben aday oluyorum. Pazar tezgâhından saraya!',
     choices: [{ t: 'Özür dile, pazara git', fx: { halk: -2 }, rel: { nurten: 30 }, res: 'Nurten Teyze size bir domates uzattı. Barıştınız; galiba.' }, { t: 'Bol şans Nurten Teyze', set: { nurtenAday: true }, key: true }] },
@@ -594,13 +594,64 @@ export const CARDS = [
   // ───────────── PARTİ 5 — SON ZİNCİRLERİ (v0.8) ─────────────
   { id: 'k5-salgin', kind: 'routine', from: 14, weight: 4, when: s => s.flags.cayKarari, who: 'zebra',
     text: 'Grip salgına döndü; "bol çay" yetmedi. Saray da risk altında, {lider}.',
-    choices: [{ t: 'Acil aşı seferberliği', fx: { hazine: -15, halk: 6 }, set: { cayKarari: false } }, { t: 'Kendini sarayda karantinaya al', end: 'E10', key: true }] },
+    choices: [{ t: 'Acil aşı seferberliği', fx: { hazine: -15, halk: 6 }, set: { cayKarari: false } }, { t: 'Kendini sarayda karantinaya al', fx: { halk: -4 }, set: { karantina: true }, next: { id: 'y-karantina', in: 2 }, key: true, res: 'Saray kapıları kapandı. Kararlar artık kapının altından iletiliyor.' }] },
   { id: 'k5-ekspres', kind: 'routine', weight: 4, when: s => s.flags.peynirEkspres && Object.values(s.stats).some(v => v <= 30), who: 'rakun',
     text: 'Peynir Ekspresi bu gece kalkıyor. Arka sırada bir koltuk boş. Kimse fark etmez, {lider}.',
-    choices: [{ t: 'Teşekkürler, kalıyorum', fx: { halk: 2 } }, { t: 'Bin', end: 'E11', key: true }] },
+    choices: [{ t: 'Teşekkürler, kalıyorum', fx: { halk: 2 } }, { t: 'Bin', set: { ekspreste: true }, next: { id: 'y-ekspres', in: 1 }, key: true, res: 'Trene bindiniz. Kaptan Rakun biletinizi kesmedi: "Nasılsa döneceksiniz" dedi.' }] },
   { id: 'k5-atas', kind: 'absurd', from: 18, weight: 3, when: s => s.flags.atasKultur, who: 'karga',
     text: 'Ataş stoğumuz 4 milyar adede ulaştı. Dünya ataş rezervinin yarısı bizde. Ne yapalım?',
-    choices: [{ t: 'Ataşları ihraç et', fx: { hazine: 15, itibar: 2 } }, { t: 'Ulusal Ataş Müzesi kur', end: 'G5', key: true }] },
+    choices: [{ t: 'Ataşları ihraç et', fx: { hazine: 15, itibar: 2 } }, { t: 'Ulusal Ataş Müzesi kur', fx: { hazine: -6, itibar: 3 }, set: { atasMuze: true }, next: { id: 'y-atas', in: 3 }, key: true, res: 'Müze inşaatı başladı. Açılışta kurdele yerine 400 metrelik bir ataş zinciri kesildi.' }] },
+  // ───────────── SON YOLLARI — sonuç kartları (K-034) ─────────────
+  // Bir seçenekteki next: { id, in } bu kartları birkaç ay sonraya sıraya koyar. Burada son ya da bedelli geri dönüş seçilir.
+  { id: 'y-uzay', kind: 'absurd', followup: true, who: 'uzayli',
+    text: 'Tur bitti, {lider}. Dünya\'ya dönüş penceresi 10 dakika sonra kapanıyor. Bir sonraki pencere 12 yıl sonra. Bu arada galaksiler arası bir yarışmaya davetlisiniz.',
+    choices: [
+      { t: 'Kal, yarışmaya katıl', end: 'E5', key: true },
+      { t: 'Dön, antlaşmayı getir', fx: { itibar: 8, duzen: -6, halk: -3 }, set: { branchWin: true }, key: true, res: 'Döndünüz. Ülke bir ay sizsiz idare etti; Necla Hanım 300 formu bekletti. Ama cebinizde bir dostluk antlaşması var.' },
+    ] },
+  { id: 'y-ertele', kind: 'routine', followup: true, who: 'nurten',
+    text: 'Halk meydanda evladım. Ben de elimde bir sandıkla geldim. Seçimi siz yapmazsanız biz pazarda yaparız; domates kasası da sandık olur.',
+    choices: [
+      { t: 'Erteleme sürsün', end: 'H4', key: true },
+      { t: 'Tamam, seçim olsun', fx: { halk: 4, duzen: -6 }, rel: { general: -20, nurten: 10 }, set: { secimErtele: false }, add: { scandal: 1 }, key: true, res: 'Seçim takvime geri döndü. General bir hafta konuşmadı. Yıldız Mikrofon "Ertelenen Seçim" dosyasını not aldı.' },
+    ] },
+  { id: 'y-balik', kind: 'routine', followup: true, who: 'necla',
+    text: 'Bir haftadır teknedesiniz. Ülke sizsiz idare ediyor; hatta biraz fazla iyi. Pamuk kabine toplantılarına başkanlık etmeye başladı. Dönecek misiniz {lider}?',
+    choices: [
+      { t: 'Dönmüyorum. İstifa dilekçemi yaz.', end: 'E7', key: true },
+      { t: 'Dön, görevine sarıl', fx: { halk: 5, duzen: -4 }, rel: { necla: -5 }, set: { balikta: false }, res: 'Döndünüz. Yanınızda üç balık ve yeni bir sakinlik var. Necla Hanım bekleyen 412 formu masanıza koydu.' },
+      { t: 'Kabineyi tekneye çağır', fx: { halk: 6, hazine: -6, itibar: -3 }, rel: { baran: -10 }, set: { balikta: false }, res: 'Kabine toplantısı denizde yapıldı. Baran Bey\'i dalga tuttu; bütçe bu yüzden hiç itirazsız geçti.' },
+    ] },
+  { id: 'y-pamuk', kind: 'absurd', followup: true, who: 'necla',
+    text: 'Pamuk Başbakan Yardımcılığının üçüncü ayında. Kabine dosyaları artık sizin değil onun önüne koyuyor. Yeni bir öneri var: "Lider" unvanı da Pamuk\'a geçsin.',
+    choices: [
+      { t: 'Kabul. Pamuk lider olsun.', end: 'G1', key: true },
+      { t: 'Hayır, son söz benim', fx: { duzen: -4, halk: -3 }, rel: { necla: -5 }, set: { pamukYardimci: false }, res: 'Pamuk tepki olarak üç gün masanızın üstünde uyudu. O üç gün hiçbir dosya imzalanamadı.' },
+    ] },
+  { id: 'y-robot', kind: 'absurd', followup: true, who: 'isinsan',
+    text: 'Güncelleme %97\'de. Robot bakan kararların yarısını sizden önce veriyor; trenler zamanında kalkıyor ama kimse gülmüyor. "İptal" düğmesi hâlâ orada, {lider}.',
+    choices: [
+      { t: 'Bekle, %100 olsun', end: 'E9', key: true },
+      { t: '"İptal"e bas', fx: { duzen: -6, hazine: -5 }, rel: { isinsan: -15 }, set: { robotBakan: false, guncelleme: false }, key: true, res: 'Güncelleme iptal edildi. Robot bakan kapatıldı; son mesajı: "Geri bildiriminiz için teşekkürler."' },
+    ] },
+  { id: 'y-karantina', kind: 'routine', followup: true, who: 'zebra',
+    text: 'Salgın geriledi, {lider}. Kapıyı açabilirsiniz. Halk sizi iki aydır yalnızca kapının altından çıkan notlardan tanıyor.',
+    choices: [
+      { t: 'Biraz daha bekleyeyim', end: 'E10', key: true },
+      { t: 'Kapıyı aç, aşı seferberliğini başlat', fx: { hazine: -10, halk: 6 }, set: { karantina: false, cayKarari: false }, res: 'Kapıyı açtınız. Güneş gözünüzü aldı. Halk alkışladı; biri "Hâlâ bulaşıcı mı?" diye sordu.' },
+    ] },
+  { id: 'y-ekspres', kind: 'routine', followup: true, who: 'rakun',
+    text: 'Sınıra 10 dakika var, {lider}. Son istasyon. Burada inerseniz sabaha sarayda olursunuz; kimse fark etmez. Belki.',
+    choices: [
+      { t: 'Devam, tek yön', end: 'E11', key: true },
+      { t: 'İn, saraya dön', fx: { itibar: -4, halk: -3 }, add: { scandal: 1 }, set: { ekspreste: false }, res: 'Sabah sarayda kahvaltı ediyordunuz. Ama Yıldız Mikrofon bir fotoğraf buldu: peynir vagonunda siz.' },
+    ] },
+  { id: 'y-atas', kind: 'absurd', followup: true, who: 'karga',
+    text: 'Müze dünya turizminin merkezi oldu. Yönetim kurulu bir teklif sunuyor: liderliği bırakın, baş küratör olun. Sayıştay olarak söyleyeyim; maaşı daha iyi.',
+    choices: [
+      { t: 'Kabul, küratör ol', end: 'G5', key: true },
+      { t: 'Teşekkürler, ülke beni bekliyor', fx: { hazine: 10, itibar: 3 }, res: 'Müze ülkeye para kazandırmaya devam ediyor. Siz her pazar gizlice gidip ataş sayıyorsunuz.' },
+    ] },
 ];
 
 // ───────────── UYARI KARTLARI (istatistik ≤ 20) ─────────────

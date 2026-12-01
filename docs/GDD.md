@@ -70,6 +70,7 @@ Nadir koşullarla açılır (ör. ülkeyi yanlışlıkla danışmanın kedisine 
 2. **Kriz zinciri:** Eşik aşılınca 1–3 kartlık kurtulma şansı verilir; başarısız olunursa son gelir.
 3. **Neden belli:** Son ekranında hangi kararların buraya götürdüğü kısaca gösterilir ("Şu 3 karar seni buraya getirdi").
 4. **Koleksiyon:** Her son "sonlar galerisi"ne eklenir; kilitli sonlar ipucuyla görünür.
+5. **Son yolu (K-034):** Kriz kartları dışında hiçbir seçenek oyunu anında bitirmez. Sonu olan bir karar bir *son yolu* açar ("Bu karar her şeyi değiştirebilir"): oyun sürer, 1–3 ay sonra bir sonuç kartı gelir; orada ya son seçilir ya da bedelli geri dönülür. "Bu kararın geri dönüşü yok" etiketi yalnızca son adımda (kriz kartı, sonuç kartı) görünür.
 
 ### 7.6 Anlatım kuralı (Play Store / PEGI 12)
 Darbe, ölüm, devrilme **ekran dışında, grafik olmayan, mizahi/ironik** anlatılır; kan, yaralanma görseli, gerçekçi silah detayı yok. Gerçek tarihî darbe/suikastlere gönderme yok.
