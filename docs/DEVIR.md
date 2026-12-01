@@ -18,6 +18,16 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Üst üste binen yazılar (kullanıcı: "yazılar üst üste oluyor, iyice düzelt")
+**Yapılanlar:**
+- **Karne:** her metin `fitText` ile kendi alanına sığar (önce harf aralığı, sonra punto küçülür, en son "…"). Uzun mühürler ("GÖREVDEN ALINDI") için mühür kutusu da küçülür. En kötü durumlar test edildi: 24 karakterlik ad, "The Leader from the Market", "Gen. Fırtına Demirdöven", uzun karar metni, 0/100 göstergeler, uç yoklama değerleri — TR ve EN.
+- **Üst bar (HUD):** alt kısmı saydam geçişliydi; kaydırınca "Yıl 1 · Ocak" ve gösterge adları alttaki metinlerle (not kâğıdı vb.) üst üste görünüyordu → tamamen opak, kenarlara kadar uzanıyor, altında gölge.
+- **Açılır pencereler:** dolunca içerik sıkışıp üst üste biniyordu (kısa ekranda karne düğmeleri resmin üstündeydi) → `.sheet > * { flex-shrink: 0 }`, karne resmi en fazla 58dvh. Pencere artık üst barın altından başlıyor (`calc(100dvh - 7.25rem)`, yazı boyutuyla ölçeklenir), arka plan biraz daha koyu.
+- **Doğrulama:** Tarayıcıda otomatik çakışma taraması (her metin ve resim/düğme kutusunu ölçüp görünür şekilde üst üste binenleri raporlayan betik; başlık, yardım, ayarlar, galeri, giriş, kart+ipucu+kaydırma, menü, kabine, sonuç, yoklama, kriz, seçim gecesi, son, karne penceresi) — TR 360 px normal, TR 360 px büyük, EN 320 px çok büyük. Kalan bulgular: son ekranındaki mühür (bilerek portrenin üstünde) ve kaydırılmış pencerede kırpılan satırlar (görünmez). Betik repoya eklenmedi (öneri: `tools/` altına tarayıcı tarama aracı olarak eklenebilir). SW `v0.8.10`.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Karne paylaşımı düzeltmesi (kullanıcı: "Paylaş da İndir de indiriyor")
 **Neden:** `shareReport` resim paylaşımı desteklenmediğinde ya da `navigator.share` hata verdiğinde sessizce indirmeye düşüyordu; kullanıcı neyin olduğunu göremiyordu.
 **Yapılanlar:** Paylaş artık 3 adımlı: (1) resim dosyası (Web Share) → (2) tarayıcı dosya paylaşamıyorsa bağlantı + metin paylaşılır → (3) o da yoksa karne indirilir ve paylaşım metni panoya kopyalanır. Her durumda pencerede açıklama ve kod (`NoShare`, `NoFileShare`, `NotAllowedError` vb.) yazar → kullanıcının cihazındaki asıl sebep görülebilecek. Dosya adı ASCII'ye sadeleştirildi (`safeFileName`: "Sayın Lider" → `donem-karnesi-sayin-lider.png`), Türkçe karakterli adlar bazı Android paylaşım ekranlarında sorun çıkarabiliyor. Tarayıcı panelinde (paylaşım desteği yok) yedek yol test edildi. SW `v0.8.9`.

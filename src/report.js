@@ -28,25 +28,27 @@ function spaced(ctx, text, x, y, spacing, align = 'left') {
   return width;
 }
 
-// Satır kaydırma: en fazla maxLines satır, taşarsa "…"
-function wrap(ctx, text, maxW, maxLines) {
-  const words = String(text).split(/\s+/);
-  const lines = [];
-  let line = '';
-  for (const w of words) {
-    const test = line ? line + ' ' + w : w;
-    if (ctx.measureText(test).width <= maxW) { line = test; continue; }
-    if (line) lines.push(line);
-    line = w;
-    if (lines.length === maxLines) break;
+// Yazıyı genişliğe sığdır: önce harf aralığı daralır, sonra punto küçülür (min'e kadar), en son "…" ile kırpılır.
+// Hiçbir metin kendi alanından taşmasın diye karnedeki TÜM yazılar bununla çizilir.
+function fitText(ctx, text, o) {
+  const { x, y, maxW, family, weight = '700', style = '', align = 'left' } = o;
+  let size = o.size, sp = o.spacing || 0;
+  const min = o.min || Math.round(o.size * 0.6);
+  let t = String(text);
+  const setFont = () => { ctx.font = `${style} ${weight} ${size}px ${family}`.trim(); };
+  const measure = (str) => (sp ? [...str].reduce((a, ch) => a + ctx.measureText(ch).width, 0) + sp * ([...str].length - 1) : ctx.measureText(str).width);
+  setFont();
+  while (measure(t) > maxW && (sp > 0 || size > min)) {
+    if (sp > 0) sp = Math.max(0, sp - 1); else size -= 1;
+    setFont();
   }
-  if (lines.length < maxLines && line) lines.push(line);
-  if (lines.length === maxLines && words.join(' ') !== lines.join(' ')) {
-    let last = lines[maxLines - 1];
-    while (ctx.measureText(last + '…').width > maxW && last.length) last = last.slice(0, -1);
-    lines[maxLines - 1] = last.replace(/[\s,;:.]+$/, '') + '…';
+  if (measure(t) > maxW) {
+    while (t.length > 1 && measure(t + '…') > maxW) t = t.slice(0, -1);
+    t = t.replace(/[\s,;:.·]+$/, '') + '…';
   }
-  return lines;
+  if (sp) spaced(ctx, t, x, y, sp, align);
+  else { const prev = ctx.textAlign; ctx.textAlign = align; ctx.fillText(t, x, y); ctx.textAlign = prev; }
+  return size;
 }
 
 function frame(ctx) {
@@ -71,19 +73,23 @@ function frame(ctx) {
 function stamp(ctx, text, x, y, angle) {
   ctx.save();
   ctx.translate(x, y); ctx.rotate(angle);
-  ctx.font = `700 40px ${TYPE}`;
-  const w = [...text].reduce((a, ch) => a + ctx.measureText(ch).width, 0) + 6 * (text.length - 1) + 44;
+  // Uzun mühürler ("GÖREVDEN ALINDI") için punto ve aralık küçülür; kutu en fazla maxBox genişliğinde
+  const maxBox = 380;
+  let size = 40, sp = 6, w = 0;
+  const measure = () => { ctx.font = `700 ${size}px ${TYPE}`; return [...text].reduce((a, ch) => a + ctx.measureText(ch).width, 0) + sp * ([...text].length - 1) + size * 1.1; };
+  while ((w = measure()) > maxBox && size > 22) { if (sp > 3) sp -= 1; else size -= 1; }
+  const h = size * 1.7;
   ctx.globalAlpha = 0.92;
-  ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.strokeRect(-w / 2, -34, w, 68);
-  ctx.lineWidth = 2; ctx.strokeRect(-w / 2 - 8, -42, w + 16, 84);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = Math.max(3, size / 8); ctx.strokeRect(-w / 2, -h / 2, w, h);
+  ctx.lineWidth = 2; ctx.strokeRect(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16);
   ctx.fillStyle = C.ink; ctx.textBaseline = 'middle';
-  spaced(ctx, text, 0, 2, 6, 'center');
+  spaced(ctx, text, 0, 2, sp, 'center');
   ctx.restore();
 }
 
 function statBar(ctx, x, y, w, label, value) {
-  ctx.font = `700 22px ${TYPE}`; ctx.fillStyle = C.ivoryDim; ctx.textBaseline = 'alphabetic';
-  spaced(ctx, label.toLocaleUpperCase(), x, y, 3);
+  ctx.fillStyle = C.ivoryDim; ctx.textBaseline = 'alphabetic';
+  fitText(ctx, label.toLocaleUpperCase(), { x, y, maxW: w - 70, size: 22, family: TYPE, spacing: 3 });
   ctx.font = `700 26px ${SERIF}`; ctx.fillStyle = value <= 20 ? C.ink : C.brass; ctx.textAlign = 'right';
   ctx.fillText(String(Math.round(value)), x + w, y); ctx.textAlign = 'left';
   const by = y + 14;
@@ -109,8 +115,9 @@ function trend(ctx, x, y, w, h, points, labels) {
     ctx.fillStyle = last ? (v > 50 ? C.brass : C.ink) : C.coal;
     ctx.strokeStyle = C.brass; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(px(i), py(v), last ? 10 : 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.font = `700 18px ${TYPE}`; ctx.fillStyle = C.ivoryDim; ctx.textAlign = 'center';
-    ctx.fillText(labels[i] || '', px(i), y + h + 30);
+    ctx.fillStyle = C.ivoryDim;
+    const slot = points.length > 1 ? w / (points.length - 1) - 10 : w;
+    fitText(ctx, labels[i] || '', { x: px(i), y: y + h + 30, maxW: slot, size: 18, min: 12, family: TYPE, align: 'center' });
     ctx.font = `700 22px ${SERIF}`; ctx.fillStyle = C.ivory;
     ctx.fillText(`%${Math.round(v)}`, px(i), py(v) - 18);
   });
@@ -133,14 +140,14 @@ export async function renderReport(data) {
   frame(ctx);
 
   // ── Başlık ──
-  ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.brass; ctx.font = `700 24px ${TYPE}`;
-  spaced(ctx, L.country.toLocaleUpperCase(), W / 2, 112, 6, 'center');
-  ctx.font = `700 64px ${SERIF}`; ctx.fillStyle = C.ivory; ctx.textAlign = 'center';
-  ctx.fillText(L.title, W / 2, 186);
+  const TW = W - 220;  // başlık/alt yazı için güvenli genişlik (çerçeve + mühür payı)
+  ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.brass;
+  fitText(ctx, L.country.toLocaleUpperCase(), { x: W / 2, y: 112, maxW: TW, size: 24, family: TYPE, spacing: 6, align: 'center' });
+  ctx.fillStyle = C.ivory;
+  fitText(ctx, L.title, { x: W / 2, y: 186, maxW: TW, size: 64, family: SERIF, align: 'center' });
   ctx.fillStyle = C.brass; ctx.fillRect(W / 2 - 40, 208, 80, 3);
-  ctx.font = `italic 30px ${SERIF}`; ctx.fillStyle = C.ivoryDim;
-  ctx.fillText(`${data.leader} · ${L.served}`, W / 2, 258);
-  ctx.textAlign = 'left';
+  ctx.fillStyle = C.ivoryDim;
+  fitText(ctx, `${data.leader} · ${L.served}`, { x: W / 2, y: 258, maxW: TW, size: 30, min: 20, family: SERIF, style: 'italic', weight: '400', align: 'center' });
 
   // ── Portre + mühür ──
   const P = 360, px = (W - P) / 2, py = 286;
@@ -159,12 +166,10 @@ export async function renderReport(data) {
   }
 
   // ── Son adı ──
-  ctx.textAlign = 'center';
-  ctx.font = `700 22px ${TYPE}`; ctx.fillStyle = C.ivoryDim;
-  spaced(ctx, data.category.toLocaleUpperCase(), W / 2, 704, 5, 'center');
-  ctx.font = `700 58px ${SERIF}`; ctx.fillStyle = C.brass;
-  ctx.fillText(`“${data.endingTitle}”`, W / 2, 768);
-  ctx.textAlign = 'left';
+  ctx.fillStyle = C.ivoryDim;
+  fitText(ctx, data.category.toLocaleUpperCase(), { x: W / 2, y: 704, maxW: TW, size: 22, family: TYPE, spacing: 5, align: 'center' });
+  ctx.fillStyle = C.brass;
+  fitText(ctx, `“${data.endingTitle}”`, { x: W / 2, y: 768, maxW: W - 180, size: 58, min: 34, family: SERIF, align: 'center' });
 
   // ── Bilgi şeridi: oy / rakip / sonlar ──
   const cells = [
@@ -178,32 +183,31 @@ export async function renderReport(data) {
   cells.forEach(([k, v], i) => {
     const cx = 80 + cw * i + cw / 2;
     if (i) { ctx.beginPath(); ctx.moveTo(80 + cw * i, cy + 18); ctx.lineTo(80 + cw * i, cy + 86); ctx.stroke(); }
-    ctx.font = `700 18px ${TYPE}`; ctx.fillStyle = C.ivoryDim; spaced(ctx, k.toLocaleUpperCase(), cx, cy + 36, 3, 'center');
-    ctx.font = `700 ${String(v).length > 16 ? 26 : 34}px ${SERIF}`; ctx.fillStyle = C.ivory; ctx.textAlign = 'center';
-    ctx.fillText(wrap(ctx, v, cw - 24, 1)[0], cx, cy + 80); ctx.textAlign = 'left';
+    ctx.fillStyle = C.ivoryDim;
+    fitText(ctx, k.toLocaleUpperCase(), { x: cx, y: cy + 36, maxW: cw - 20, size: 18, min: 12, family: TYPE, spacing: 3, align: 'center' });
+    ctx.fillStyle = C.ivory;
+    fitText(ctx, v, { x: cx, y: cy + 80, maxW: cw - 24, size: 34, min: 20, family: SERIF, align: 'center' });
   });
 
   // ── Göstergeler (sol) + yoklama eğrisi (sağ) ──
   const sy = 952;
-  ctx.font = `700 20px ${TYPE}`; ctx.fillStyle = C.brass; spaced(ctx, L.state.toLocaleUpperCase(), 90, sy, 4);
+  ctx.fillStyle = C.brass; fitText(ctx, L.state.toLocaleUpperCase(), { x: 90, y: sy, maxW: 420, size: 20, min: 14, family: TYPE, spacing: 4 });
   data.stats.forEach((st, i) => statBar(ctx, 90, sy + 42 + i * 48, 400, st.label, st.value));
-  ctx.font = `700 20px ${TYPE}`; ctx.fillStyle = C.brass; spaced(ctx, L.polls.toLocaleUpperCase(), 580, sy, 4);
+  ctx.fillStyle = C.brass; fitText(ctx, L.polls.toLocaleUpperCase(), { x: 580, y: sy, maxW: W - 90 - 580, size: 20, min: 14, family: TYPE, spacing: 4 });
   trend(ctx, 680, sy + 56, 300, 112, data.polls, data.pollLabels);
 
   // ── En akılda kalan karar ──
   if (data.quote) {
     const qy = 1206;
-    ctx.font = `700 18px ${TYPE}`; ctx.fillStyle = C.ivoryDim;
-    spaced(ctx, `${L.quote} · ${data.quote.when} · ${data.quote.who}`.toLocaleUpperCase(), 90, qy - 8, 2);
-    ctx.font = `italic 30px ${SERIF}`; ctx.fillStyle = C.ivory;
-    const lines = wrap(ctx, `“${data.quote.text}”`, W - 180, 1);
-    ctx.fillText(lines[0], 90, qy + 32);
+    ctx.fillStyle = C.ivoryDim;
+    fitText(ctx, `${L.quote} · ${data.quote.when} · ${data.quote.who}`.toLocaleUpperCase(), { x: 90, y: qy - 8, maxW: W - 180, size: 18, min: 13, family: TYPE, spacing: 2 });
+    ctx.fillStyle = C.ivory;
+    fitText(ctx, `“${data.quote.text}”`, { x: 90, y: qy + 32, maxW: W - 180, size: 30, min: 22, family: SERIF, style: 'italic', weight: '400' });
   }
 
   // ── Alt bilgi ──
-  ctx.font = `700 18px ${TYPE}`; ctx.fillStyle = C.brassDim; ctx.textAlign = 'center';
-  spaced(ctx, `${L.game.toLocaleUpperCase()} · ${data.url}`, W / 2, H - 66, 3, 'center');
-  ctx.textAlign = 'left';
+  ctx.fillStyle = C.brassDim;
+  fitText(ctx, `${L.game.toLocaleUpperCase()} · ${data.url}`, { x: W / 2, y: H - 66, maxW: W - 200, size: 18, min: 12, family: TYPE, spacing: 3, align: 'center' });
 
   return new Promise((res) => cv.toBlob((b) => res(b), 'image/png'));
 }
