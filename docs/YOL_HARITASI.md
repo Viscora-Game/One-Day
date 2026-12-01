@@ -77,6 +77,7 @@
 - [ ] F7-02 Kayıt/yükleme + sonlar galerisi kalıcılığı — (Claude)
 - [ ] F7-03 PWA kalıcı yayın (GitHub Pages veya özel alan adı) + Lighthouse PWA kontrolü — (Gemini)
 - [ ] F7-04 TWA paketleme (Bubblewrap / PWABuilder) + Digital Asset Links — (Claude + Kullanıcı)
+  - ⚠️ Aynı köken: intent-filter **yalnızca** `android:pathPrefix="/One-Day/"` ile; host'un tamamını sahiplenen ikinci filtre (Bubblewrap varsayılanı) eklenmez — yoksa diğer projelerin bağlantılarını da açar (bkz. DEVIR 2026-12-02, Eşle Gitsin 3D örneği).
 - [~] Claude F7-05 Play Store hazırlığı — gizlilik politikası (`privacy.html`), mağaza metinleri TR/EN + IARC + Veri güvenliği cevapları (`docs/MAGAZA.md`) hazır; kalan: iletişim e-postası, feature graphic, ekran görüntüleri (Kullanıcı + Gemini)
 - [ ] F7-06 Play Store kapalı test → yayın — (Kullanıcı)
 - [ ] F7-07 (Opsiyonel) Native'e geçiş değerlendirmesi — (Claude)

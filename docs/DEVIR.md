@@ -18,6 +18,15 @@
 ---
 
 ### 2026-12-02 — Ajan: Claude
+**Görev(ler):** "Testçilerde diğer projeler açılıyor" — kullanıcının diğer repoları incelendi (salt okunur, herkese açık GitHub verisi)
+**Asıl sebep (yüksek olasılık):** `esle-gitsin-3d/twa_project/app/src/main/AndroidManifest.xml` satır ~170–175: `autoVerify="true"`, `android:host="viscora-game.github.io"` ve **yol kısıtı olmayan** ikinci bir intent-filter var (ilki doğru: `pathPrefix="/esle-gitsin-3d/"`). Kök repodaki `viscora-game.github.io/.well-known/assetlinks.json` bu uygulamayı (ve `com.viscoragame.app`, `com.mazeoffear.game`) doğruladığı için Android, Eşle Gitsin 3D yüklü telefonlarda `viscora-game.github.io/One-Day/` dahil **tüm** bağlantıları o uygulamada açar. "Bazen" olması: yalnızca o uygulamayı yükleyen testçilerde, bağlantıya dokunarak açıldığında.
+**Düzeltme (o repoda, kullanıcının işi/onayı):** ikinci intent-filter'ı silip yalnızca `pathPrefix` olanı bırakmak → yeni AAB derleyip Play'e yüklemek (imza anahtarı kullanıcıda). Maze of Fear manifestinde host'u sahiplenen filtre görülmedi; `com.viscoragame.app` (Viscora) Android projesi repoda yok, kontrol edilemedi.
+**İkincil sorun:** `viscora/sw.js`, `esle-gitsin-3d/sw.js`, `Maze-of-Fear/sw.js` `activate`'te kendi önbellekleri dışındaki **tüm** önbellekleri siliyor (One-Day'inkini de); `viscora/index.html`'de tüm önbellekleri temizleyen bir kod var. Öneri: her biri yalnızca kendi önekli önbelleklerini silsin (One-Day'deki K-037 gibi). Kök kapsamlı (`/`) SW bulunmadı; `Word-World-`'de SW kaydı görülmedi.
+**One-Day için:** F7-04'e not eklendi — TWA intent-filter yalnızca `/One-Day/` yoluyla.
+
+---
+
+### 2026-12-02 — Ajan: Claude
 **Görev(ler):** Önbellek kırıcı + aynı köken service worker güvenliği (K-037, v0.8.14) — aşağıdaki "sıradaki iş" notu tamamlandı
 **Yapılanlar:**
 - `service-worker.js`: `PREFIX = 'oneday-'`; `activate` yalnızca `oneday-` önekli eski önbellekleri siler (önceden diğer projelerinkini de siliyordu); `fetch` yalnızca `self.registration.scope` altını ele alır; çevrimdışı yedek `caches.match` (tüm köken) yerine yalnızca kendi önbelleği; çevrimdışı sayfa gezinmesinde her zaman kendi `index.html`.
