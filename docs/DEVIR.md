@@ -18,6 +18,13 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Kart türüne göre mühür (öneri 1, kullanıcı onayladı)
+**Yapılanlar:** Kriz kartı → `muhur-kriz.svg` (kömür grisi/siyah mum, bordo kurdele, ortadan çatlak; gelişte kısa titreme). Absürt kart → `muhur-absurd.svg` (adaçayı mum, pirinç kurdele, lamanın örtüsü bordo; −14° eğik, iki kez sallanır). Uyarı kartı → köşede amber mürekkep çift çizgili "ACİL / URGENT" damgası (`ui.js urgent`, kartta `data-urgent`). Rutin kartlar sade kaldı. Varyantlar temel mühürden renk eşlemesiyle üretildi (betik tekrar gerekirse: renk haritası DEVIR'de değil, SVG yorumlarında tür adı var). **Düzeltme:** "UYARI" rozeti hiç stillenmiyordu (kod `badge warning`, CSS `.badge.warn`) → ikisi de tanımlı. Tarayıcıda ayrı portta üç tür de test edildi. SW `v0.8.6`.
+**Sıradaki adım:** Kullanıcı geri bildirimi; kalan öneriler: dosya klasörü kart, portre çerçevesi köşe süsleri, "Sıradaki evrak →" düğmesi.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Hikâye kartı mührü (kullanıcı: "sağ üstteki mühür fazla sade")
 **Yapılanlar:** Düz bordo daire → `assets/ui/muhur.svg`: adaçayı kurdele uçları (pirinç şeritli), SVG filtreyle düzensiz kenarlı ve dokulu akmış bordo mum, basılmış iç halka + noktalı çember, ortada kabartma **lama silüeti** (yandan tam boy, sırtta pirinç örtü), soldan lamba parıltısı. Kartta 62×74 px, 8° eğik, karta "düşme" animasyonu. İlk denemede lama başı çakala (dinî çağrışım riski) benzedi → tam boy silüete çevrildi. SW listesine eklendi, `v0.8.5`; KAYNAKLAR.md'ye yazıldı. Tarayıcıda 375×812 test edildi.
 **Sıradaki adım:** Kullanıcı geri bildirimi; öneriler kullanıcıya sunuldu (aşağıdaki "Öneriler").

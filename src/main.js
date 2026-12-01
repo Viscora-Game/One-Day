@@ -296,7 +296,7 @@ async function renderCard() {
   await paint(`
     <section class="screen game">
       ${header()}
-      <article class="card ${kind}" id="card">
+      <article class="card ${kind}" id="card"${kind === 'warning' ? ` data-urgent="${t('urgent')}"` : ''}>
         <div class="frame"><img src="${portrait(card.who)}" alt="${esc(who.name)}" width="512" height="512"></div>
         <div class="speaker">${badge}<b>${esc(who.name)}</b><span>${esc(who.title)}</span></div>
         <p class="card-text" id="text"></p>

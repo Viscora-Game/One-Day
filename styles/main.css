@@ -138,7 +138,7 @@ h2 { font-size: 1.55rem; line-height: 1.2; }
 .speaker span { font-size: .8rem; color: var(--ivory-dim); }
 .badge { font-size: .62rem; letter-spacing: .12em; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
 .badge.crisis { background: var(--burgundy); color: var(--ivory); }
-.badge.warn { background: #6b4a22; color: var(--ivory); }
+.badge.warn, .badge.warning { background: #6b4a22; color: var(--ivory); }
 .badge.absurd { background: var(--sage); color: var(--ivory); }
 .badge.story { border: 1px solid var(--brass-dim); color: var(--brass); }
 .card-text { font-size: 1.04rem; line-height: 1.5; }
@@ -363,16 +363,32 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--brass); out
 .month.flip { display: inline-block; animation: monthFlip .5s ease; transform-origin: top center; }
 @keyframes monthFlip { 0% { transform: rotateX(0); } 45% { transform: rotateX(90deg); opacity: .2; } 100% { transform: rotateX(0); } }
 
-/* Hikâye kartı: köşede bordo mühür mumu */
-.card.story { position: relative; }
-.card.story::before {
+/* Kart türü mührü (köşede): hikâye = bordo mum · kriz = çatlak siyah mum · absürt = adaçayı mum · uyarı = ACİL damgası */
+.card.story::before, .card.crisis::before, .card.absurd::before {
+  --tilt: 8deg;
   content: ""; position: absolute; top: -18px; right: 8px; width: 62px; height: 74px; z-index: 1;
   background: url("../assets/ui/muhur.svg") center / contain no-repeat;
-  transform: rotate(8deg); transform-origin: 50% 30%;
+  transform: rotate(var(--tilt)); transform-origin: 50% 30%;
   filter: drop-shadow(1px 3px 2px rgba(0,0,0,.55));
   animation: sealDrop .5s cubic-bezier(.3,1.5,.5,1) .25s both;
 }
-@keyframes sealDrop { from { transform: rotate(8deg) scale(1.6); opacity: 0; } }
+.card.crisis::before { --tilt: -6deg; background-image: url("../assets/ui/muhur-kriz.svg");
+  animation: sealDrop .5s cubic-bezier(.3,1.5,.5,1) .25s both, sealCrack .35s ease .75s; }
+.card.absurd::before { --tilt: -14deg; background-image: url("../assets/ui/muhur-absurd.svg");
+  animation: sealDrop .5s cubic-bezier(.3,1.5,.5,1) .25s both, sealWobble 1.2s ease-in-out .8s 2; }
+@keyframes sealDrop { from { transform: rotate(var(--tilt)) scale(1.6); opacity: 0; } }
+@keyframes sealCrack { 30% { transform: rotate(var(--tilt)) translateX(-2px); } 60% { transform: rotate(var(--tilt)) translateX(2px); } }
+@keyframes sealWobble { 50% { transform: rotate(calc(var(--tilt) + 10deg)); } }
+/* Uyarı: amber mürekkep "ACİL" damgası, çift çizgili */
+.card.warning::before {
+  content: attr(data-urgent); position: absolute; top: -12px; right: 12px; z-index: 1;
+  font-family: var(--type); font-size: .82rem; letter-spacing: .2em; padding: 4px 8px 4px 11px;
+  color: #d08a44; background: rgba(18,20,23,.88);
+  border: 2px solid #d08a44; outline: 1px solid rgba(208,138,68,.55); outline-offset: 2px; border-radius: 3px;
+  transform: rotate(7deg); text-shadow: 0 0 1px rgba(208,138,68,.7);
+  animation: urgentStamp .34s cubic-bezier(.3,1.6,.5,1) .2s both;
+}
+@keyframes urgentStamp { from { transform: rotate(7deg) scale(1.9); opacity: 0; } }
 /* Kriz: kart sarsılır · Absürt: kart sallanarak masaya düşer */
 .fx-shake { animation: shake .5s cubic-bezier(.36,.07,.19,.97) both; }
 @keyframes shake { 10%,90% { transform: translateX(-1px); } 20%,80% { transform: translateX(3px); } 30%,50%,70% { transform: translateX(-5px); } 40%,60% { transform: translateX(5px); } }
