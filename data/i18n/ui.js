@@ -23,7 +23,7 @@ export const UI = {
     helpItems: [
       'Her ay bir kişi kapınızı çalar ve bir karar ister. Seçeneklerden birine dokunun.',
       'Üstteki dört gösterge ülkenin durumudur: {halk} Halk, {hazine} Hazine, {duzen} Düzen, {itibar} İtibar.',
-      'Seçeneklerin altındaki simgeler, o kararın hangi göstergeyi <b>artıracağını (▲)</b> ya da <b>azaltacağını (▼)</b> gösterir. Çift ok büyük etki demek. Karakterlerin size güveni ve gizli dosyalar gösterilmez.',
+      'Seçeneklerin altındaki simgeler, o kararın hangi göstergeyi <b>artıracağını (↑)</b> ya da <b>azaltacağını (↓)</b> gösterir. İki ok büyük etki demek. Karakterlerin size güveni ve gizli dosyalar gösterilmez.',
       'Bir gösterge sıfıra inerse ülke krize girer. Kurtulmak için <b>tek bir şansınız</b> olur.',
       'Kararlarınız unutulmaz: aylar sonra karşınıza geri dönebilir. Menüdeki <b>Kabine Dosyası</b> kimin size ne kadar güvendiğini gösterir.',
       '48 ay sonunda seçim gecesi gelir. Ya da… daha önce bambaşka bir son.',
@@ -117,7 +117,7 @@ export const UI = {
     textSizeOpts: { normal: 'Normal', large: 'Büyük', xlarge: 'Çok büyük' },
     tips: [
       'Üstteki dört gösterge ülkenin durumu. Biri sıfıra inerse kriz çıkar.',
-      'Seçeneklerin altındaki simgeler hangi göstergenin artacağını (▲) ya da azalacağını (▼) gösterir. Çift ok: büyük etki.',
+      'Seçeneklerin altındaki simgeler hangi göstergenin artacağını (↑) ya da azalacağını (↓) gösterir. İki ok: büyük etki.',
       'İki seçenekli kartları sola ya da sağa kaydırarak da seçebilirsin.',
     ],
     tipOk: 'Anladım',
@@ -156,7 +156,7 @@ export const UI = {
     helpItems: [
       'Every month someone knocks on your door and asks for a decision. Tap one of the options.',
       'The four gauges at the top are the state of the nation: {halk} People, {hazine} Treasury, {duzen} Order, {itibar} Prestige.',
-      'The icons under each option show which gauge it will <b>raise (▲)</b> or <b>lower (▼)</b>. A double arrow means a big effect. Characters\' trust and secret files are not shown.',
+      'The icons under each option show which gauge it will <b>raise (↑)</b> or <b>lower (↓)</b>. Two arrows mean a big effect. Characters\' trust and secret files are not shown.',
       'If a gauge hits zero the country falls into crisis. You get <b>one chance</b> to recover.',
       'Your decisions are not forgotten: they may come back months later. The <b>Cabinet File</b> in the menu shows who trusts you and how much.',
       'After 48 months comes election night. Or… a very different ending before that.',
@@ -249,7 +249,7 @@ export const UI = {
     textSizeOpts: { normal: 'Normal', large: 'Large', xlarge: 'Extra large' },
     tips: [
       'The four gauges at the top are the state of the nation. If one hits zero, a crisis begins.',
-      'The icons under each option show which gauge will go up (▲) or down (▼). Double arrow: a big effect.',
+      'The icons under each option show which gauge will go up (↑) or down (↓). Two arrows: a big effect.',
       'You can also swipe two-option cards left or right to choose.',
     ],
     tipOk: 'Got it',

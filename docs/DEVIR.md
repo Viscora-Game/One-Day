@@ -18,6 +18,12 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Etki işaretleri sadeleştirildi (kullanıcı: "çok büyük, daha küçük, modern, ok yukarı/aşağı")
+**Yapılanlar:** ▲/▼ ve renkli zemin kutuları kaldırıldı → 13 px simge + ince çizgi SVG ok (↑ yeşil, ↓ gül kurusu), büyük etkide yan yana iki ok. Yardım/ipucu metinleri ↑/↓ olarak güncellendi (TR/EN). SW `v0.8.12`.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Seçenek etkilerinin yönü (K-036, K-022'yi değiştirir)
 **Yapılanlar:** `main.js fxChips`: her etkilenen gösterge için simge + ▲/▼ çipi (yeşil/bordo zemin); değer motorun gerçek hesabından (`scaledFx`, `setStat` için mevcut değere göre fark), |etki| ≥ 8 → çift ok. Ekran okuyucu/uzun basma için etiket ("Halk artar (çok)", `ui.js fxUp/fxDown/fxBig`). Son yolu seçeneklerinde de çipler + amber uyarı. Yardım maddesi ve 2. ilk oyun ipucu güncellendi (TR/EN). GDD §9. Tarayıcıda lama vaadi kartında doğrulandı. SW `v0.8.11`.
 **Denge notu:** Oyuncu artık "dikkatli bot" gibi oynayabilir; simülasyondaki dikkatli bot (yönü bilen) sonuçları: ezici zafer ~%4,5, kıl payı ~%8,5, rezil yenilgi ~%2. Oyun kolaylaşmış olabilir — kullanıcı testine göre gerekirse yıpranma/FX_SCALE ayarlanır.

@@ -262,13 +262,18 @@ function affected(c) {
 
 // Seçenek etkisi: simge + yön oku (K-036). Değer motorun gerçek hesabıyla (scaledFx / setStat) bulunur.
 const BIG_FX = 8;
+// İnce çizgi ok (büyük etkide yan yana iki ok)
+function fxArrow(up, big) {
+  const one = (x) => up ? `<path d="M${x} 10.5V2M${x - 3.2} 5.2 ${x} 2l3.2 3.2"/>` : `<path d="M${x} 1.5V10M${x - 3.2} 6.8 ${x} 10l3.2-3.2"/>`;
+  return `<svg class="arr" viewBox="0 0 ${big ? 16 : 10} 12" aria-hidden="true">${big ? one(4.5) + one(11.5) : one(5)}</svg>`;
+}
 function fxChips(c) {
   return affected(c).map(k => {
     const d = c.setStat?.[k] != null ? c.setStat[k] - state.stats[k] : scaledFx(k, c.fx[k]);
     if (!d) return '';
     const up = d > 0, big = Math.abs(d) >= BIG_FX;
     const label = t(up ? 'fxUp' : 'fxDown', { s: stat(k).name }) + (big ? ` (${t('fxBig')})` : '');
-    return `<span class="fx-chip ${up ? 'up' : 'down'}${big ? ' big' : ''}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${icon(k, 'mini')}<span class="arr" aria-hidden="true">${(up ? '▲' : '▼').repeat(big ? 2 : 1)}</span></span>`;
+    return `<span class="fx-chip ${up ? 'up' : 'down'}${big ? ' big' : ''}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${icon(k, 'mini')}${fxArrow(up, big)}</span>`;
   }).join('');
 }
 
