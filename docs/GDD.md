@@ -82,7 +82,7 @@ AÇIK — F2-03'te tanımlanacak. *(öneri)* Halk memnuniyeti · Hazine · Düze
 ## 9. Temel Oyun Döngüsü
 AÇIK — F2-02'de netleşecek. *(öneri)*
 1. Tur başı (1 ay): bir karakter bir talep/olay kartı getirir
-2. Oyuncu 2–3 seçenekten birini seçer
+2. Oyuncu 2–3 seçenekten birini seçer. Her seçeneğin altında etkilediği göstergeler yön okuyla gösterilir (▲ artar, ▼ azalır, çift ok büyük etki ≥8 puan; K-036). İlişki, bayrak ve sayaç etkileri gizli kalır.
 3. İstatistikler, ilişkiler ve bayraklar güncellenir
 4. Koşullar kontrol edilir → hikâye kartı, absürt olay veya kriz tetiklenebilir
 5. Belirli aralıklarla kamuoyu yoklaması gösterilir

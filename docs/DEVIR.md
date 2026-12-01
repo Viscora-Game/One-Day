@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Seçenek etkilerinin yönü (K-036, K-022'yi değiştirir)
+**Yapılanlar:** `main.js fxChips`: her etkilenen gösterge için simge + ▲/▼ çipi (yeşil/bordo zemin); değer motorun gerçek hesabından (`scaledFx`, `setStat` için mevcut değere göre fark), |etki| ≥ 8 → çift ok. Ekran okuyucu/uzun basma için etiket ("Halk artar (çok)", `ui.js fxUp/fxDown/fxBig`). Son yolu seçeneklerinde de çipler + amber uyarı. Yardım maddesi ve 2. ilk oyun ipucu güncellendi (TR/EN). GDD §9. Tarayıcıda lama vaadi kartında doğrulandı. SW `v0.8.11`.
+**Denge notu:** Oyuncu artık "dikkatli bot" gibi oynayabilir; simülasyondaki dikkatli bot (yönü bilen) sonuçları: ezici zafer ~%4,5, kıl payı ~%8,5, rezil yenilgi ~%2. Oyun kolaylaşmış olabilir — kullanıcı testine göre gerekirse yıpranma/FX_SCALE ayarlanır.
+**Öneri:** Ayarlara "Zor mod: yönleri gizle" seçeneği (eski davranış) eklenebilir.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Üst üste binen yazılar (kullanıcı: "yazılar üst üste oluyor, iyice düzelt")
 **Yapılanlar:**
 - **Karne:** her metin `fitText` ile kendi alanına sığar (önce harf aralığı, sonra punto küçülür, en son "…"). Uzun mühürler ("GÖREVDEN ALINDI") için mühür kutusu da küçülür. En kötü durumlar test edildi: 24 karakterlik ad, "The Leader from the Market", "Gen. Fırtına Demirdöven", uzun karar metni, 0/100 göstergeler, uç yoklama değerleri — TR ve EN.

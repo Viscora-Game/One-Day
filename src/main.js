@@ -1,7 +1,7 @@
 // Arayüz denetleyicisi — ekranlar: başlık, ayarlar, giriş, perde, oyun, kabine, yoklama, seçim gecesi, son, galeri
 import {
   newState, drawNext, applyChoice, resolveCard, visibleChoices, pollShare,
-  electionEnding, blameDecisions, rivalOf, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
+  electionEnding, blameDecisions, rivalOf, scaledFx, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
 } from './engine.js';
 import { save } from './save.js';
 import { ENDING_ORDER } from '../data/endings.js';
@@ -260,6 +260,18 @@ function affected(c) {
   return STAT_KEYS.filter(k => keys.has(k));
 }
 
+// Seçenek etkisi: simge + yön oku (K-036). Değer motorun gerçek hesabıyla (scaledFx / setStat) bulunur.
+const BIG_FX = 8;
+function fxChips(c) {
+  return affected(c).map(k => {
+    const d = c.setStat?.[k] != null ? c.setStat[k] - state.stats[k] : scaledFx(k, c.fx[k]);
+    if (!d) return '';
+    const up = d > 0, big = Math.abs(d) >= BIG_FX;
+    const label = t(up ? 'fxUp' : 'fxDown', { s: stat(k).name }) + (big ? ` (${t('fxBig')})` : '');
+    return `<span class="fx-chip ${up ? 'up' : 'down'}${big ? ' big' : ''}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${icon(k, 'mini')}<span class="arr" aria-hidden="true">${(up ? '▲' : '▼').repeat(big ? 2 : 1)}</span></span>`;
+  }).join('');
+}
+
 function nextTurn() {
   if (!state) return showTitle();
   if (state.ending) return showEnding();
@@ -307,8 +319,8 @@ async function renderCard() {
           const aff = affected(c);
           // end: oyunu bitirir · next: son yolunu açar (birkaç ay sonra sonuç kartı gelir)
           const hint = c.end ? `<span class="hint-end">${t('noReturn')}</span>`
-            : c.next ? `${aff.map(k => icon(k, 'mini')).join('')}<span class="hint-path">${t('mayChange')}</span>`
-            : aff.map(k => icon(k, 'mini')).join('');
+            : c.next ? `${fxChips(c)}<span class="hint-path">${t('mayChange')}</span>`
+            : fxChips(c);
           return `<button class="choice ${c.end ? 'fatal' : c.next ? 'path' : ''}" data-i="${i}" data-aff="${aff.join(' ')}" data-stamp="${t('approved')}">
             <span class="choice-label">${esc(fill(choiceLabel(card, c)))}</span>
             <span class="choice-hints">${hint}</span>

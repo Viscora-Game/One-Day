@@ -216,6 +216,17 @@ h2 { font-size: 1.55rem; line-height: 1.2; }
   border-color: rgba(208,138,68,.35);
 }
 .hint-path { font-family: var(--type); font-size: .68rem; color: #d08a44; letter-spacing: .06em; text-transform: uppercase; margin-left: 2px; }
+/* Etki çipleri: simge + yön oku (▲ artar · ▼ azalır · çift ok büyük etki) */
+.fx-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px 2px 4px; border-radius: 3px; line-height: 1; }
+.fx-chip .ic.mini { width: 16px; height: 16px; }
+.fx-chip .arr { font-size: .72rem; letter-spacing: -.12em; font-family: var(--sans); }
+.fx-chip.up { background: rgba(127,176,140,.12); }
+.fx-chip.up .arr { color: #8fc29c; }
+.fx-chip.up .ic.mini { fill: #a9cdb2; opacity: .95; }
+.fx-chip.down { background: rgba(208,84,95,.12); }
+.fx-chip.down .arr { color: #e06a74; }
+.fx-chip.down .ic.mini { fill: #e3a0a6; opacity: .95; }
+.fx-chip.big .arr { font-size: .78rem; }
 .hint-end { font-family: var(--type); font-size: .68rem; color: #d0545f; letter-spacing: .06em; text-transform: uppercase; }
 
 /* ── Menü katmanı ── */
