@@ -26,3 +26,4 @@
 | `assets/portraits/fare, patates, karga, zebra, rakun, manda.webp` | Karakter portresi | Kullanıcının portre arşivi (`assets/raw/arsiv/sayfa-4/6/7`, yapay zekâ üretimi) — `tools/crop_sheet.py` + `art_pipeline` 0.3 | Oyun içi | Parti 4 | 2026-12-01 |
 | `assets/ui/muhur.svg` | Hikâye kartı mühür mumu (kurdele, bordo mum, kabartma lama silüeti) | Özgün SVG çizim (Claude, elle yazılmış vektör + SVG filtre dokusu) | Oyun içi kullanım | UI cilası | 2026-12-01 |
 | `assets/ui/muhur-kriz.svg`, `assets/ui/muhur-absurd.svg` | Kriz (çatlak siyah mum) ve absürt (adaçayı mum) kart mühürleri | `muhur.svg`den renk varyantı + çatlak çizimi (Claude, özgün SVG) | Oyun içi kullanım | UI cilası | 2026-12-01 |
+| `assets/raw/arsiv/sayfa-9.jpg`, `sayfa-10.jpg` (+ `assets/raw/cells/sayfa-9/10-*.png`) | Portre sayfaları (Parti 5 adayları, henüz oyunda değil) | Kullanıcının yapay zekâ ile ürettiği görseller; değerlendirme `docs/GORSEL_ARSIV.md` | Arşiv | — | 2026-12-01 |

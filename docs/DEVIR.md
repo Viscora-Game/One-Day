@@ -18,6 +18,13 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Kullanıcının 2 yeni portre sayfası arşive alındı (oyuna henüz eklenmedi)
+**Yapılanlar:** `assets/raw/arsiv/sayfa-9.jpg` (boksör, sporcu, çiftçi, evsiz, kilolu adam, zayıf genç) ve `sayfa-10.jpg` (temizlik işçisi, manav, subay, bürokrat, öğretmen, din adamı) → `crop_sheet.py` ile 12 hücre. `docs/GORSEL_ARSIV.md` "Parti 5 adayları": 4 hazır (manav, öğretmen, çiftçi, genç), 6 rötuş/dikkat, 2 kullanılmaz (subay: gerçek ordu nişanlarına benzer armalar; din adamı: gerçek dinî sembol).
+**Sıradaki adım (kullanıcı: "hakkın yenilenince kullanırsın"):** Görsel/kullanım hakkı yenilenince Parti 5 — hazır 4 karakter + kart metinleri (TR/EN), baş-omuz kırpma + `art_pipeline`.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Etki işaretleri sadeleştirildi (kullanıcı: "çok büyük, daha küçük, modern, ok yukarı/aşağı")
 **Yapılanlar:** ▲/▼ ve renkli zemin kutuları kaldırıldı → 13 px simge + ince çizgi SVG ok (↑ yeşil, ↓ gül kurusu), büyük etkide yan yana iki ok. Yardım/ipucu metinleri ↑/↓ olarak güncellendi (TR/EN). SW `v0.8.12`.
 

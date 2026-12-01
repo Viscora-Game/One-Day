@@ -38,3 +38,23 @@
 
 ## Gelecek üretimler için not
 Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real brands or logos, no tobacco, no glowing objects, fictional character not resembling any real person"* — bkz. SANAT_REHBERI §4 ana prompt bloğu.
+
+---
+
+## Parti 5 adayları — `sayfa-9.jpg`, `sayfa-10.jpg` (2026-12-01, kullanıcı ekledi; görsel hakkı yenilenince kullanılacak)
+> Hücreler: `assets/raw/cells/sayfa-9-rXcY.png`, `sayfa-10-rXcY.png`. Stil D ile uyumlu (soldan pirinç ayaklı lamba, düz koyu zemin — Nurten portresiyle aynı aile). Çoğu yarım/üç çeyrek boy: oyuna alırken **baş-omuz karesine kırpılmalı** ve `tools/art_pipeline.py` ile ton eşlenmeli.
+
+| Hücre | Durum | Fikir | Not |
+|---|---|---|---|
+| sayfa-10 r0c1 manav (domates + maydanoz) | ✅ Hazır | Pazar esnafı — domates fiyatı, Nurten'in pazar dünyası | En güçlü aday; tek imza detay (domates) |
+| sayfa-10 r1c1 öğretmen (karatahta, bitki çizimi) | ✅ Hazır | Eğitim kartları / Eğitim Bakanı | Tahtada yazı yok |
+| sayfa-9 r0c2 çiftçi (yumurta sepeti, çapa) | ✅ Hazır | Tavukçular / yumurta fiyatı, köy kartları | Hatice'den (patates sendikası) farklı karakter |
+| sayfa-9 r1c2 zayıf genç (kollar kavuşturulmuş) | ✅ Hazır | İşsiz genç / öğrenci — gençlik kartları | — |
+| sayfa-9 r0c0 boksör (kask, eldiven) | 🟡 Küçük rötuş | Spor Federasyonu / "münazara yerine boks maçı" absürt kartı | Eldiven bileğinde yazıya benzer izler → boyanmalı |
+| sayfa-10 r0c0 temizlik işçisi (yelek, süpürge) | 🟡 Küçük rötuş | Belediye işçisi — grev / çöp krizi kartları | Göğüsteki küçük yazılı rozet boyanmalı |
+| sayfa-10 r1c0 bürokrat kadın (dolma kalem, form) | 🟡 Rötuş şart | Personel Dairesi başkanı — Necla'nın rakibi | Yaka kartında **okunabilir yazı** var (§3 ret listesi) → boyanmalı |
+| sayfa-9 r0c1 sporcu kadın (direnç bandı, su şişesi) | 🟡 Dikkat | "Ulusal Sabah Sporu" absürt kartı / Spor Bakanı | Stok-fotoğraf yüzü (§3); ton eşleme sonrası diğerlerinin yanında kontrol edilmeli |
+| sayfa-9 r1c1 kilolu adam (oturuyor) | 🟡 Dikkat | Nötr vatandaş / sendika temsilcisi | **Görünüş üzerinden espri yapılmaz**; yalnızca rolüyle kullanılır |
+| sayfa-9 r1c0 evsiz adam (karton, teneke kutu) | 🟡 Dikkat | Konut / ekonomik kriz kartı — oyuncunun yardım edebildiği taraf | **Asla espri hedefi olmaz** (hiciv sistemlere yönelik, §5); saygılı kullanım |
+| sayfa-10 r0c2 subay (madalyalar, kanatlı rozet) | ❌ Kullanılmaz | — | Kırmızı yaka armaları + meşe yaprakları + kanatlı brövet **gerçek bir ordunun general nişanlarını** andırıyor (§5 gerçek nişan); ayrıca General zaten var |
+| sayfa-10 r1c2 din adamı (yaka, haç, kitap) | ❌ Kullanılmaz | — | Gerçek bir dine ait kıyafet ve sembol (§5 siyasi/dinî tarafsızlık) |
