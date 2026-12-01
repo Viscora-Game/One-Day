@@ -69,3 +69,10 @@ no real insignia or logos, no lens flare, no glow halo, no busy background.
 | `assets/icons/favicon-32.png`, `favicon-48.png`, `apple-touch-icon-180.png` | Tarayıcı sekmesi / iOS |
 - İkon kuralları: koyu zemin + krem lama = küçük boyutta yüksek kontrast; yazı yok; 32 px'de lama yüzü, 64 px'de kravat ve kuşak okunmalı.
 - ⏳ Yayın öncesi: Higgsfield kredisi olunca ikon 1024 px'de **özel olarak** yeniden üretilebilir (şu an 403 px kaynaktan büyütüldü); prompt §4 + "app icon, head and upper chest, large in frame".
+
+## 7. Hareket ve efekt ilkeleri (`src/effects.js`)
+- **Kaynak: masadaki fiziksel nesneler.** Kâğıt (sayfa geçişi: masadan kalkar/bırakılır), mühür mürekkebi (son damgası + küçük damlalar), takvim yaprağı (ay değişimi), mum mühür (hikâye kartı köşesi), masa lambası (perde geçişinde yanar).
+- **Yasak:** parlama/hâle, neon, parçacık yağmuru, ekranı kaplayan patlamalar, sürekli dönen öğeler. Konfeti yalnızca zafer sonlarında, palet renklerinde kâğıt şeritler, ~28 parça.
+- Her efekt **kısa (≤2,5 sn), tek seferlik ve hikâyeye bağlı**: E1 tencere ritmi, E5 ışık huzmesi, E6 renk solması + bozuk para sesi, E9 tarama çizgisi arızası, G1 kedi patisi izleri, G2 geri sarma, H4 griye solma.
+- **Erişilebilirlik:** Ayarlar > Efektler (Otomatik = sistemin "hareketi azalt" ayarı / Açık / Azaltılmış). Azaltılmışta tüm animasyon ve `.fx` katmanları kapanır.
+- Fontlar: başlık **Playfair Display**, mühür/tarih **Courier Prime** (SIL OFL 1.1, `assets/fonts/`).

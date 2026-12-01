@@ -56,5 +56,12 @@ export const sfx = {
   act:    () => [196, 247, 294].forEach((f, i) => tone(f, 1.2, { type: 'triangle', vol: 0.06, delay: i * 0.18 })),
   roll:   (n = 30) => { for (let i = 0; i < n; i++) noise(0.05, { vol: 0.05 + i * 0.003, freq: 200, q: 1.5, delay: i * 0.09 }); },
   win:    () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.7, { type: 'triangle', vol: 0.09, delay: i * 0.13 })),
+  pan:    () => { tone(1400 + Math.random() * 500, 0.09, { type: 'square', vol: 0.05 }); noise(0.06, { vol: 0.12, freq: 4000, q: 2 }); },
+  honk:   () => { tone(330, 0.35, { type: 'sawtooth', vol: 0.06 }); tone(415, 0.35, { type: 'sawtooth', vol: 0.05 }); },
+  whoosh: () => { noise(1.2, { vol: 0.1, freq: 900, q: 0.4 }); tone(220, 1.4, { vol: 0.05, slide: 500 }); },
+  coin:   () => { tone(1975, 0.08, { type: 'square', vol: 0.04 }); tone(2637, 0.18, { type: 'square', vol: 0.04, delay: 0.07 }); },
+  glitch: () => { for (let i = 0; i < 8; i++) tone(200 + Math.random() * 1600, 0.04, { type: 'square', vol: 0.04, delay: i * 0.05 }); },
+  rewind: () => { tone(900, 0.9, { type: 'triangle', vol: 0.06, slide: -750 }); noise(0.9, { vol: 0.05, freq: 1500, q: 0.6 }); },
+  flip:   () => noise(0.07, { vol: 0.06, freq: 2500, q: 0.7 }),
   lose:   () => [392, 349, 311, 262].forEach((f, i) => tone(f, 0.6, { type: 'triangle', vol: 0.07, delay: i * 0.16 })),
 };

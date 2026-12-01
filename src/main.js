@@ -10,6 +10,7 @@ import {
   t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending,
 } from './i18n.js';
 import { sfx, configure as configureAudio } from './audio.js';
+import { playEndingEffect, cardEnterEffect, reducedMotion, applyMotionSetting } from './effects.js';
 
 const app = document.getElementById('app');
 let state = null;
@@ -42,17 +43,29 @@ function monthLabel(m) {
 }
 const actOf = (m) => (m <= 12 ? 1 : m <= 36 ? 2 : 3);
 
+// Sayfa geçişi: eski sayfa masadan kalkar, yenisi bırakılır (oyun → oyun anında; kart animasyonu var)
+async function paint(html) {
+  const old = app.querySelector('.screen');
+  const toGame = html.includes('class="screen game"');
+  if (old && !reducedMotion() && !(toGame && old.classList.contains('game'))) {
+    old.classList.add('screen-out');
+    await wait(170);
+  }
+  app.innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
 function persist() { if (state) save.saveRun(state); }
-function saveSettings() { save.saveSettings(settings); configureAudio(settings); }
+function saveSettings() { save.saveSettings(settings); configureAudio(settings); applyMotionSetting(settings.motion); }
 function setAlarm(onOff) { document.body.classList.toggle('alarm', !!onOff); }
 
 // ───────── BAŞLIK EKRANI ─────────
-function showTitle() {
+async function showTitle() {
   setAlarm(false);
   const run = save.loadRun();
   const found = Object.keys(save.loadEndings()).length;
   const canContinue = run && !run.ending;
-  app.innerHTML = `
+  await paint(`
     <section class="screen title-screen">
       <div class="title-art" style="background-image:url(./assets/art/title.webp)"></div>
       <div class="lamp-glow"></div>
@@ -74,7 +87,7 @@ function showTitle() {
         </div>
         <p class="version">${t('version')}<br>${t('credits')}</p>
       </div>
-    </section>`;
+    </section>`);
   app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { sfx.tap(); changeLang(b.dataset.lang); showTitle(); }));
   on('[data-act="continue"]', () => { state = migrate(run); nextTurn(); });
   on('[data-act="new"]', showIntro);
@@ -99,12 +112,12 @@ function migrate(s) {
 }
 
 // ───────── AYARLAR ─────────
-function showSettings(back) {
+async function showSettings(back) {
   const toggle = (key, label) => `
     <div class="setting-row"><span>${label}</span>
       <button class="switch ${settings[key] ? 'on' : ''}" data-toggle="${key}" aria-pressed="${settings[key]}">${settings[key] ? t('on') : t('off')}</button>
     </div>`;
-  app.innerHTML = `
+  await paint(`
     <section class="screen paper settings">
       <h2>${t('settingsTitle')}</h2>
       <div class="setting-row"><span>${t('language')}</span>
@@ -112,11 +125,15 @@ function showSettings(back) {
       </div>
       ${toggle('sound', t('sound'))}
       ${toggle('vibration', t('vibration'))}
+      <div class="setting-row"><span>${t('motion')}</span>
+        <div class="lang-pill big">${['auto', 'on', 'reduce'].map(m => `<button data-motion="${m}" class="${(settings.motion || 'auto') === m ? 'on' : ''}">${t('motionOpts')[m]}</button>`).join('')}</div>
+      </div>
       <button class="btn danger" data-act="reset">${t('resetProgress')}</button>
       <p class="muted" id="msg"></p>
       <button class="btn primary" data-act="back">${t('back')}</button>
-    </section>`;
+    </section>`);
   app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { changeLang(b.dataset.lang); sfx.tap(); showSettings(back); }));
+  app.querySelectorAll('[data-motion]').forEach(b => b.addEventListener('click', () => { settings.motion = b.dataset.motion; saveSettings(); sfx.tap(); showSettings(back); }));
   app.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
     settings[b.dataset.toggle] = !settings[b.dataset.toggle]; saveSettings(); sfx.tap(); showSettings(back);
   }));
@@ -127,24 +144,24 @@ function showSettings(back) {
 }
 
 // ───────── NASIL OYNANIR ─────────
-function showHelp(back) {
+async function showHelp(back) {
   const items = t('helpItems').map(x => x.replace(/\{(halk|hazine|duzen|itibar)\}/g, (_, k) => icon(k)));
-  app.innerHTML = `
+  await paint(`
     <section class="screen paper">
       <h2>${t('helpTitle')}</h2>
       <ul class="help">${items.map(i => `<li>${i}</li>`).join('')}</ul>
       <button class="btn primary" data-act="back">${t('understood')}</button>
-    </section>`;
+    </section>`);
   on('[data-act="back"]', back);
 }
 
 // ───────── GİRİŞ / ÖNCÜL ─────────
-function showIntro() {
+async function showIntro() {
   const pages = t('introPages');
   let page = 0;
-  const render = () => {
+  const render = async () => {
     const last = page === pages.length;
-    app.innerHTML = `
+    await paint(`
       <section class="screen paper intro">
         <div class="intro-bg" style="background-image:url(./assets/art/title.webp)"></div>
         <div class="intro-dots">${pages.map((_, i) => `<span class="${i <= page ? 'on' : ''}"></span>`).join('')}<span class="${last ? 'on' : ''}"></span></div>
@@ -160,7 +177,7 @@ function showIntro() {
           <button class="btn primary" data-act="next">${t('next')}</button>
         `}
         <button class="btn ghost small" data-act="skip">${last ? t('back') : t('skip')}</button>
-      </section>`;
+      </section>`);
     on('[data-act="next"]', () => { sfx.paper(); page++; render(); });
     on('[data-act="skip"]', () => { if (last) showTitle(); else { page = pages.length; render(); } });
     on('[data-act="start"]', () => {
@@ -178,19 +195,19 @@ function showIntro() {
 }
 
 // ───────── PERDE GEÇİŞİ ─────────
-function showAct(n) {
+async function showAct(n) {
   const a = t('acts')[n];
   const b = state.flags.branch;
   const title = n === 2 && b ? t('branches')[b] : a.t;
   const sub = n === 2 && b ? t('branchSub')[b] : a.s;
-  app.innerHTML = `
+  await paint(`
     <section class="screen act-screen" data-act-n="${n}">
       <p class="act-num">${a.n}</p>
       <h2 class="act-title">${title}</h2>
       ${n === 2 && b ? `<p class="kicker">${a.t}</p>` : ''}
       <p class="act-sub">${sub}</p>
       <button class="btn primary" data-act="cont">${t('cont')}</button>
-    </section>`;
+    </section>`);
   sfx.act();
   on('[data-act="cont"]', () => { state.act = n; persist(); nextTurn(); });
 }
@@ -208,11 +225,15 @@ function statBar(k, value, delta) {
     </div>`;
 }
 
+let lastMonthShown = null;
 function header(deltas = {}) {
+  const flip = lastMonthShown !== null && lastMonthShown !== state.month;
+  if (flip) sfx.flip();
+  lastMonthShown = state.month;
   return `<header class="hud">
       <div class="stats">${STAT_KEYS.map(k => statBar(k, state.stats[k], deltas[k])).join('')}</div>
       <div class="hud-row">
-        <span class="month">${monthLabel(state.month)}</span>
+        <span class="month ${flip ? 'flip' : ''}">${monthLabel(state.month)}</span>
         <div class="progress" title="${state.month}/${TOTAL_MONTHS}"><i style="width:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></i><b style="left:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></b></div>
         <button class="icon-btn" data-act="menu" aria-label="Menu">☰</button>
       </div>
@@ -238,7 +259,7 @@ function nextTurn() {
 let typer = null;
 function typewrite(el, text) {
   clearInterval(typer);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = text; return; }
+  if (reducedMotion()) { el.textContent = text; return; }
   let i = 0;
   el.textContent = '';
   el.classList.add('typing');
@@ -250,7 +271,7 @@ function typewrite(el, text) {
   el.closest('.card').addEventListener('click', () => { clearInterval(typer); el.textContent = text; el.classList.remove('typing'); }, { once: true });
 }
 
-function renderCard() {
+async function renderCard() {
   const card = resolveCard(state.current);
   const who = character(card.who);
   const choices = visibleChoices(state, card);
@@ -258,7 +279,7 @@ function renderCard() {
   const badgeKey = { crisis: 'crisis', warning: 'warning', absurd: 'absurd', story: 'story' }[kind];
   const badge = badgeKey ? `<span class="badge ${badgeKey}">${t('badge')[badgeKey]}</span>` : '';
 
-  app.innerHTML = `
+  await paint(`
     <section class="screen game">
       ${header()}
       <article class="card ${kind}" id="card">
@@ -275,9 +296,10 @@ function renderCard() {
           </button>`;
         }).join('')}
       </div>
-    </section>`;
+    </section>`);
 
   setAlarm(kind === 'crisis');
+  cardEnterEffect(kind, app.querySelector('#card'));
   if (kind === 'crisis') sfx.crisis(); else if (kind === 'warning') sfx.warn(); else sfx.paper();
   typewrite(app.querySelector('#text'), fill(cardText(card)));
 
@@ -389,7 +411,7 @@ function showCabinet() {
 }
 
 // ───────── KAMUOYU YOKLAMASI ─────────
-function showPoll(m) {
+async function showPoll(m) {
   setAlarm(false);
   const p = pollShare(state);
   state.polls = state.polls || [];
@@ -397,7 +419,7 @@ function showPoll(m) {
   state.polls.push({ m, p });
   persist();
   const comment = p >= 55 ? t('pollHigh') : p >= 45 ? t('pollMid') : t('pollLow');
-  app.innerHTML = `
+  await paint(`
     <section class="screen paper poll">
       <p class="kicker">${t('yearEnd', { y: m / 12 })}</p>
       <h2>${t('pollTitle')}</h2>
@@ -406,8 +428,10 @@ function showPoll(m) {
       ${prev.length ? `<div class="poll-hist"><span class="muted">${t('pollPrev')}:</span>${prev.map(x => `<b>${t('yearEnd', { y: x.m / 12 })}: %${x.p.toFixed(0)}</b>`).join('')}</div>` : ''}
       <div class="quote"><img src="${portrait('nurten')}" alt=""><p>${comment}<br><small>— ${esc(character('nurten').name)}</small></p></div>
       <button class="btn primary" data-act="cont">${t('continueDuty')}</button>
-    </section>`;
+    </section>`);
   sfx.chime();
+  const num = app.querySelector('.gauge-num');
+  if (num && !reducedMotion()) { for (let i = 0; i <= 20; i++) { num.textContent = `%${Math.round(p * i / 20)}`; await wait(28); } }
   on('[data-act="cont"]', nextTurn);
 }
 
@@ -415,7 +439,7 @@ function showPoll(m) {
 async function showElection() {
   setAlarm(false);
   const { vote, ending: endId } = electionEnding(state);
-  app.innerHTML = `
+  await paint(`
     <section class="screen paper election">
       <p class="kicker">${t('electionKicker')}</p>
       <h2>${t('electionTitle')}</h2>
@@ -426,7 +450,7 @@ async function showElection() {
       </div>
       <p class="muted" id="opened">${t('opened', { p: 0 })}</p>
       <button class="btn primary hidden" data-act="cont">${t('seeResult')}</button>
-    </section>`;
+    </section>`);
   const steps = 40;
   sfx.roll(steps);
   for (let i = 1; i <= steps; i++) {
@@ -450,7 +474,7 @@ async function showElection() {
 }
 
 // ───────── SON EKRANI ─────────
-function showEnding() {
+async function showEnding() {
   setAlarm(false);
   const id = state.ending;
   const e = ending(id);
@@ -460,7 +484,7 @@ function showEnding() {
   const s = state;
   save.pushRecent(s.seen);
   save.clearRun();
-  app.innerHTML = `
+  await paint(`
     <section class="screen paper ending">
       <p class="kicker">${t('endingOf', { c: t('categories')[e.cat] })}${isNew ? ` · <span class="new">${t('newBadge')}</span>` : ''}</p>
       <div class="ending-art">
@@ -481,8 +505,9 @@ function showEnding() {
         <button class="btn" data-act="gallery">${t('gallery')}</button>
         <button class="btn ghost" data-act="title">${t('mainMenu')}</button>
       </div>
-    </section>`;
+    </section>`);
   if (e.cat === 'erken') sfx.lose(); else sfx.chime();
+  playEndingEffect(id, e.cat, app.querySelector('.ending'));
   on('[data-act="new"]', () => { state = null; showIntro(); });
   on('[data-act="gallery"]', () => showGallery(showTitle));
   on('[data-act="title"]', showTitle);
@@ -490,9 +515,9 @@ function showEnding() {
 }
 
 // ───────── SONLAR GALERİSİ ─────────
-function showGallery(back) {
+async function showGallery(back) {
   const got = save.loadEndings();
-  app.innerHTML = `
+  await paint(`
     <section class="screen paper gallery">
       <h2>${t('gallery')}</h2>
       <p class="muted">${t('galleryFound', { f: Object.keys(got).length, t: ENDING_ORDER.length })}</p>
@@ -509,7 +534,7 @@ function showGallery(back) {
       </div>
       <p class="g-detail muted" id="detail">${t('tapEnding')}</p>
       <button class="btn primary" data-act="back">${t('back')}</button>
-    </section>`;
+    </section>`);
   app.querySelectorAll('.g-item').forEach(b => b.addEventListener('click', () => {
     sfx.tap();
     const e = ending(b.dataset.id);
@@ -524,6 +549,7 @@ function showGallery(back) {
 // ───────── BAŞLAT ─────────
 setLang(detectLang(settings.lang));
 configureAudio(settings);
+applyMotionSetting(settings.motion);
 showTitle();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

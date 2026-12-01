@@ -18,6 +18,21 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Adım 4 — geçişler, efektler, tipografi (v0.6)
+**Yapılanlar:**
+- `src/effects.js`: kart girişi (kriz sarsılır, absürt sallanarak düşer), son efektleri (mühür mürekkebi + sona özel: E1/E2/E4/E5/E6/E7/E9/G1/G2/H4, zafer kâğıt konfetisi). `main.js` `paint()`: sayfa geçişi (kâğıt kalkar/bırakılır). Takvim yaprağı ay geçişi, hikâye kartında mum mühür, perde ekranında lamba yanması, yoklama ibresi ve sayaç.
+- Sesler: tencere, korna, huzme, bozuk para, arıza, geri sarma, sayfa (WebAudio).
+- Fontlar: Playfair Display + Courier Prime (OFL, değiştirilmeden, lisans dosyalarıyla) — `assets/fonts/`.
+- **Ayarlar > Efektler** (Otomatik/Açık/Azaltılmış): bu bilgisayarda Windows "animasyonları kapat" açık olduğu için Otomatik'te efektler kapalı görünür — kullanıcı "Açık" seçebilir.
+- `tools/serve.py`: önbelleksiz geliştirme sunucusu (eski CSS takılması sorunu). Service worker `fetch(..., {cache:'no-cache'})` ile her istekte yeniden doğrular.
+- Kategori etiketi "Erken Son sonu" → "Erken sonu".
+- SANAT_REHBERI §7: hareket ve efekt ilkeleri.
+**Test:** testler geçiyor; tarayıcıda (375×812) font yüklemesi, mum mühür, E5 huzme, H2 konfeti, hata yok.
+**Sıradaki adım:** Adım 5 — Play Store hazırlığı (gizlilik politikası, mağaza metinleri TR/EN, içerik derecelendirme cevapları).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Adım 3 — Dal D "Ulusal Maskot Krizi" (K-031)
 **Yapılanlar:** `x-maskot` 8. ay hikâye kartı oldu (3 seçenek). 7 dal kartı (D1, D2, D-cocuk, D3, D4-iyi, D4-kriz, D5), 6 yeni karakter (`pending: true`), 2 yeni son (H8, H9) → **27 son, 151 kart**, hepsi TR+EN. Yer tutucu portre `assets/portraits/_bekliyor.webp` + `main.js` resim hatası yedeği. Testler bekleyen portreleri uyarı olarak raporlar.
 **Gemini için:** F5-02b portre sayfası geldiğinde Claude keser; karakter id'leri: maskot, reklamci, ciftci, kurul, cocuk, guvercin (PROMPTLAR.md §8'deki panel sırasıyla). Kesimden sonra `data/characters.js`'te `pending: true` kaldırılır.

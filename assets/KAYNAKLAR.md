@@ -17,3 +17,6 @@
 | `assets/icons/*.png` | Uygulama ikonu | `lama.webp` portresinden Python/Pillow ile üretildi | Oyun içi kullanım | F3-01b | 2026-12-01 |
 | `assets/icons/**` (v2: store/, maskable, favicon, apple-touch) | Uygulama ikonu | Orijinal lama portre sayfasından (Higgsfield, Nano Banana 2) Pillow ile: kırpma, kuşak + yaka rozeti pirince boyandı, sıcak lamba parıltısı, vinyet | Oyun içi + mağaza | K-025 | 2026-12-01 |
 | `assets/portraits/lama.webp`, `general.webp` (v2) | Karakter portresi | `tools/art_pipeline.py` ile ton eşlendi (lama: temiz kaynak, yaka rozeti düzeltildi; general: doygunluk −12%) | Oyun içi | K-026 | 2026-12-01 |
+| `assets/fonts/PlayfairDisplay-Variable.ttf` | Font (başlıklar) | Google Fonts GitHub deposu (github.com/google/fonts, ofl/playfairdisplay), değiştirilmeden | SIL OFL 1.1 (`assets/fonts/OFL-PlayfairDisplay.txt`), Reserved Font Name: Playfair Display | Adım 4 | 2026-12-01 |
+| `assets/fonts/CourierPrime-Bold.ttf` | Font (mühür/tarih) | Google Fonts GitHub deposu (ofl/courierprime), değiştirilmeden | SIL OFL 1.1 (`assets/fonts/OFL-CourierPrime.txt`) | Adım 4 | 2026-12-01 |
+| `assets/portraits/_bekliyor.webp` | Yer tutucu portre | Pillow ile özgün üretim (siluet, mühür, vinyet) | Oyun içi | Adım 3 | 2026-12-01 |

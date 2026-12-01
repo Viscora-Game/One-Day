@@ -4,7 +4,7 @@
     {
       "name": "oyun",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8123", "--bind", "127.0.0.1"],
+      "runtimeArgs": ["-I", "tools/serve.py", "8123"],
       "port": 8123
     }
   ]

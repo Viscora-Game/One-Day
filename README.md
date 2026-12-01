@@ -24,7 +24,7 @@ ES modülleri `file://` ile açılmadığı için oyun küçük bir yerel sunucu
 
 ```
 cd "Seçim Temalı Oyun"
-python -m http.server 8123
+python -I tools/serve.py   (önbelleksiz geliştirme sunucusu)
 ```
 Sonra tarayıcıda: http://localhost:8123 (telefon görünümü için geliştirici araçlarında mobil boyut seçin).
 

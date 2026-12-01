@@ -1,6 +1,6 @@
 // Service worker — çevrimdışı oyun (AGENTS.md §6)
 // Yeni dosya eklenince ASSETS listesini ve VERSION'u güncelle.
-const VERSION = 'oneday-v0.5.0';
+const VERSION = 'oneday-v0.6.0';
 const ASSETS = [
   './assets/icons/apple-touch-icon-180.png',
   './assets/icons/favicon-32.png',
@@ -16,6 +16,9 @@ const ASSETS = [
   './src/main.js',
   './src/engine.js',
   './src/save.js',
+  './src/effects.js',
+  './assets/fonts/PlayfairDisplay-Variable.ttf',
+  './assets/fonts/CourierPrime-Bold.ttf',
   './src/i18n.js',
   './src/audio.js',
   './data/i18n/ui.js',
@@ -58,7 +61,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' }) // her istekte sunucuya "değişti mi?" diye sor (eski sürüm takılmasın)
       .then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
         return res;
