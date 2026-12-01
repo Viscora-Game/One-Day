@@ -1,6 +1,6 @@
 // Service worker — çevrimdışı oyun (AGENTS.md §6)
 // Yeni dosya eklenince ASSETS listesini ve VERSION'u güncelle.
-const VERSION = 'oneday-v0.8.4';
+const VERSION = 'oneday-v0.8.5';
 const ASSETS = [
   './assets/icons/apple-touch-icon-180.png',
   './assets/icons/favicon-32.png',
@@ -29,6 +29,7 @@ const ASSETS = [
   './data/characters.js',
   './data/endings.js',
   './assets/art/title.webp',
+  './assets/ui/muhur.svg',
   './assets/portraits/_bekliyor.webp',
   './assets/portraits/baran.webp',
   './assets/portraits/manda.webp',

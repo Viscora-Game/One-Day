@@ -366,10 +366,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--brass); out
 /* Hikâye kartı: köşede bordo mühür mumu */
 .card.story { position: relative; }
 .card.story::before {
-  content: ""; position: absolute; top: -10px; right: 14px; width: 34px; height: 34px; border-radius: 50%; z-index: 1;
-  background: radial-gradient(circle at 38% 35%, #b4434f, #7a1f2b 60%, #5a1520);
-  box-shadow: 0 2px 4px rgba(0,0,0,.5), inset 0 0 0 3px rgba(0,0,0,.12);
+  content: ""; position: absolute; top: -18px; right: 8px; width: 62px; height: 74px; z-index: 1;
+  background: url("../assets/ui/muhur.svg") center / contain no-repeat;
+  transform: rotate(8deg); transform-origin: 50% 30%;
+  filter: drop-shadow(1px 3px 2px rgba(0,0,0,.55));
+  animation: sealDrop .5s cubic-bezier(.3,1.5,.5,1) .25s both;
 }
+@keyframes sealDrop { from { transform: rotate(8deg) scale(1.6); opacity: 0; } }
 /* Kriz: kart sarsılır · Absürt: kart sallanarak masaya düşer */
 .fx-shake { animation: shake .5s cubic-bezier(.36,.07,.19,.97) both; }
 @keyframes shake { 10%,90% { transform: translateX(-1px); } 20%,80% { transform: translateX(3px); } 30%,50%,70% { transform: translateX(-5px); } 40%,60% { transform: translateX(5px); } }

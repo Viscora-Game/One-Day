@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Hikâye kartı mührü (kullanıcı: "sağ üstteki mühür fazla sade")
+**Yapılanlar:** Düz bordo daire → `assets/ui/muhur.svg`: adaçayı kurdele uçları (pirinç şeritli), SVG filtreyle düzensiz kenarlı ve dokulu akmış bordo mum, basılmış iç halka + noktalı çember, ortada kabartma **lama silüeti** (yandan tam boy, sırtta pirinç örtü), soldan lamba parıltısı. Kartta 62×74 px, 8° eğik, karta "düşme" animasyonu. İlk denemede lama başı çakala (dinî çağrışım riski) benzedi → tam boy silüete çevrildi. SW listesine eklendi, `v0.8.5`; KAYNAKLAR.md'ye yazıldı. Tarayıcıda 375×812 test edildi.
+**Sıradaki adım:** Kullanıcı geri bildirimi; öneriler kullanıcıya sunuldu (aşağıdaki "Öneriler").
+**Öneriler:** Kriz kartına siyah mum + kırık mühür, absürt karta adaçayı mum varyantı; uyarı kartlarına "ACİL" damgası; HUD'da değişim olunca sayının kısa süre görünmesi.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** UI cilası (kullanıcı isteği): ilk oyun ipucu notu + seçenek butonları, Stil D'ye uygun
 **Gemini'ye not:** UI senin birincil alanın; açık bir `[~] Gemini` görevi olmadığı için kullanıcının isteğiyle ben yaptım. Değişiklik yalnızca `styles/main.css` (`.choice*`, `.tip*`) ve `src/main.js showTip` işaretlemesi.
 **Yapılanlar:**
