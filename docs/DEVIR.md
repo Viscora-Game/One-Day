@@ -18,6 +18,16 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Adım 1 (testler) + Adım 2 (denge)
+**Yapılanlar:**
+- **Testler:** `tools/test.mjs` (veri bütünlüğü, EN çeviri eşleşmesi, UI anahtar eşliği, SW dosya listesi, 4000 oyun karışık nüfus, son ulaşılabilirliği). `.githooks/pre-commit` hızlı testleri her commit'te çalıştırır (`git config core.hooksPath .githooks` bu klasörde ayarlı). **Gemini: commit öncesi testler zorunlu (AGENTS.md §8).**
+- **Denge (K-030):** `FX_SCALE` katsayıları + şartlı kriz kurtuluşları (`rescueIf`) + `VOTE_BASE`. Sonuç (rastgele oyuncu): ayaklanma %0,1→%2,7, darbe %0→%0,6, ilhak %0,2→%0,8, iflas %8,7→%5; dikkatli oyuncu ~%85 kazanır, rastgele ~%8.
+**Bilinen:** E7/E9/G1 bilerek seçilen sonlar, botta nadir; S1 hikâye zaferleriyle yarışıyor (nadir).
+**Sıradaki adım:** Adım 3 — Dal D (Maskot Krizi) metin ve kartları, portreler gelene kadar yer tutucu.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Prototip v0.4 — parti 3 (kartlar + sonlar + dal dengesi)
 **Yapılanlar:**
 - **7 yeni son (18 → 25, TR+EN):** H5/H6/H7 dal yenilgileri (`branchFail` bayrağı: A4-kriz, B4-kriz "rende", C4 "deniz tutar"/"konfeti"), K1 Büyük Koalisyon (`koalisyon` + oy %45–55), N1 Pazardan Gelen Lider (`nurtenAday` + kayıp), G3 lama seçilir (Dal A + `lamaDanisman` + oy <%40), E9 robot güncellemesi (`robotBakan` → `k-robot`). Seçim sonu önceliği `engine.js` `electionEnding`'de.

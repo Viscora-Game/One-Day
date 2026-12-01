@@ -96,8 +96,26 @@ check('kod ve veri dosyaları service worker listesinde', () => {
 
 console.log('\nMotor');
 const N = quick ? 600 : 4000;
+// Karışık oyuncu nüfusu: yarısı rastgele, yarısı dikkatli (gerçek oyuncular ikisinin arasında)
+const randomPick = (ch) => {
+  const safe = ch.map((c, j) => j).filter(j => !ch[j].end || Math.random() < 0.15);
+  return safe.length ? safe[Math.floor(Math.random() * safe.length)] : 0;
+};
+const carefulPick = (s, ch) => {
+  let best = 0, bestScore = -1e9;
+  ch.forEach((c, i) => {
+    if (c.end && Math.random() > 0.05) return;
+    const st = { ...s.stats };
+    for (const [k, v] of Object.entries(c.fx || {})) st[k] = Math.max(0, Math.min(100, st[k] + v));
+    for (const [k, v] of Object.entries(c.setStat || {})) st[k] = v;
+    const vals = Object.values(st);
+    const score = Math.min(...vals) * 2 + vals.reduce((a, b) => a + b, 0) / 4 - ((c.add || {}).scandal || 0) * 8 + Math.random() * 6;
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  return best;
+};
 const counts = Object.fromEntries(ENDING_ORDER.map(k => [k, 0]));
-check(`${N} rastgele oyun hatasız biter`, () => {
+check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
   for (let i = 0; i < N; i++) {
     const s = newState('Test');
     let steps = 0;
@@ -108,8 +126,7 @@ check(`${N} rastgele oyun hatasız biter`, () => {
       if (!card) throw new Error('kart çözülemedi: ' + JSON.stringify(s.current));
       const ch = visibleChoices(s, card);
       if (!ch.length) throw new Error(`${card.id}: görünür seçenek yok`);
-      const safe = ch.map((c, j) => j).filter(j => !ch[j].end || Math.random() < 0.15);
-      applyChoice(s, safe.length ? safe[Math.floor(Math.random() * safe.length)] : 0);
+      applyChoice(s, i % 2 ? carefulPick(s, ch) : randomPick(ch));
       for (const k of STAT_KEYS) if (s.stats[k] < 0 || s.stats[k] > 100) throw new Error(`istatistik sınır dışı: ${k}=${s.stats[k]}`);
     }
     if (!ENDINGS[s.ending]) throw new Error('tanımsız son: ' + s.ending);

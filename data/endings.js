@@ -30,7 +30,7 @@ export const ENDINGS = {
 
   S1: { cat: 'secim', title: 'Ezici Zafer', img: 'nurten', stamp: 'YENİDEN SEÇİLDİ',
     text: 'Sandıklar açıldı, sonuç net: halk sizi bir dönem daha istiyor. Kasırga bile sizi tebrik etti ("Karşıyım ama tebrik ederim"). Nurten Teyze pazarda bedava domates dağıttı. Bir gün uyandınız ve hâlâ lider sizsiniz.',
-    hint: 'Seçimde oyların %60\'ından fazlasını alın.' },
+    hint: 'Seçimde ezici bir fark yaratın.' },
   S2: { cat: 'secim', title: 'Kıl Payı', img: 'necla', stamp: 'KAZANDI',
     text: 'Gece yarısına kadar başa baş gitti. Son sandık bir köyden geldi ve o köyde herkesin bir lamaya oy verdiği ortaya çıktı; neyse ki lama sizin partinizdendi. Kazandınız. Necla Hanım "Tebrikler, şimdi şu formu doldurun" dedi.',
     hint: 'Seçimi az farkla kazanın.' },

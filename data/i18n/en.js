@@ -261,7 +261,7 @@ export const ENDINGS = {
     text: 'You dropped everything. On your first day on the boat you didn\'t catch a single fish, but for the first time you slept without filling in a form. Necla archived your resignation in triplicate. Sometimes a llama watches you from the shore.' },
   E8: { title: 'For Your Protection', stamp: 'ANNEXED', hint: 'Lose all credibility in the eyes of the world.',
     text: 'The Neighbouring Kingdom annexed you "for your protection". The cheeses now bear their name. You were given the title "Honorary Governor of Cheddar"; job description: cutting cheese at ceremonies.' },
-  S1: { title: 'Landslide', stamp: 'RE-ELECTED', hint: 'Win more than 60% of the vote.',
+  S1: { title: 'Landslide', stamp: 'RE-ELECTED', hint: 'Win a landslide: well over half the vote.',
     text: 'The ballot boxes are open, the result is clear: the people want you for another term. Even Hurricane congratulated you ("I\'m against it, but congratulations"). Auntie Nurten handed out free tomatoes at the market. One day you woke up and you\'re still the leader.' },
   S2: { title: 'By a Whisker', stamp: 'WON', hint: 'Win the election by a narrow margin.',
     text: 'It was neck and neck until midnight. The last ballot box came from a village where everyone had voted for a llama; luckily the llama was from your party. You won. Necla said: "Congratulations, now fill in this form."' },

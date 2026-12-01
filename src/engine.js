@@ -7,6 +7,20 @@ const WARN_AT = 20;
 const WARN_COOLDOWN = 8;
 const ABSURD_CHANCE = 0.2;
 const MONTHLY_WEAR = 1;
+// Denge katsayıları (tek ayar noktası): kart etkileri istatistiğe ve yöne göre ölçeklenir.
+// Amaç: hazine her oyunda çökmesin, halk ve düzen de gerçek bir risk olsun. Simülasyonla ayarlanır.
+export const FX_SCALE = {
+  halk:   { pos: 0.85, neg: 1.2 },
+  hazine: { pos: 1.15, neg: 0.85 },
+  duzen:  { pos: 0.6,  neg: 1.5 },
+  itibar: { pos: 0.95, neg: 1.15 },
+};
+export const VOTE_BASE = 3;
+export const LANDSLIDE = 58;
+export function scaledFx(k, v) {
+  const f = FX_SCALE[k] ? (v >= 0 ? FX_SCALE[k].pos : FX_SCALE[k].neg) : 1;
+  return Math.round(v * f);
+}
 // Halk sabırsızlanır, düzen aşınır: yıpranma bu ikisine daha sık denk gelir
 const WEAR_POOL = ['halk', 'halk', 'halk', 'duzen', 'duzen', 'duzen', 'itibar', 'hazine'];
 const GENERAL_LIMIT = 10;
@@ -49,7 +63,8 @@ export function resolveCard(cur) {
 export function visibleChoices(s, card) {
   if (card.kind !== 'crisis') return card.choices;
   const key = card.id.replace('crisis-', '');
-  return card.choices.filter(c => !c.rescue || !s.crisisUsed[key]);
+  // rescueIf: kurtuluşun şartı (ör. darbede General'in hâlâ biraz güvenmesi gerekir)
+  return card.choices.filter(c => !c.rescue || (!s.crisisUsed[key] && (!c.rescueIf || c.rescueIf(s))));
 }
 
 function crisisKey(s) {
@@ -133,7 +148,7 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
   const choice = visibleChoices(s, card)[choiceIndex];
   const before = { ...s.stats };
 
-  for (const [k, v] of Object.entries(choice.fx || {})) s.stats[k] = clamp(s.stats[k] + v);
+  for (const [k, v] of Object.entries(choice.fx || {})) s.stats[k] = clamp(s.stats[k] + scaledFx(k, v));
   for (const [k, v] of Object.entries(choice.setStat || {})) s.stats[k] = v;
   for (const [k, v] of Object.entries(choice.rel || {})) s.rel[k] = clamp((s.rel[k] ?? 50) + v);
   for (const [k, v] of Object.entries(choice.setRel || {})) s.rel[k] = v;
@@ -166,7 +181,8 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
 // Oy oranı (seçim gecesi ve kamuoyu yoklamaları)
 export function voteShare(s) {
   const st = s.stats;
-  let v = 0.30 * st.halk + 0.20 * st.hazine + 0.20 * st.duzen + 0.15 * st.itibar + 0.15 * (s.rel.nurten ?? 50);
+  // +VOTE_BASE: FX_SCALE ile düşen ortalama istatistikleri dengeler
+  let v = VOTE_BASE + 0.30 * st.halk + 0.20 * st.hazine + 0.20 * st.duzen + 0.15 * st.itibar + 0.15 * (s.rel.nurten ?? 50);
   if (s.flags.llama === 'kept') v += 4;
   if (s.flags.llama === 'broken') v -= 5;
   if (s.flags.branchWin) v += 4;
@@ -203,7 +219,7 @@ export function electionEnding(s) {
     if (s.flags.branch === 'A' && s.flags.lamaDanisman && v < 40) return { vote: v, ending: 'G3' };
     if (s.flags.branchFail) return { vote: v, ending: { A: 'H5', B: 'H6', C: 'H7' }[s.flags.branch] };
   }
-  if (v >= 60) return { vote: v, ending: 'S1' };
+  if (v >= LANDSLIDE) return { vote: v, ending: 'S1' };
   if (win) return { vote: v, ending: 'S2' };
   if (v >= 40) return { vote: v, ending: 'S3' };
   return { vote: v, ending: 'S4' };
