@@ -189,6 +189,22 @@ check('kod ve veri dosyaları service worker listesinde', () => {
     if (!sw.includes(`'${f}'`)) fail(`listede yok: ${f}`);
   }
 });
+check('önbellek kırıcı: index.html ?v= sürümü service worker VERSION ile aynı', () => {
+  const sw = readFileSync('service-worker.js', 'utf8'), html = readFileSync('index.html', 'utf8');
+  const ver = (sw.match(/VERSION = PREFIX \+ 'v([\d.]+)'/) || [])[1];
+  if (!ver) return fail('service-worker.js VERSION okunamadı');
+  for (const f of ['styles/main.css', 'src/main.js']) {
+    const m = html.match(new RegExp(f.replace(/[./]/g, '\\$&') + '\\?v=([\\d.]+)'));
+    if (!m) fail(`index.html: ${f} önbellek kırıcısız`);
+    else if (m[1] !== ver) fail(`index.html: ${f}?v=${m[1]} ≠ SW ${ver}`);
+  }
+});
+check('aynı köken güvenliği: SW yalnızca kendi kapsamına ve "oneday-" önbelleklerine dokunur', () => {
+  const sw = readFileSync('service-worker.js', 'utf8');
+  if (!/k\.startsWith\(PREFIX\)/.test(sw)) fail('activate başka projelerin önbelleklerini de silebilir');
+  if (!/req\.url\.startsWith\(SCOPE\)/.test(sw)) fail('fetch kapsam dışı istekleri de yakalıyor');
+  if (/caches\.match\(/.test(sw)) fail('caches.match tüm kökenin önbelleklerinde arar; kendi önbelleği (caches.open(VERSION)) kullanılmalı');
+});
 
 console.log('\nMotor');
 const N = quick ? 600 : 4000;

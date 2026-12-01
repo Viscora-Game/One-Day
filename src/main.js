@@ -740,6 +740,20 @@ applyMotionSetting(settings.motion);
 applyTextSize(settings.textSize);
 showTitle();
 
+// Service worker: yalnızca bu oyunun klasörünü kapsar (aynı kökendeki diğer projelere karışmaz).
+// Yeni sürüm devreye girince oyuncuya "Yenile" bildirimi gösterilir (oyun ortasında zorla yenilenmez).
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || document.querySelector('.update-toast')) return;
+    const toast = document.createElement('div');
+    toast.className = 'update-toast';
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = `<span>${t('updateReady')}</span><button>${t('updateNow')}</button>`;
+    toast.querySelector('button').addEventListener('click', () => location.reload());
+    document.body.appendChild(toast);
+  });
+  navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+    .then((reg) => reg.update())
+    .catch(() => {});
 }

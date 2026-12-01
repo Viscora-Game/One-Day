@@ -18,13 +18,26 @@
 ---
 
 ### 2026-12-02 — Ajan: Claude
+**Görev(ler):** Önbellek kırıcı + aynı köken service worker güvenliği (K-037, v0.8.14) — aşağıdaki "sıradaki iş" notu tamamlandı
+**Yapılanlar:**
+- `service-worker.js`: `PREFIX = 'oneday-'`; `activate` yalnızca `oneday-` önekli eski önbellekleri siler (önceden diğer projelerinkini de siliyordu); `fetch` yalnızca `self.registration.scope` altını ele alır; çevrimdışı yedek `caches.match` (tüm köken) yerine yalnızca kendi önbelleği; çevrimdışı sayfa gezinmesinde her zaman kendi `index.html`.
+- `index.html`: `main.css?v=0.8.14`, `main.js?v=0.8.14` (sürüm SW ile aynı tutulmalı — test denetler).
+- `main.js`: SW `{ scope: './' }` ile kaydolur, açılışta `reg.update()`; yeni sürüm devreye girince alt kısımda "Oyunun yeni sürümü hazır · Yenile" bildirimi (`ui.js updateReady/updateNow`).
+- Testler (21): ?v = VERSION eşleşmesi; SW'de önek/kapsam/`caches.match` yokluğu.
+- Tarayıcı (8124): sahte "başka proje" önbelleği güncellemede **silinmedi**, eski `oneday-` önbellekleri silindi, Yenile bildirimi göründü.
+**Kalan risk:** Kullanıcının **diğer** projelerinden birinin SW'si kök kapsamla (`/`) kayıtlıysa, bizim SW henüz kurulmamış bir cihazda ilk açılışta `/One-Day/` isteğini o yakalayabilir (en uzun kapsam kuralı ancak bizimki kurulduktan sonra bizi seçer). Bu, o projelerin SW'lerinde düzeltilmeli (kapsamı kendi klasörüyle sınırlamak + başka yolları geçirmek). `gh` oturumu açık olmadığı için diğer repolar incelenemedi — kullanıcıdan repo adları istenecek.
+**Testçiler için geçici çözüm:** Tarayıcı ayarlarından `viscora-game.github.io` site verilerini temizlemek (kayıtlı oyun ve sonlar da silinir).
+
+---
+
+### 2026-12-02 — Ajan: Claude
 **Görev(ler):** Parti 5 — kullanıcının portre sayfalarından 6 yeni karakter + 11 kart (v0.8.13)
 **Yapılanlar:** Gelen 5 görselden 2'si yeni (`sayfa-11`, `sayfa-12`), 2'si dünkü sayfaların aynısı, 1'i sayfa-9'un düz versiyonu (`sayfa-9-duz`, arşiv). Karakterler: `manav` Cevdet Turfanda, `ogretmen` Zeynep Tebeşir, `baykus` Yargıç Peçeli (Yüksek Mahkeme), `pabucgaga` Pabuçgaga Bey (Protokol Şefi; devedikeni rozeti boyandı), `tilki` Kurye Tilki (Posta), `samur` Reis Samur (Liman). Kartlar `p5-*` (TR/EN): domates fiyatı, pazar yürüyen merdiveni, okul çatısı, "Lama Bilgisi" dersi, çukur davası (yorumlamak = otoriter +1), gece mahkemesi, protokol/gaga selamı, bakış diplomasisi, postaneyi tilkiye vermek (skandal +1), şalgam suyu ihracatı, yüzmeyi unutan denizciler. **195 kart**, ardışık oyun tekrarı %12. Testler 20/20; tarayıcıda pabuçgaga kartı doğrulandı. `GORSEL_ARSIV.md` Parti 5 + yedekler, `KAYNAKLAR.md`. SW `v0.8.13` (yeni portreler önbellek listesinde).
 **Sıradaki adım:** Aşağıdaki önbellek / aynı köken SW sorunu (kullanıcı: "hak yenilenince").
 
 ---
 
-### 2026-12-01 — Ajan: Claude — ⏭ SIRADAKİ İŞ (kullanıcı isteği, hak yenilenince)
+### 2026-12-01 — Ajan: Claude — ✅ TAMAMLANDI (2026-12-02, K-037) — önceki "sıradaki iş" kaydı
 **Sorun (kullanıcı):** Testçilerde bazen GitHub'daki **diğer projeler** açılıyor; önbellek kırıcı gerekiyor.
 **Ön teşhis (kod incelendi, değişiklik yapılmadı):**
 - Tüm GitHub Pages projeleri aynı kökeni paylaşır: `viscora-game.github.io` → Cache Storage, service worker'lar ve localStorage ortak alanda.

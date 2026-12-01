@@ -1,6 +1,8 @@
 // Service worker — çevrimdışı oyun (AGENTS.md §6)
 // Yeni dosya eklenince ASSETS listesini ve VERSION'u güncelle.
-const VERSION = 'oneday-v0.8.13';
+// Sürüm iki yerde aynı olmalı: burada ve index.html'deki ?v= önbellek kırıcıda (tools/test.mjs denetler)
+const PREFIX = 'oneday-';
+const VERSION = PREFIX + 'v0.8.14';
 const ASSETS = [
   './assets/icons/apple-touch-icon-180.png',
   './assets/icons/favicon-32.png',
@@ -69,6 +71,12 @@ const ASSETS = [
   './assets/portraits/samur.webp',
 ];
 
+// ── Aynı köken uyarısı ──
+// GitHub Pages'te kullanıcının bütün projeleri aynı kökende (viscora-game.github.io) çalışır:
+// önbellekler ve service worker'lar ortak alandadır. Bu yüzden bu dosya YALNIZCA kendi
+// kapsamındaki (/One-Day/) isteklere ve YALNIZCA "oneday-" önekli önbelleklere dokunur.
+const SCOPE = self.registration.scope;
+
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -76,20 +84,28 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      // Yalnızca bu oyunun eski önbellekleri silinir; diğer projelerin önbelleklerine dokunulmaz
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// Önce ağ (test sürecinde güncellemeler hemen görünsün), ağ yoksa önbellek
+// Önce ağ (güncellemeler hemen görünsün), ağ yoksa bu oyunun önbelleği.
+// Sayfa gezinmesi çevrimdışıysa her zaman BU oyunun index.html'i döner (başka projenin sayfası asla).
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) return;
-  e.respondWith(
-    fetch(e.request, { cache: 'no-cache' }) // her istekte sunucuya "değişti mi?" diye sor (eski sürüm takılmasın)
-      .then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
-  );
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith(SCOPE)) return;   // kapsam dışı: hiç karışma
+  e.respondWith((async () => {
+    try {
+      const res = await fetch(req, { cache: 'no-cache' }); // her istekte "değişti mi?" diye sor
+      if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    } catch {
+      const cache = await caches.open(VERSION);
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      if (req.mode === 'navigate') return (await cache.match(new URL('./index.html', SCOPE).href)) || Response.error();
+      return Response.error();
+    }
+  })());
 });

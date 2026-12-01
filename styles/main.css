@@ -519,3 +519,11 @@ html[data-text="xlarge"] { font-size: 125%; }
 .tip-ok:active { transform: rotate(-3deg) scale(.94); background: rgba(139,38,53,.16); }
 
 .setting-row { flex-wrap: wrap; }
+
+/* Yeni sürüm bildirimi (service worker güncellemesi) */
+.update-toast { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; max-width: calc(100% - 24px);
+  background: var(--smoke); border: 1px solid var(--brass-dim); border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.6);
+  font-size: .88rem; animation: toastIn .3s ease; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } }
+.update-toast button { flex: none; background: var(--brass); color: #1a1408; border: 0; border-radius: 5px; padding: 6px 12px; font-weight: 700; }
