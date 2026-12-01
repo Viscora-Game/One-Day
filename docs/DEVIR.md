@@ -17,6 +17,16 @@
 
 ---
 
+### 2026-12-01 — Ajan: Claude — ⏭ SIRADAKİ İŞ (kullanıcı isteği, hak yenilenince)
+**Sorun (kullanıcı):** Testçilerde bazen GitHub'daki **diğer projeler** açılıyor; önbellek kırıcı gerekiyor.
+**Ön teşhis (kod incelendi, değişiklik yapılmadı):**
+- Tüm GitHub Pages projeleri aynı kökeni paylaşır: `viscora-game.github.io` → Cache Storage, service worker'lar ve localStorage ortak alanda.
+- Bizim SW `activate` adımında **kendi sürümü dışındaki TÜM önbellekleri siliyor** (`keys.filter(k => k !== VERSION)`) → diğer projelerin önbelleklerini de siliyor; diğer projelerin SW'leri de muhtemelen bizimkini siliyor.
+- En olası "başka proje açılıyor" sebebi: başka bir projenin SW'si kök kapsamla (`scope: '/'`) kayıtlı ve `/One-Day/` isteklerini de yakalayıp kendi `index.html`/çevrimdışı sayfasını döndürüyor. Diğer repoların `service-worker`/`sw.js` kayıtları kontrol edilmeli.
+**Plan:** (1) önbellek adları `oneday-` önekli, `activate` yalnızca `oneday-` ile başlayan eski önbellekleri siler; (2) SW yalnızca `/One-Day/` altını ele alır, sayfa gezinmelerinde ağ → yoksa kendi `index.html`; (3) `index.html`'de CSS/JS'e `?v=<sürüm>` önbellek kırıcı + SW güncellemesinde sayfayı yenileme (veya "Yeni sürüm hazır" bildirimi); (4) diğer projelerin SW kapsamını kontrol (kullanıcının diğer repoları); (5) testçiler için tek seferlik çözüm notu: site verilerini temizle.
+
+---
+
 ### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Kullanıcının 2 yeni portre sayfası arşive alındı (oyuna henüz eklenmedi)
 **Yapılanlar:** `assets/raw/arsiv/sayfa-9.jpg` (boksör, sporcu, çiftçi, evsiz, kilolu adam, zayıf genç) ve `sayfa-10.jpg` (temizlik işçisi, manav, subay, bürokrat, öğretmen, din adamı) → `crop_sheet.py` ile 12 hücre. `docs/GORSEL_ARSIV.md` "Parti 5 adayları": 4 hazır (manav, öğretmen, çiftçi, genç), 6 rötuş/dikkat, 2 kullanılmaz (subay: gerçek ordu nişanlarına benzer armalar; din adamı: gerçek dinî sembol).
