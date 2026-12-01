@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** fal.ai entegrasyonu
+**Yapılanlar:** `tools/fal_generate.py` (Nano Banana edit, kuyruk API'si, referans görseller data URI, kuru çalıştırma varsayılan). Anahtar kullanıcı ortam değişkeni `FAL_KEY`'de (Claude değeri görmedi/yazmadı). `assets/raw/dal-d-prompt.txt` hazır.
+**Durum:** Anahtar geçerli ama fal.ai hesabında **bakiye yok** (403 "Exhausted balance") — kullanıcı yüklemeli. Hiçbir üretim/ücret olmadı.
+**Sıradaki adım:** Bakiye gelince maskot sayfası (2 versiyon, ~0,08 $); yoksa Gemini F5-02b.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Adım 5 — Play Store hazırlığı (F7-05, kısmi)
 **Yapılanlar:** `privacy.html` (TR/EN gizlilik politikası; veri toplanmaz, yalnızca yerel kayıt) — Ayarlar ekranından bağlantı. `docs/MAGAZA.md`: mağaza adı/kısa/uzun açıklama TR+EN (karakter sınırları doğrulandı), kategori, IARC içerik derecelendirme ve Veri güvenliği formu için önerilen cevaplar, eksik görsel varlık listesi.
 **Kullanıcı yapmalı:** `privacy.html` iletişim e-postası (yer tutucu bırakıldı — kişisel bilgi kendiliğinden yazılmadı), Play geliştirici hesabı, formları Play Console'da doldurmak.

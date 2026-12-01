@@ -44,6 +44,13 @@ no real insignia or logos, no lens flare, no glow halo, no busy background.
 - **Toplu üretim:** Aynı partide üretilen görseller birbirine daha çok benzer. Yeni karakterler 3×2 portre sayfası olarak üretilip kesilir (prototipte böyle yapıldı).
 - Aynı karakterin yeni ifadesi: o karakterin mevcut portresini referans ver, sadece ifadeyi değiştir.
 
+## 4b. fal.ai ile üretim (`tools/fal_generate.py`)
+- Model: `fal-ai/nano-banana/edit` (mevcut portrelerle aynı aile, referans görsel alır; ~0,04 $/görsel).
+- API anahtarı **yalnızca** Windows kullanıcı ortam değişkeni `FAL_KEY`'de; dosyaya/repoya/sohbete yazılmaz.
+- Varsayılan kuru çalıştırmadır; `--yes` olmadan istek gönderilmez. Maliyet her çalıştırmada yazdırılır, kullanıcı onayı alınır.
+- Örnek: `python -I tools/fal_generate.py --prompt-file assets/raw/dal-d-prompt.txt --ref assets/moodboard/ornek-portre-sayfasi.png --ref assets/portraits/nurten.webp --ref assets/portraits/baran.webp --out assets/raw/dal-d-sayfa-1.png --aspect 3:2 --n 2 --yes`
+- Not: Claude'un komut ortamında fal.ai'ye çıkış için sandbox dışı çalıştırma gerekir.
+
 ## 5. Üretim sonrası hat (zorunlu)
 1. Gözle kontrol: §3 listesi. Bir madde bile tutuyorsa yeniden üret.
 2. Yan yana kontrol: yeni görseli 4 referans portreyle tek sayfada karşılaştır.
