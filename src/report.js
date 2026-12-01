@@ -209,14 +209,39 @@ export async function renderReport(data) {
 }
 
 // Paylaş (destekleniyorsa dosya olarak) — yoksa indir. Dönüş: 'shared' | 'downloaded' | 'cancelled'
-export async function shareReport(blob, fileName, text) {
+// Paylaş: 1) resim dosyası (Web Share) 2) olmazsa bağlantı + metin 3) o da olmazsa indir + metni panoya kopyala.
+// Dönüş: { result: 'shared' | 'link' | 'downloaded' | 'cancelled', reason?, copied? } — arayüz kullanıcıya ne olduğunu söyler.
+export async function shareReport(blob, fileName, text, url) {
   const file = new File([blob], fileName, { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], text }); return 'shared'; }
-    catch (e) { if (e && e.name === 'AbortError') return 'cancelled'; }
+  let reason;
+  let fileOk = false;
+  try { fileOk = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch { fileOk = false; }
+  if (fileOk) {
+    try { await navigator.share({ files: [file], text, url }); return { result: 'shared' }; }
+    catch (e) {
+      if (e && e.name === 'AbortError') return { result: 'cancelled' };
+      reason = (e && e.name) || 'Error';
+    }
+  } else {
+    reason = navigator.share ? 'NoFileShare' : 'NoShare';
+  }
+  // Resim paylaşılamıyorsa bağlantıyı paylaş (yalnızca tarayıcı dosya desteklemiyorsa; hata sonrası etkinlik tükenmiş olabilir)
+  if (navigator.share && reason === 'NoFileShare') {
+    try { await navigator.share({ text, url }); return { result: 'link', reason }; }
+    catch (e) { if (e && e.name === 'AbortError') return { result: 'cancelled' }; reason = (e && e.name) || reason; }
   }
   downloadReport(blob, fileName);
-  return 'downloaded';
+  let copied = false;
+  try { await navigator.clipboard.writeText(`${text} ${url}`); copied = true; } catch { copied = false; }
+  return { result: 'downloaded', reason, copied };
+}
+
+// Dosya adı: Türkçe karakterler sadeleşir (bazı paylaşım ekranları ASCII dışı adlarda sorun çıkarır)
+export function safeFileName(base, name) {
+  const tr = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
+  const slug = String(name || '').toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, ch => tr[ch] || ch)
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `${base}-${slug || 'lider'}.png`;
 }
 
 export function downloadReport(blob, fileName) {

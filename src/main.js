@@ -11,7 +11,7 @@ import {
   t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText, electionText,
 } from './i18n.js';
 import { sfx, configure as configureAudio } from './audio.js';
-import { renderReport, shareReport, downloadReport } from './report.js';
+import { renderReport, shareReport, downloadReport, safeFileName } from './report.js';
 import { playEndingEffect, cardEnterEffect, reducedMotion, applyMotionSetting } from './effects.js';
 
 const app = document.getElementById('app');
@@ -659,6 +659,7 @@ async function showReport(s, e, found) {
         <button class="btn primary" data-act="share">${t('report.share')}</button>
         <button class="btn" data-act="download">${t('report.download')}</button>
       </div>
+      <p class="report-status muted" role="status"></p>
       <button class="btn ghost" data-act="close">${t('report.close')}</button>`);
   on('[data-act="close"]', close, overlay);
   let blob = null;
@@ -668,9 +669,16 @@ async function showReport(s, e, found) {
   const url = URL.createObjectURL(blob);
   box.innerHTML = `<img src="${url}" alt="${esc(t('report.title'))}">`;
   overlay.querySelector('.report-actions').classList.remove('hidden');
-  const name = `${t('report.file')}-${(s.name || '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'lider'}.png`;
-  on('[data-act="share"]', () => shareReport(blob, name, `${t('report.shareText', { e: e.title })} https://${GAME_URL}/`), overlay);
-  on('[data-act="download"]', () => downloadReport(blob, name), overlay);
+  const name = safeFileName(t('report.file'), s.name);
+  const status = overlay.querySelector('.report-status');
+  // Paylaşımın sonucunu kullanıcıya söyle (sessizce indirmek kafa karıştırıyordu)
+  on('[data-act="share"]', async () => {
+    const r = await shareReport(blob, name, t('report.shareText', { e: e.title }), `https://${GAME_URL}/`);
+    const msg = { shared: '', cancelled: '', link: t('report.sharedLink'),
+      downloaded: r.copied ? t('report.downloadedCopied') : t('report.downloadedOnly') }[r.result];
+    status.textContent = msg ? `${msg}${r.reason ? ` (${t('report.code')}: ${r.reason})` : ''}` : '';
+  }, overlay);
+  on('[data-act="download"]', () => { downloadReport(blob, name); status.textContent = t('report.saved'); }, overlay);
   const remove = () => URL.revokeObjectURL(url);
   overlay.addEventListener('click', ev => { if (ev.target === overlay) remove(); });
   overlay.querySelector('[data-act="close"]').addEventListener('click', remove);

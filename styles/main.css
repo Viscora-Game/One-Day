@@ -350,6 +350,8 @@ body.alarm::after { animation: alarm 1.6s ease-in-out infinite; }
 .report-preview img { width: 100%; max-width: 360px; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
 .report-actions { display: flex; gap: 8px; }
 .report-actions .btn { justify-content: center; }
+.report-status:empty { display: none; }
+.report-status { text-align: center; font-size: .82rem; }
 
 /* Kabine dosyası */
 .sheet { max-height: 88dvh; overflow-y: auto; }

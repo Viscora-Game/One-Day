@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Karne paylaşımı düzeltmesi (kullanıcı: "Paylaş da İndir de indiriyor")
+**Neden:** `shareReport` resim paylaşımı desteklenmediğinde ya da `navigator.share` hata verdiğinde sessizce indirmeye düşüyordu; kullanıcı neyin olduğunu göremiyordu.
+**Yapılanlar:** Paylaş artık 3 adımlı: (1) resim dosyası (Web Share) → (2) tarayıcı dosya paylaşamıyorsa bağlantı + metin paylaşılır → (3) o da yoksa karne indirilir ve paylaşım metni panoya kopyalanır. Her durumda pencerede açıklama ve kod (`NoShare`, `NoFileShare`, `NotAllowedError` vb.) yazar → kullanıcının cihazındaki asıl sebep görülebilecek. Dosya adı ASCII'ye sadeleştirildi (`safeFileName`: "Sayın Lider" → `donem-karnesi-sayin-lider.png`), Türkçe karakterli adlar bazı Android paylaşım ekranlarında sorun çıkarabiliyor. Tarayıcı panelinde (paylaşım desteği yok) yedek yol test edildi. SW `v0.8.9`.
+**Bekleyen:** Kullanıcının cihazında çıkan kod; ona göre gerçek sebep (eski tarayıcı, uygulama içi tarayıcı, masaüstü vb.).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Dönem Karnesi (K-035)
 **Yapılanlar:** `src/report.js` (yeni modül): canvas ile 1080×1350 PNG, Stil D — kömür zemin, soldan lamba ışığı, çift pirinç çerçeve, portre + bordo son mührü + mühür mumu, son adı, oy oranı / rakip / bulunan sonlar şeridi, 4 gösterge çubuğu, yıl sonu yoklamaları + seçim eğrisi, "akılda kalan karar" (önce absürt kartta verilen önemli karar), oyun adresi. Son ekranında "Dönem Karnesi" düğmesi → önizleme penceresi + Paylaş (Web Share, dosya; desteklenmezse indirir) / İndir. Metinler `ui.js report.*` (TR/EN). Uzun metin tek satıra "…" ile kırpılır. Erken sonda oy yerine "Erken son", rakip "—". SW `v0.8.8` (report.js listede), test listesine eklendi.
 **Test:** Tarayıcıda (8124) tam bir oyun oynatılıp seçim sonu (Kâmil Kasa rakip) karnesi; EN + erken son + uzun ad/karar örnek verisi; telefon boyutunda önizleme penceresi. İlk denemede alt bölüm taşıyordu → yerleşim sıkıştırıldı.
