@@ -340,7 +340,12 @@ function showTip(choiceCount) {
   const note = document.createElement('div');
   note.className = 'tip';
   note.setAttribute('role', 'note');
-  note.innerHTML = `<p>${tips[seen]}</p><button class="tip-ok">${t('tipOk')}</button>`;
+  // Necla Hanım'ın ataşlı dahili notu
+  note.innerHTML = `
+    <svg class="tip-clip" viewBox="0 0 24 56" aria-hidden="true"><path d="M8 40V10a5 5 0 0 1 10 0v34a8 8 0 0 1-16 0V14" /></svg>
+    <div class="tip-head"><span>${t('tipHead')}</span><span>No. ${seen + 1}/${tips.length}</span></div>
+    <p>${tips[seen]}</p>
+    <div class="tip-foot"><span class="tip-sign">${t('tipSign')}</span><button class="tip-ok">${t('tipOk')}</button></div>`;
   if (seen === 0) where.after(note); else where.before(note);
   note.querySelector('.tip-ok').addEventListener('click', () => { sfx.tap(); note.remove(); });
   settings.tipsSeen = seen + 1;

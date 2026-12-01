@@ -144,31 +144,66 @@ h2 { font-size: 1.55rem; line-height: 1.2; }
 .card-text { font-size: 1.04rem; line-height: 1.5; }
 .result { font-family: var(--serif); font-style: italic; color: var(--brass); border-top: 1px dashed #4a4f57; padding-top: 10px; animation: fade .4s ease; }
 
-/* ── Seçenekler (mühür/pul) ── */
-.choices { display: flex; flex-direction: column; gap: 10px; }
+/* ── Seçenekler: masadaki karar fişleri (A/B/C kutulu resmî form) ── */
+.choices { display: flex; flex-direction: column; gap: 9px; counter-reset: opt; }
 .choice {
-  position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left;
-  padding: 13px 14px; border-radius: 8px;
-  background: #2a1e20; border: 1px dashed rgba(230,225,214,.35);
-  box-shadow: inset 0 0 0 4px #2a1e20, inset 0 0 0 5px rgba(139,38,53,.7);
-  transition: transform .1s ease, filter .2s;
+  --accent: var(--burgundy);
+  position: relative; display: flex; flex-direction: column; gap: 5px; text-align: left;
+  padding: 12px 14px 11px 56px; border-radius: 4px 8px 8px 4px; counter-increment: opt;
+  background: linear-gradient(180deg, #252a30, #1c2025); /* color-mix desteklemeyen tarayıcılar */
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 46%),
+    linear-gradient(180deg, #252a30, #1c2025);
+  border: 1px solid #353b43; border-left: 3px solid var(--accent);
+  box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+  transition: transform .12s ease, border-color .2s, box-shadow .2s, filter .2s;
 }
-.choice:nth-child(2) { background: #1e2822; box-shadow: inset 0 0 0 4px #1e2822, inset 0 0 0 5px rgba(78,110,88,.8); }
-.choice:nth-child(3) { background: #2a251a; box-shadow: inset 0 0 0 4px #2a251a, inset 0 0 0 5px rgba(200,162,74,.6); }
+.choice:nth-child(2) { --accent: var(--sage); }
+.choice:nth-child(3) { --accent: var(--brass-dim); }
+/* Form kutusu: A / B / C */
+.choice::before {
+  content: counter(opt, upper-alpha); position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center;
+  font-family: var(--type); font-size: .9rem; color: var(--ivory);
+  border: 1.5px solid var(--accent); border-radius: 3px;
+  background: #1b1e22;
+  background: color-mix(in srgb, var(--accent) 22%, #15181c);
+}
+/* İnce delikli kenar (koçan) */
+.choice > .choice-label::before {
+  content: ""; position: absolute; left: 50px; top: 8px; bottom: 8px; width: 0;
+  border-left: 1px dashed rgba(230,225,214,.14);
+}
+@media (hover: hover) {
+  .choice:hover:not(:disabled) { border-color: #4a5058; border-left-color: var(--accent); transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0,0,0,.45), 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+}
 .choice:active { transform: scale(.985); }
 .choice:disabled { filter: grayscale(.6) brightness(.7); }
 .choice.stamped { filter: none; animation: stamp .38s ease; }
+.choice.stamped::before { content: "✓"; color: var(--brass); }
+/* Bordo mürekkep mührü */
 .choice.stamped::after {
-  content: attr(data-stamp); position: absolute; right: 12px; top: 50%; transform: translateY(-50%) rotate(-8deg);
-  font-family: var(--serif); font-weight: 700; letter-spacing: .1em; font-size: .8rem;
-  color: var(--brass); border: 2px solid var(--brass); padding: 2px 8px; border-radius: 4px; opacity: .9;
+  content: attr(data-stamp); position: absolute; right: 12px; top: 50%; transform: translateY(-50%) rotate(-9deg);
+  font-weight: 700; letter-spacing: .14em; font-size: .78rem;
+  color: #c4505d; border: 2px solid #c4505d; outline: 1px solid rgba(196,80,93,.55); outline-offset: 2px;
+  padding: 3px 9px; border-radius: 3px; opacity: .92; animation: inkStamp .32s cubic-bezier(.3,1.6,.5,1);
+  text-shadow: 0 0 1px rgba(196,80,93,.6);
 }
 @keyframes stamp { 40% { transform: scale(.96); } 100% { transform: none; } }
-.choice.fatal { border-color: rgba(208,84,95,.6); }
-.choice-label { font-family: var(--serif); font-size: 1.02rem; padding-right: 70px; }
-.choice-hints { display: flex; gap: 6px; min-height: 14px; }
-.ic.mini { width: 14px; height: 14px; fill: var(--ivory-dim); opacity: .8; }
-.hint-end { font-size: .7rem; color: #d0545f; letter-spacing: .04em; }
+@keyframes inkStamp { from { transform: translateY(-50%) rotate(-9deg) scale(1.8); opacity: 0; } }
+/* Geri dönüşü olmayan karar: bordo taramalı */
+.choice.fatal {
+  --accent: #b33c4b;
+  background:
+    repeating-linear-gradient(-45deg, rgba(179,60,75,.07) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, #2a2023, #1f1a1c);
+  border-color: rgba(179,60,75,.45);
+}
+.choice-label { font-family: var(--serif); font-size: 1.02rem; line-height: 1.3; padding-right: 4px; color: var(--ivory); }
+.choice-hints { display: flex; gap: 7px; min-height: 14px; align-items: center; }
+.ic.mini { width: 14px; height: 14px; fill: var(--ivory-dim); opacity: .75; }
+.hint-end { font-family: var(--type); font-size: .68rem; color: #d0545f; letter-spacing: .06em; text-transform: uppercase; }
 
 /* ── Menü katmanı ── */
 .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; z-index: 10; animation: fade .2s; }
@@ -405,14 +440,29 @@ html[data-text="xlarge"] { font-size: 125%; }
 .card { position: relative; }
 .choice.swipe-target { outline: 2px solid var(--brass); outline-offset: 2px; filter: brightness(1.15); }
 
-/* İlk oyun ipucu: masaya bırakılmış not kâğıdı */
-.tip { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px 10px 14px;
-  background: #ece3cc; color: #2a241a; border-radius: 3px; transform: rotate(-.6deg);
-  box-shadow: 0 6px 14px rgba(0,0,0,.45); animation: paperIn .4s cubic-bezier(.2,.8,.2,1); font-size: .9rem; line-height: 1.4; }
-.tip::before { content: ""; position: absolute; top: -6px; left: 50%; width: 46px; height: 14px; transform: translateX(-50%) rotate(2deg);
-  background: rgba(200,162,74,.55); }
-.tip p { flex: 1; }
-.tip-ok { flex: none; background: none; border: 1px solid #8f7536; color: #5a4818; border-radius: 4px; padding: 4px 10px;
-  font-family: var(--type); font-size: .78rem; }
+/* İlk oyun ipucu: Necla Hanım'ın ataşlı dahili notu (lamba ışığında eskimiş kâğıt) */
+.tip { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 11px 18px;
+  color: #2a241a; border-radius: 2px; transform: rotate(-.7deg);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255,248,225,.55), transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(120,90,40,.22), transparent 60%),
+    linear-gradient(180deg, #efe6cf, #e3d7b8);
+  box-shadow: 0 12px 24px rgba(0,0,0,.5), 0 2px 0 #cbbd98, inset 0 0 0 1px rgba(90,72,24,.12);
+  animation: paperIn .4s cubic-bezier(.2,.8,.2,1); line-height: 1.42; }
+/* Sol kenarda kırmızı kenar çizgisi (resmî form) */
+.tip::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 1px; background: rgba(139,38,53,.35); }
+.tip-clip { position: absolute; top: -14px; left: 22px; width: 14px; height: 34px; transform: rotate(-8deg);
+  fill: none; stroke: #b08d3c; stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
+.tip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-family: var(--type); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: #8b2635;
+  padding: 0 0 6px 18px; border-bottom: 1px dashed rgba(42,36,26,.3); }
+.tip-head span:last-child { color: #6b5f48; letter-spacing: .08em; }
+.tip p { font-family: var(--serif); font-size: .98rem; }
+.tip-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tip-sign { font-family: var(--serif); font-style: italic; font-size: .85rem; color: #6b5f48; }
+.tip-ok { flex: none; background: rgba(139,38,53,.06); border: 2px solid #8b2635; color: #8b2635; border-radius: 3px;
+  padding: 4px 12px; transform: rotate(-3deg); font-family: var(--type); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase;
+  transition: transform .12s, background .2s; }
+.tip-ok:active { transform: rotate(-3deg) scale(.94); background: rgba(139,38,53,.16); }
 
 .setting-row { flex-wrap: wrap; }
