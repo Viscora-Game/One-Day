@@ -1,13 +1,14 @@
 // Otomatik testler — commit öncesi çalıştır: node tools/test.mjs   (hızlı mod: --quick)
 // Bağımlılık yok. Hata varsa çıkış kodu 1.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { CARDS, WARNINGS, CRISES } from '../data/cards.js';
 import { ENDINGS, ENDING_ORDER } from '../data/endings.js';
 import { CHARACTERS, STATS } from '../data/characters.js';
 import * as EN from '../data/i18n/en.js';
 import { UI } from '../data/i18n/ui.js';
-import { POLL_LINES } from '../data/dialogue.js';
-import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS } from '../src/engine.js';
+import { POLL_LINES, ELECTION_LINES, pickElectionLine } from '../data/dialogue.js';
+import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS, RIVALS, RIVAL_MONTH } from '../src/engine.js';
 
 const quick = process.argv.includes('--quick');
 let failed = 0, warned = 0, passed = 0;
@@ -85,6 +86,42 @@ check('yoklama yorumları çevrili, konuşmacıları tanımlı', () => {
   }
   for (const b of ['high', 'mid', 'low']) if (POLL_LINES.filter(l => l.band === b && !l.when && !l.trend).length < 3) fail(`yoklama: ${b} bandında en az 3 koşulsuz satır olmalı`);
 });
+check('seçim gecesi yorumları çevrili ve her durum için satır var', () => {
+  for (const l of ELECTION_LINES) {
+    if (!EN.ELECTION?.[l.id]) fail(`seçim yorumu ${l.id}: EN yok`);
+    if (l.who && !CHARACTERS[l.who]) fail(`seçim yorumu ${l.id}: bilinmeyen konuşmacı ${l.who}`);
+    if (l.rival && !RIVALS.includes(l.rival)) fail(`seçim yorumu ${l.id}: bilinmeyen rakip ${l.rival}`);
+  }
+  // Rakipten bağımsız, her aşama/durum için en az 2 satır (tek gecede 1 kullanılır, yedek kalsın)
+  const generic = (f) => ELECTION_LINES.filter(l => !l.rival && Object.entries(f).every(([k, v]) => l[k] === v)).length;
+  if (generic({ phase: 'open' }) < 2) fail('seçim: açılış satırı az');
+  for (const lead of ['you', 'rival', 'tie']) for (const phase of ['mid', 'late']) if (generic({ phase, lead }) < 2) fail(`seçim: ${phase}/${lead} satırı az`);
+  for (const result of ['big', 'win', 'close', 'lose', 'rout', 'surprise']) if (generic({ phase: 'end', result }) < 1) fail(`seçim: sonuç ${result} satırı yok`);
+  for (const rival of RIVALS) if (!pickElectionLine({ phase: 'open', rival })) fail(`seçim: ${rival} için açılış yok`);
+});
+check('rakipler: her rakibin kampanya ve münazara kartı var', () => {
+  for (const rival of RIVALS) {
+    const st = newState('Test'); st.flags.rakip = rival;
+    for (const rel of [80, 20]) {
+      st.rel[rival] = rel; st.rel.general = rel;
+      for (const at of [RIVAL_MONTH, 44]) {
+        const n = CARDS.filter(c => c.kind === 'story' && c.at === at && (!c.when || c.when(st))).length;
+        if (n !== 1) fail(`rakip ${rival}, ay ${at}: ${n} kart uygun (1 olmalı)`);
+      }
+    }
+  }
+});
+check('rakibe özel son metinleri iki dilde aynı', () => {
+  for (const k of ENDING_ORDER) {
+    const tr = Object.keys(ENDINGS[k].byRival || {}), en = Object.keys(EN.ENDINGS[k]?.byRival || {});
+    for (const r of tr) {
+      if (!RIVALS.includes(r)) fail(`son ${k}: bilinmeyen rakip ${r}`);
+      if (!en.includes(r)) fail(`son ${k}: EN byRival.${r} yok`);
+      const img = ENDINGS[k].byRival[r].img; if (img) portraitOk(img, `son ${k}/${r}`);
+    }
+    for (const r of en) if (!tr.includes(r)) fail(`son ${k}: TR byRival.${r} yok`);
+  }
+});
 check('sonlar ve karakterler çevrili', () => {
   for (const k of ENDING_ORDER) for (const f of ['title', 'text', 'hint', 'stamp']) if (!EN.ENDINGS[k]?.[f]) fail(`son ${k}: EN "${f}" yok`);
   for (const k of Object.keys(CHARACTERS)) if (!EN.CHARACTERS[k]) fail(`karakter ${k}: EN yok`);
@@ -95,7 +132,15 @@ check('arayüz metinleri: TR ve EN anahtarları birebir aynı', () => {
   const tr = new Set(keys(UI.tr)), en = new Set(keys(UI.en));
   for (const k of tr) if (!en.has(k)) fail(`ui.en eksik: ${k}`);
   for (const k of en) if (!tr.has(k)) fail(`ui.tr eksik: ${k}`);
-  for (const k of ['helpItems', 'introPages', 'months']) if (UI.tr[k].length !== UI.en[k].length) fail(`ui ${k}: dizi uzunluğu farklı`);
+  for (const k of ['helpItems', 'introPages', 'introCollapse', 'months']) if (UI.tr[k].length !== UI.en[k].length) fail(`ui ${k}: dizi uzunluğu farklı`);
+});
+
+console.log('\nKod');
+check('tüm kod dosyalarının sözdizimi geçerli (DOM gerektirenler dahil)', () => {
+  for (const dir of ['src', 'data', 'data/i18n']) for (const f of readdirSync(dir).filter(x => x.endsWith('.js'))) {
+    const r = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(`${dir}/${f}`) });
+    if (r.status !== 0) fail(`${dir}/${f}: ${String(r.stderr).split('\n').find(l => l.includes('Error')) || 'sözdizimi hatası'}`);
+  }
 });
 
 console.log('\nPWA');
@@ -131,6 +176,7 @@ const carefulPick = (s, ch) => {
   return best;
 };
 const counts = Object.fromEntries(ENDING_ORDER.map(k => [k, 0]));
+const rivalCounts = {};
 const seenCards = new Set();
 check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
   for (let i = 0; i < N; i++) {
@@ -149,7 +195,15 @@ check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
     }
     if (!ENDINGS[s.ending]) throw new Error('tanımsız son: ' + s.ending);
     counts[s.ending]++;
+    if (s.flags.rakip) rivalCounts[s.flags.rakip] = (rivalCounts[s.flags.rakip] || 0) + 1;
   }
+});
+check('seçime kalan oyunlarda rakip çeşitli (Kasırga ≤ %70, her rakip görülür)', () => {
+  const total = Object.values(rivalCounts).reduce((a, b) => a + b, 0);
+  const pct = (k) => (100 * (rivalCounts[k] || 0) / total).toFixed(0);
+  console.log('    rakip dağılımı: ' + RIVALS.map(k => `${k} %${pct(k)}`).join(' · '));
+  if ((rivalCounts.kasirga || 0) / total > 0.7) fail('Kasırga çok baskın');
+  if (!quick) for (const k of RIVALS) if (!rivalCounts[k]) fail(`rakip hiç görülmedi: ${k}`);
 });
 if (!quick) {
   check('tüm sonlara ulaşılabiliyor', () => {

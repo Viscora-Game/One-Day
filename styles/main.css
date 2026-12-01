@@ -190,6 +190,8 @@ h2 { font-size: 1.55rem; line-height: 1.2; }
 .tv { display: flex; gap: 12px; align-items: center; background: #0d0f12; border: 2px solid #33383f; border-radius: 10px; padding: 10px; }
 .tv img { width: 72px; height: 72px; border-radius: 6px; object-fit: cover; }
 .tv p { font-family: var(--serif); font-style: italic; }
+.tv p.tv-say { animation: tv-say .35s ease-out; }
+@keyframes tv-say { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .race { display: flex; flex-direction: column; gap: 14px; }
 .cand { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
 .cand span { grid-column: 1 / -1; font-family: var(--serif); }

@@ -17,7 +17,23 @@
 
 ---
 
-### 2026-12-01 — Ajan: Claude — ⏭ SIRADAKİ İŞ (kullanıcı isteği, henüz başlanmadı)
+### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Değişken seçim rakibi + seçim gecesi ve giriş çeşitliliği (aşağıdaki "Sıradaki iş" notu — tamamlandı)
+**Yapılanlar:**
+- **Rakip (K-033):** `engine.js assignRival` Ay 40'ta `flags.rakip` belirler: Nurten aday olduysa Nurten (sonradan aday olsa da); değilse ağırlıklı — Kasırga (koalisyon yoksa), Lama (lama sözü inkâr/çıkartma), General (güven ≥65 veya ≤30), Kâmil Kasa (güven ≥60 / robot bakan; koşulsuz da küçük şans). Ölçüm (6000 oyun): Kasırga %39 · General %23 · Kâmil Kasa %19 · Lama %14 · Nurten %4; ardışık iki oyunda aynı rakip %27.
+- Rakibe göre: Ay 40 kampanya kartı (`kasirga-start`, `rakip-isinsan`, `rakip-general` / `-kuskun`, `rakip-lama`, `rakip-nurten`), Ay 44 münazara (`munazara`, `munazara-<rakip>`; seçenek yapısı ve bayraklar aynı → oy dengesi değişmedi), seçim gecesi ekranındaki ad, S1/S3/S4 metinleri (`byRival` — S3'te rakibin portresi). H5/G3/G4'teki "Kasırga" → "yeni hükümet / rakibiniz". Kabine Dosyası'na rakip eklenir (Kâmil Kasa).
+- **Seçim gecesi:** `data/dialogue.js ELECTION_LINES` — 38 satır (açılış / ilk sandıklar / son sandıklar / sonuç), ekrandaki gidişata göre (önde / geride / başa baş) ve rakibe özel; konuşmacı Tufan, bazen Yıldız veya Necla. Beklenmedik sonlarda (G2/G3/G4/K1) "sürpriz" satırı. Sayım 3,6 → 5,3 sn (satırlar okunabilsin). `{rakip}` yer tutucusu `fill()`'de.
+- **Giriş:** `ui.js introCollapse` — büyük adayların çöküşü için 5 versiyon (art arda aynısı gelmez, `settings.introLast`). **Yemin:** 4 varyant (`yemin`, `-mikrofon`, `-mars`, `-lama`) — yeni `group` alanı: aynı aydaki aynı gruptan biri seçilir (son oyunlarda görülen ¼ ağırlık).
+- **Testler (17):** seçim yorumları çeviri/kapsam, her rakip için tam 1 kampanya + 1 münazara kartı, `byRival` TR/EN eşleşmesi, rakip dağılımı, **tüm JS dosyalarında sözdizimi kontrolü** (yeni — `main.js` DOM'a bağlı olduğu için daha önce hiç denetlenmiyordu; bu oturumda bir sözdizimi hatasını tarayıcıda yakaladım, test artık yakalıyor).
+- Tarayıcıda (ayrı port 8124, kullanıcının oyununa dokunulmadı): General rakip TR seçim gecesi + H1, Lama rakip EN seçim gecesi + S3 lama versiyonu, giriş varyantı, `yemin-mars`; konsol hatası yok. SW `v0.8.3`.
+**Değişen dosyalar:** `src/engine.js`, `src/main.js`, `src/i18n.js`, `data/cards.js`, `data/dialogue.js`, `data/endings.js`, `data/i18n/en.js`, `data/i18n/ui.js`, `styles/main.css`, `tools/test.mjs`, `service-worker.js`, `.claude/launch.json` (`oyun-test` yapılandırması, port 8124), `docs/KARARLAR.md`.
+**Yapılan varsayımlar:** Rakip ağırlıkları benim tercihim (K-033 "Önerildi"). Nurten Ay 40'tan sonra aday olursa Kasırga'nın kampanya kartı gelmiş olabilir; münazara ve seçim gecesi yine Nurten'e göre olur.
+**Sıradaki adım:** Kullanıcı test geri bildirimi. Görsel: Play Store ikonu 1024 px + tanıtım görseli.
+**Öneriler:** Rakibe göre küçük oy etkileri (ör. General rakipken otoriter eğilim daha pahalı) — şimdilik bilerek eklenmedi, denge bozulmasın.
+
+---
+
+### 2026-12-01 — Ajan: Claude — ✅ TAMAMLANDI (yukarıdaki not) — önceki "sıradaki iş" kaydı
 **Kullanıcı geri bildirimi:** "Seçim gecesinde hep Hikmet Kasırga ile kapışıyoruz; oyunun başındaki ilk seçim gecesi/giriş diyalogları da hep aynı."
 **Yapılacaklar:**
 1. **Seçimdeki rakip değişken olsun:** Kasırga'ya ek 2–3 rakip aday (mevcut karakterlerden veya yeni; örn. Kâmil Kasa, General, Nurten'in adaylığıyla çakışmadan). Rakip, oyun içi olaylara göre belirlensin (ör. Kasırga ile koalisyon yapıldıysa başka biri; General güveni çok yüksek/düşükse General; iş insanı ilişkisi yüksekse Kâmil Kasa). Seçim gecesi ekranı (`src/main.js` `showElection`), 40. ay kampanya kartı (`kasirga-start`), münazara kartı (`munazara`) ve S3/S4 son metinleri rakibe göre uyarlanmalı (TR+EN).

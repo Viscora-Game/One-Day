@@ -107,11 +107,36 @@ function assignBranch(s, rng = Math.random) {
   else s.flags.branch = rng() < UNPROMPTED_LIGHTS ? 'C' : 'B';
 }
 
+// Seçim rakibi (Ay 40'ta belirlenir): oyun içi olaylara göre değişir.
+// Nurten aday olduysa rakip odur (sonradan aday olsa bile). Kasırga ile koalisyon varsa Kasırga aday olmaz.
+export const RIVALS = ['kasirga', 'isinsan', 'general', 'lama', 'nurten'];
+export const RIVAL_MONTH = 40;
+function assignRival(s, rng = Math.random) {
+  if (s.flags.nurtenAday) { s.flags.rakip = 'nurten'; return; }
+  if (s.flags.rakip) return;
+  const opts = [];
+  if (!s.flags.koalisyon) opts.push(['kasirga', 3]);
+  // Lama sözü inkâr edildiyse (ya da çıkartmayla geçiştirildiyse) Lama Birliği aday çıkarır
+  if (s.flags.llama === 'broken') opts.push(['lama', 5]);
+  if (s.flags.llama === 'sticker') opts.push(['lama', 1]);
+  // General ya çok yakın (kendini popüler sanıyor) ya çok küskün
+  const g = s.rel.general ?? 50;
+  opts.push(['general', g >= 65 || g <= 30 ? 4 : 0.5]);
+  // Kâmil Kasa zenginleştiyse ya da robot bakanı sattıysa; koşul yoksa bile bazen "boşluğu satın alır"
+  opts.push(['isinsan', (s.rel.isinsan ?? 50) >= 60 || s.flags.robotBakan ? 4 : s.flags.koalisyon ? 2 : 0.8]);
+  const total = opts.reduce((a, o) => a + o[1], 0);
+  let r = rng() * total;
+  for (const [id, w] of opts) { r -= w; if (r <= 0) { s.flags.rakip = id; return; } }
+  s.flags.rakip = opts[opts.length - 1][0];
+}
+export const rivalOf = (s) => s.flags.rakip || 'kasirga';
+
 // Sıradaki kartı seç ve s.current'a yaz. Seçim zamanı geldiyse null döner.
 export function drawNext(s, rng = Math.random) {
   if (s.ending) return null;
   if (s.month > TOTAL_MONTHS) { s.current = null; return null; }
   if (s.month >= 13) assignBranch(s, rng);
+  if (s.month >= RIVAL_MONTH) assignRival(s, rng);
 
   // 1) Kriz
   const ck = crisisKey(s);
@@ -134,7 +159,9 @@ export function drawNext(s, rng = Math.random) {
   }
 
   // 3) Hikâye kartı (bu ayın)
-  const story = CARDS.find(c => c.kind === 'story' && c.at === s.month && eligible(s, c));
+  let story = CARDS.find(c => c.kind === 'story' && c.at === s.month && eligible(s, c));
+  // Aynı gruptaki varyantlardan biri seçilir (ör. yemin töreninin farklı versiyonları)
+  if (story?.group) story = pickWeighted(CARDS.filter(c => c.kind === 'story' && c.group === story.group && c.at === s.month && eligible(s, c)), rng, s.recent || []);
   if (story) { s.current = { kind: 'card', id: story.id }; return s.current; }
 
   // 4) Absürt olay (şans + koşullu ağırlıklar)
@@ -248,6 +275,6 @@ export function blameDecisions(s, statKey) {
   return ranked.slice(0, 3).sort((a, b) => a.m - b.m);
 }
 
-export function fill(text, s) {
-  return text.replaceAll('{lider}', s.name);
+export function fill(text, s, rivalName = '') {
+  return text.replaceAll('{lider}', s.name).replaceAll('{rakip}', rivalName);
 }

@@ -68,8 +68,15 @@ export function pollText(line) {
   return content()?.POLL?.[line.id] || line.text;
 }
 
-export function ending(id) {
+export function electionText(line) {
+  return content()?.ELECTION?.[line.id] || line.text;
+}
+
+// rival verilirse rakibe özel metin/görsel (byRival) uygulanır; galeride varsayılan metin
+export function ending(id, rival) {
   const base = ENDINGS_TR[id];
   const loc = content()?.ENDINGS?.[id] || {};
-  return { ...base, ...loc };
+  const e = { ...base, ...loc };
+  if (rival) Object.assign(e, base.byRival?.[rival], loc.byRival?.[rival]);
+  return e;
 }

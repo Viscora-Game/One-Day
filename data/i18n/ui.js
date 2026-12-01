@@ -32,8 +32,15 @@ export const UI = {
     introPages: [
       'Sıradan bir vatandaştınız. Arkadaşlarınızla şaka olsun diye bir parti kurdunuz: <b>Lama Partisi</b>.',
       'Tek vaadiniz, bir gece yarısı yazılmış bir slogandı: <b>"Her vatandaşa bir lama!"</b>',
-      'Seçim haftasında büyük adaylardan biri canlı yayında yanlışlıkla rakibine oy verdiğini itiraf etti. Diğerinin oy pusulasındaki fotoğrafı bir matbaa hatasıyla patatesle değişti.',
       'Protesto oyları size aktı. Ve bir gün uyandınız…',
+    ],
+    // Büyük adayların nasıl çöktüğü: her oyunda biri seçilir, introPages'in 3. sayfası olur
+    introCollapse: [
+      'Seçim haftasında büyük adaylardan biri canlı yayında yanlışlıkla rakibine oy verdiğini itiraf etti. Diğerinin oy pusulasındaki fotoğrafı bir matbaa hatasıyla patatesle değişti.',
+      'Seçimden bir gün önce iki büyük adayın kampanya otobüsleri dar bir sokakta karşılaştı. İkisi de geri vermedi. Seçim günü hâlâ oradaydılar; destekçiler de arkalarında kornaya basıyordu.',
+      'Favori aday canlı yayında "Bu ülkeyi avucumun içi gibi bilirim" dedi ve haritayı ters tuttu. Diğeri son münazarada uyuyakaldı; horlaması o haftanın en çok dinlenen şarkısı oldu.',
+      'İki büyük parti aynı reklam ajansıyla çalıştı. Afişler aynı gün asıldı ve ikisinde de aynı slogan yazıyordu: <b>"Ötekine oy verin."</b> Halk ikisini de dinledi.',
+      'Büyük adaylardan biri seçim bildirisi yerine yanlışlıkla annesinin börek tarifini okudu. Diğeri tarifi o kadar beğendi ki adaylıktan çekilip börekçi açtı.',
     ],
     introFinal: '…ve Tuhafya Cumhuriyeti\'nin lideri sizsiniz.',
     nameLabel: 'Size nasıl hitap edilsin?',
@@ -76,7 +83,6 @@ export const UI = {
     continueDuty: 'Göreve Devam',
     electionKicker: 'Ay 48 · Seçim Gecesi',
     electionTitle: 'Sandıklar açılıyor…',
-    anchorLine: '"Sayın seyirciler, sonuçlar geliyor!"',
     opened: 'Açılan sandık: %{p}',
     seeResult: 'Sonucu Gör',
     endingOf: '{c} sonu',
@@ -143,8 +149,14 @@ export const UI = {
     introPages: [
       'You were an ordinary citizen. As a joke, you and your friends founded a party: <b>the Llama Party</b>.',
       'Your only promise was a slogan written at midnight: <b>"A llama for every citizen!"</b>',
-      'In election week, one of the big candidates admitted live on air that he\'d accidentally voted for his rival. The other\'s photo on the ballot was swapped for a potato by a printing error.',
       'The protest votes flowed to you. And one day you woke up…',
+    ],
+    introCollapse: [
+      'In election week, one of the big candidates admitted live on air that he\'d accidentally voted for his rival. The other\'s photo on the ballot was swapped for a potato by a printing error.',
+      'The day before the election, the two big candidates\' campaign buses met in a narrow street. Neither would reverse. On election day they were still there, their supporters honking behind them.',
+      'The favourite said live on air, "I know this country like the back of my hand", while holding the map upside down. The other fell asleep in the final debate; the snoring became that week\'s most-played song.',
+      'Both big parties hired the same ad agency. Their posters went up on the same day with the same slogan: <b>"Vote for the other one."</b> The people listened to both.',
+      'One of the big candidates accidentally read out a family pastry recipe instead of the manifesto. The other liked the recipe so much that he quit the race and opened a bakery.',
     ],
     introFinal: '…and you are the leader of the Republic of Oddavia.',
     nameLabel: 'How should we address you?',
@@ -187,7 +199,6 @@ export const UI = {
     continueDuty: 'Back to Duty',
     electionKicker: 'Month 48 · Election Night',
     electionTitle: 'The ballot boxes are opening…',
-    anchorLine: '"Ladies and gentlemen, the results are coming in!"',
     opened: 'Ballot boxes opened: {p}%',
     seeResult: 'See the Result',
     endingOf: '{c} ending',

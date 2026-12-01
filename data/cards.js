@@ -8,11 +8,30 @@
 
 export const CARDS = [
   // ───────────── PERDE 1 — İLK YIL ─────────────
-  { id: 'yemin', kind: 'story', at: 1, who: 'necla',
+  // Yemin töreni: 'group' aynı olan varyantlardan biri rastgele gelir
+  { id: 'yemin', kind: 'story', at: 1, group: 'yemin', who: 'necla',
     text: 'Yemin töreninde kürsü çöktü, marş yerine bir deterjan reklamının müziği çaldı. Halk canlı yayında kahkahalarla izliyor. "Bir açıklama yapmanız lazım {lider}."',
     choices: [
       { t: 'Gülerek kürsüyü kendin kur', fx: { halk: 8, duzen: -3 }, res: 'Halk sizi sevdi. Protokol müdürü bayıldı, onu da kaldırdınız.' },
       { t: 'Kürsü soruşturması başlat', fx: { duzen: 6, halk: -4 }, rel: { necla: 5 }, res: 'Kürsü Soruşturma Komisyonu kuruldu. Tahmini süre: 3 yıl.' },
+    ] },
+  { id: 'yemin-mikrofon', kind: 'story', at: 1, group: 'yemin', who: 'necla',
+    text: 'Yemin töreninde mikrofon erken açıldı. Kürsüye çıkarken mırıldandığınız "Bu iş nasıl yapılıyor ki?" cümlesi canlı yayında bütün ülkeye gitti. "Bir açıklama yapmanız lazım {lider}."',
+    choices: [
+      { t: 'Dürüst ol: "Öğreneceğim!"', fx: { halk: 8, duzen: -3 }, res: 'Halk samimiyetinizi sevdi. "Öğreneceğim" tişörtleri bir günde tükendi.' },
+      { t: 'Mikrofon soruşturması başlat', fx: { duzen: 6, halk: -4 }, rel: { necla: 5 }, res: 'Mikrofon gözaltına alındı. Avukatı "Müvekkilim yalnızca duyduğunu iletti" diyor.' },
+    ] },
+  { id: 'yemin-mars', kind: 'story', at: 1, group: 'yemin', who: 'necla',
+    text: 'Bando yemin töreninde yanlışlıkla Komşu Krallığın marşını çaldı. Kont Kaşarovski duygulanıp ayağa kalktı; salon da ne olduğunu anlamadan onunla birlikte kalktı. "Bir açıklama yapmanız lazım {lider}."',
+    choices: [
+      { t: 'Kendi marşını kendin söyle', fx: { halk: 8, duzen: -3 }, res: 'Biraz detone oldunuz ama bütün salon size eşlik etti. Kont bile.' },
+      { t: 'Bando soruşturması başlat', fx: { duzen: 6, halk: -4 }, rel: { necla: 5 }, res: 'Bando şefi notaların "komşudan ödünç" olduğunu itiraf etti. Soruşturma Komisyonu kuruldu.' },
+    ] },
+  { id: 'yemin-lama', kind: 'story', at: 1, group: 'yemin', who: 'necla',
+    text: 'Yemin metnini kürsüde bırakıp su almaya gittiniz. Döndüğünüzde bir lama son sayfayı çiğniyordu. Yayın canlı, metnin yarısı kayıp. "Bir açıklama yapmanız lazım {lider}."',
+    choices: [
+      { t: 'Yemini ezberden uydur', fx: { halk: 8, duzen: -3 }, res: '"…ve lamaları koruyacağıma yemin ederim!" Lama onaylar gibi geğirdi. Halk bayıldı.' },
+      { t: 'Lama soruşturması başlat', fx: { duzen: 6, halk: -4 }, rel: { necla: 5 }, res: 'Lama ifade vermeyi reddetti. Sayfayı hâlâ çiğniyor.' },
     ] },
   { id: 'lama-vaadi', kind: 'story', at: 2, who: 'nurten',
     text: 'Pazarda herkes aynı şeyi soruyor evladım: "Hani her vatandaşa bir lama?" Seçim afişlerinde öyle yazıyordu.',
@@ -199,11 +218,42 @@ export const CARDS = [
     choices: [{ t: 'Patatesin arkasında dur', fx: { halk: 4, itibar: -2 } }, { t: 'Güvercinle ittifak kur', fx: { itibar: 3, halk: 2 }, rel: { kasirga: 5 } }] },
 
   // ───────────── PERDE 3 — SEÇİME DOĞRU ─────────────
-  { id: 'kasirga-start', kind: 'story', at: 40, who: 'kasirga',
+  // Ay 40: seçim rakibi kampanyasını açar (rakip motor tarafından belirlenir: flags.rakip)
+  { id: 'kasirga-start', kind: 'story', at: 40, when: s => !s.flags.rakip || s.flags.rakip === 'kasirga', who: 'kasirga',
     text: 'Dört yıldır neye karşı olduğumu biliyor musunuz {lider}? Size! Seçim kampanyam bugün başlıyor.',
     choices: [
       { t: 'Ona bol şans dile', fx: { halk: 4 }, rel: { kasirga: 10 } },
       { t: 'Mitingini "yol çalışması" ile engelle', fx: { duzen: 5, halk: -8 }, add: { authority: 1, scandal: 1 }, key: true },
+    ] },
+  { id: 'rakip-isinsan', kind: 'story', at: 40, when: s => s.flags.rakip === 'isinsan', who: 'isinsan',
+    text: 'Dört yılda beni çok zengin ettiniz {lider}, teşekkürler. Artık ülkenin tamamını istiyorum. Adaylığımı açıklıyorum; kampanyamın sponsoru da benim.',
+    choices: [
+      { t: 'Ona bol şans dile', fx: { halk: 4 }, rel: { isinsan: 10 } },
+      { t: 'Reklam panolarını "bakım" için kapat', fx: { duzen: 5, halk: -8 }, add: { authority: 1, scandal: 1 }, key: true },
+    ] },
+  { id: 'rakip-general', kind: 'story', at: 40, when: s => s.flags.rakip === 'general' && (s.rel.general ?? 50) >= 50, who: 'general',
+    text: 'Siz söylediniz {lider}: halk üniformayı seviyor! Ben de aday oluyorum. Tankla değil, sandıkla. Sandığı tankla getireceğim ama, yalnızca taşıma amaçlı.',
+    choices: [
+      { t: 'Ona bol şans dile', fx: { halk: 4 }, rel: { general: 10 } },
+      { t: 'Mitingine "tatbikat" yasağı koy', fx: { duzen: 5, halk: -8 }, add: { authority: 1, scandal: 1 }, key: true },
+    ] },
+  { id: 'rakip-general-kuskun', kind: 'story', at: 40, when: s => s.flags.rakip === 'general' && (s.rel.general ?? 50) < 50, who: 'general',
+    text: 'Bana dört yıl kulak asmadınız {lider}. Ben de tank yerine daha korkunç bir şey kullanacağım: oy pusulası. Seçime giriyorum. Demokrasiyi denedim, fena değil.',
+    choices: [
+      { t: 'Ona bol şans dile', fx: { halk: 4 }, rel: { general: 10 } },
+      { t: 'Mitingine "tatbikat" yasağı koy', fx: { duzen: 5, halk: -8 }, add: { authority: 1, scandal: 1 }, key: true },
+    ] },
+  { id: 'rakip-lama', kind: 'story', at: 40, when: s => s.flags.rakip === 'lama', who: 'lama',
+    text: 'Her vatandaşa bir lama sözü verdiniz, tutmadınız. Ulusal Lama Birliği bu yüzden kendi adayını çıkarıyor: beni. Kampanya sloganım: "Lamayı seçin. Lama sözünü tutar."',
+    choices: [
+      { t: 'Ona bol şans dile', fx: { halk: 4 } },
+      { t: 'Ahırlara "denetim" gönder', fx: { duzen: 5, halk: -8 }, add: { authority: 1, scandal: 1 }, key: true },
+    ] },
+  { id: 'rakip-nurten', kind: 'story', at: 40, when: s => s.flags.rakip === 'nurten', who: 'nurten',
+    text: 'Kampanyam bugün başlıyor evladım. Rakibim sensin ama merak etme, sana çorba getirmeye devam edeceğim. Yalnızca afişlerimi pazarın her yerine astım.',
+    choices: [
+      { t: 'Ona bol şans dile', fx: { halk: 4 }, rel: { nurten: 10 } },
+      { t: 'Pazar yerini "yol çalışması" ile kapat', fx: { duzen: 5, halk: -8 }, add: { authority: 1, scandal: 1 }, key: true },
     ] },
   { id: 'vaat', kind: 'story', at: 42, who: 'necla',
     text: 'Yeni seçim vaadiniz ne olacak? Formu doldurdum, sadece cümle eksik.',
@@ -212,10 +262,39 @@ export const CARDS = [
       { t: '"Daha az vaat, daha çok iş."', fx: { duzen: 6, halk: 2 }, set: { vaat: 'is' } },
       { t: '"Her pazartesi tatil!"', fx: { halk: 12, hazine: -6, duzen: -6 }, set: { vaat: 'tatil' } },
     ] },
-  { id: 'munazara', kind: 'story', at: 44, who: 'spiker',
+  // Ay 44: münazara — rakibe göre farklı sataşma, aynı seçenek yapısı
+  { id: 'munazara', kind: 'story', at: 44, when: s => !s.flags.rakip || s.flags.rakip === 'kasirga', who: 'spiker',
     text: 'Canlı münazara! Kasırga size "pijamalı lider" diyor. Stüdyo nefesini tuttu. Cevabınız?',
     choices: [
       { t: '"Pijama da yerli malı!"', fx: { halk: 5 }, set: { munazara: 1 } },
+      { t: 'Rakamlarla cevap ver', set: { munazara: 'rakam' }, key: true },
+      { t: 'Masayı terk et', fx: { halk: -6 }, set: { munazara: -1 } },
+    ] },
+  { id: 'munazara-isinsan', kind: 'story', at: 44, when: s => s.flags.rakip === 'isinsan', who: 'spiker',
+    text: 'Canlı münazara! Kâmil Kasa size bir fatura uzattı: "Dört yıllık yönetim hizmetiniz. Ben olsam yarı fiyatına yapardım." Stüdyo nefesini tuttu.',
+    choices: [
+      { t: '"Ülke satılık değil, indirimde de değil!"', fx: { halk: 5 }, set: { munazara: 1 } },
+      { t: 'Rakamlarla cevap ver', set: { munazara: 'rakam' }, key: true },
+      { t: 'Masayı terk et', fx: { halk: -6 }, set: { munazara: -1 } },
+    ] },
+  { id: 'munazara-general', kind: 'story', at: 44, when: s => s.flags.rakip === 'general', who: 'spiker',
+    text: 'Canlı münazara! General bütün madalyalarıyla geldi; kürsü ağırlıktan eğildi. Size hakaret eder gibi "Sivil!" diye sesleniyor. Stüdyo nefesini tuttu.',
+    choices: [
+      { t: '"Sivil olmak ayıp değil, General!"', fx: { halk: 5 }, set: { munazara: 1 } },
+      { t: 'Rakamlarla cevap ver', set: { munazara: 'rakam' }, key: true },
+      { t: 'Masayı terk et', fx: { halk: -6 }, set: { munazara: -1 } },
+    ] },
+  { id: 'munazara-lama', kind: 'story', at: 44, when: s => s.flags.rakip === 'lama', who: 'spiker',
+    text: 'Canlı münazara! Sayın Lama bir saattir tek kelime etmedi, yalnızca size bakıyor. Anlık ankete göre izleyiciler onu sizden daha ikna edici buldu. Cevabınız?',
+    choices: [
+      { t: 'Sen de ona sessizce bak', fx: { halk: 5 }, set: { munazara: 1 } },
+      { t: 'Rakamlarla cevap ver', set: { munazara: 'rakam' }, key: true },
+      { t: 'Masayı terk et', fx: { halk: -6 }, set: { munazara: -1 } },
+    ] },
+  { id: 'munazara-nurten', kind: 'story', at: 44, when: s => s.flags.rakip === 'nurten', who: 'spiker',
+    text: 'Canlı münazara! Nurten Teyze kameraya döndü: "Bu çocuk küçükken de böyleydi, hiç söz dinlemezdi." Stüdyo nefesini tuttu. Cevabınız?',
+    choices: [
+      { t: '"Teyze, canlı yayındayız!"', fx: { halk: 5 }, set: { munazara: 1 } },
       { t: 'Rakamlarla cevap ver', set: { munazara: 'rakam' }, key: true },
       { t: 'Masayı terk et', fx: { halk: -6 }, set: { munazara: -1 } },
     ] },

@@ -1,14 +1,14 @@
 // Arayüz denetleyicisi — ekranlar: başlık, ayarlar, giriş, perde, oyun, kabine, yoklama, seçim gecesi, son, galeri
 import {
   newState, drawNext, applyChoice, resolveCard, visibleChoices, pollShare,
-  electionEnding, blameDecisions, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
+  electionEnding, blameDecisions, rivalOf, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
 } from './engine.js';
 import { save } from './save.js';
 import { ENDING_ORDER } from '../data/endings.js';
-import { pickPollLine } from '../data/dialogue.js';
+import { pickPollLine, pickElectionLine, electionResult } from '../data/dialogue.js';
 import { CHARACTERS as CHAR_DATA } from '../data/characters.js';
 import {
-  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText,
+  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText, electionText,
 } from './i18n.js';
 import { sfx, configure as configureAudio } from './audio.js';
 import { playEndingEffect, cardEnterEffect, reducedMotion, applyMotionSetting } from './effects.js';
@@ -27,7 +27,9 @@ document.addEventListener('error', (e) => {
   if (img.tagName === 'IMG' && !img.dataset.fallback) { img.dataset.fallback = '1'; img.src = PLACEHOLDER; }
 }, true);
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
-const fill = (text) => String(text).replaceAll('{lider}', state ? state.name : t('defaultName'));
+const fill = (text) => String(text)
+  .replaceAll('{lider}', state ? state.name : t('defaultName'))
+  .replaceAll('{rakip}', state ? character(rivalOf(state)).name : '');
 const on = (sel, fn, root = app) => root.querySelector(sel)?.addEventListener('click', (e) => { sfx.tap(); fn(e); });
 
 const ICONS = {
@@ -164,7 +166,12 @@ async function showHelp(back) {
 
 // ───────── GİRİŞ / ÖNCÜL ─────────
 async function showIntro() {
-  const pages = t('introPages');
+  const collapse = t('introCollapse');
+  let ci = Math.floor(Math.random() * collapse.length);
+  if (collapse.length > 1 && ci === settings.introLast) ci = (ci + 1) % collapse.length;
+  settings.introLast = ci; saveSettings();
+  const pages = [...t('introPages')];
+  pages.splice(2, 0, collapse[ci]);
   let page = 0;
   const render = async () => {
     const last = page === pages.length;
@@ -450,6 +457,8 @@ function showMenu() {
 // ───────── KABİNE DOSYASI ─────────
 function showCabinet() {
   const people = ['necla', 'general', 'baran', 'nurten', 'yildiz', 'prof', 'kasirga'];
+  const rv = state.flags.rakip;
+  if (rv && !people.includes(rv) && rv in state.rel) people.push(rv);
   const dots = (n, max) => Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
   const promises = [];
   if (state.flags.llama) promises.push(t('llamaPromise')[state.flags.llama]);
@@ -507,31 +516,50 @@ async function showPoll(m) {
 async function showElection() {
   setAlarm(false);
   const { vote, ending: endId } = electionEnding(state);
+  const rival = rivalOf(state);
+  const used = [];
   await paint(`
     <section class="screen paper election">
       <p class="kicker">${t('electionKicker')}</p>
       <h2>${t('electionTitle')}</h2>
-      <div class="tv"><img src="${portrait('spiker')}" alt=""><p>${esc(character('spiker').name)}: ${t('anchorLine')}</p></div>
+      <div class="tv"><img id="tv-img" src="${portrait('spiker')}" alt=""><p id="tv-line"></p></div>
       <div class="race">
         <div class="cand"><span>${esc(state.name)}</span><div class="bar big"><i id="v-you" style="width:0%"></i></div><b id="n-you">%0</b></div>
-        <div class="cand"><span>${esc(character('kasirga').name)}</span><div class="bar big rival"><i id="v-rival" style="width:0%"></i></div><b id="n-rival">%0</b></div>
+        <div class="cand"><span>${esc(character(rival).name)}</span><div class="bar big rival"><i id="v-rival" style="width:0%"></i></div><b id="n-rival">%0</b></div>
       </div>
       <p class="muted" id="opened">${t('opened', { p: 0 })}</p>
       <button class="btn primary hidden" data-act="cont">${t('seeResult')}</button>
     </section>`);
-  const steps = 40;
+  // TV yorumu: açılış → ilk sandıklar → son sandıklar → sonuç (o anki ekrana göre)
+  const say = (ctx) => {
+    const l = pickElectionLine({ ...ctx, rival }, used);
+    if (!l) return;
+    used.push(l.id);
+    const who = l.who || 'spiker';
+    const img = app.querySelector('#tv-img'), p = app.querySelector('#tv-line');
+    if (!img || !p) return;
+    img.src = portrait(who);
+    p.textContent = `${character(who).name}: "${fill(electionText(l))}"`;
+    p.classList.remove('tv-say'); void p.offsetWidth; p.classList.add('tv-say');
+  };
+  const leadOf = (you) => (Math.abs(you - 50) < 1.5 ? 'tie' : you > 50 ? 'you' : 'rival');
+  say({ phase: 'open' });
+  const steps = 48;
   sfx.roll(steps);
   for (let i = 1; i <= steps; i++) {
     const k = i / steps;
     const noise = (1 - k) * (Math.sin(i * 1.7) * 6);
     const you = Math.max(0, Math.min(100, vote + noise));
+    if (i === 16) say({ phase: 'mid', lead: leadOf(you) });
+    if (i === 34) say({ phase: 'late', lead: leadOf(you) });
     app.querySelector('#v-you').style.width = `${you}%`;
     app.querySelector('#v-rival').style.width = `${100 - you}%`;
     app.querySelector('#n-you').textContent = `%${you.toFixed(1)}`;
     app.querySelector('#n-rival').textContent = `%${(100 - you).toFixed(1)}`;
     app.querySelector('#opened').textContent = t('opened', { p: Math.round(k * 100) });
-    await wait(90);
+    await wait(110);
   }
+  say({ phase: 'end', result: electionResult(vote, endId) });
   state.ending = endId;
   state.vote = vote;
   persist();
@@ -545,7 +573,7 @@ async function showElection() {
 async function showEnding() {
   setAlarm(false);
   const id = state.ending;
-  const e = ending(id);
+  const e = ending(id, state.flags.rakip);
   const isNew = save.unlockEnding(id);
   const blame = blameDecisions(state, e.stat);
   const found = Object.keys(save.loadEndings()).length;

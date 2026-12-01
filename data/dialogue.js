@@ -44,3 +44,74 @@ export function pickPollLine(s, p, prevP, rng = Math.random) {
   const list = trendy.length && rng() < 0.6 ? trendy : pool;
   return list[Math.floor(rng() * list.length)];
 }
+
+// Seçim gecesi yorumları — sayım sırasında TV'de değişir.
+// phase: open (açılış) | mid (ilk sandıklar) | late (son sandıklar) | end (sonuç)
+// lead: you | rival | tie (o anki ekrandaki sonuca göre) · result: big | win | close | lose | rout | surprise
+// rival: yalnızca o rakip varken · who: varsayılan spiker · {lider} oyuncu, {rakip} rakibin adı.
+// İngilizce: data/i18n/en.js → ELECTION[id]
+export const ELECTION_LINES = [
+  // ── Açılış ──
+  { id: 'e-o1', phase: 'open', text: 'Sayın seyirciler, sonuçlar geliyor!' },
+  { id: 'e-o2', phase: 'open', text: 'İyi akşamlar. Sandıklar açılıyor, kahveler soğuyor, stüdyodaki saksı çiçeği de yerini aldı.' },
+  { id: 'e-o3', phase: 'open', text: 'Seçim gecesine hoş geldiniz! Bu gece iki kişi uyuyamayacak: {lider} ve {rakip}. Bir de ben.' },
+  { id: 'e-o4', phase: 'open', text: 'Canlı yayındayız. Grafik ekibimiz bu yıl ilk kez çubukları doğru renge boyadığını söylüyor.' },
+  { id: 'e-o5', phase: 'open', who: 'yildiz', text: 'Sandık başındayım. Sayım başladı; görevlilerden biri şimdiden parmaklarını yetersiz buldu.' },
+  { id: 'e-ok', phase: 'open', rival: 'kasirga', text: 'Hikmet Kasırga oyunu kullanırken sandığa döndü ve "Sana da karşıyım" dedi. Sandık yorum yapmadı.' },
+  { id: 'e-oi', phase: 'open', rival: 'isinsan', text: 'Kâmil Kasa oy kullanırken sandığı satın almak istedi. Görevliler kibarca reddetti; pazarlık sürüyor.' },
+  { id: 'e-og', phase: 'open', rival: 'general', text: 'General oy kullanırken sandığa selam durdu. Görevli de karşılık verdi; ikisi hâlâ öyle bekliyor.' },
+  { id: 'e-ol', phase: 'open', rival: 'lama', text: 'Sayın Lama oy pusulasını yedi. Seçim Kurulu uzun bir tartışmadan sonra bunu geçerli oy saydı.' },
+  { id: 'e-on', phase: 'open', rival: 'nurten', text: 'Nurten Teyze sandık başında herkese çay dağıtıyor. Kurul bunun yasal olup olmadığını tartışıyor; çay güzelmiş.' },
+  // ── İlk sandıklar ──
+  { id: 'e-m1', phase: 'mid', lead: 'you', text: 'İlk sandıklar {lider} diyor! Rakip karargâhta kimse konuşmuyor; biri ağlıyor olabilir.' },
+  { id: 'e-m2', phase: 'mid', lead: 'you', who: 'necla', text: 'İlk rakamlar iyi. Lütfen henüz sevinmeyin; sevinç formu daha onaylanmadı.' },
+  { id: 'e-m3', phase: 'mid', lead: 'rival', text: 'İlk sandıklarda {rakip} önde. Ama bunlar rakibin mahalleleri, daha çok erken.' },
+  { id: 'e-m4', phase: 'mid', lead: 'rival', who: 'yildiz', text: 'Saray karargâhındayım. Ortam gergin. Danışmanlardan biri kalemini yemeye başladı.' },
+  { id: 'e-m5', phase: 'mid', lead: 'tie', text: 'Başa baş gidiyor! Grafik ekibimiz iki çubuğu birbirinden ayıramadığı için mola istedi.' },
+  { id: 'e-m6', phase: 'mid', lead: 'tie', text: 'Fark yüzde birin altında. Stüdyo nefesini tuttu. Ben de. Aslında nefes almam lazım.' },
+  { id: 'e-mk', phase: 'mid', lead: 'rival', rival: 'kasirga', text: 'Kasırga karargâhından ilk açıklama: "Önde olmaya da karşıyız ama katlanacağız."' },
+  { id: 'e-mg', phase: 'mid', lead: 'you', rival: 'general', text: 'General karargâhında bando sustu. Davulcu davulunu yavaşça yere bıraktı.' },
+  { id: 'e-ml', phase: 'mid', lead: 'rival', rival: 'lama', text: 'Lama karargâhında kutlama hazırlığı: saman balyaları sıraya dizildi.' },
+  { id: 'e-mi', phase: 'mid', lead: 'you', rival: 'isinsan', text: 'Kâmil Kasa yeniden sayım istedi. Bu sefer parayla değil, oylarla. Kendisi için yeni bir deneyim.' },
+  // ── Son sandıklar ──
+  { id: 'e-l1', phase: 'late', lead: 'you', text: 'Sandıkların çoğu açıldı ve {lider} önde. Rakip karargâhta ışıklar söndü; elektrik değil, moral.' },
+  { id: 'e-l2', phase: 'late', lead: 'you', who: 'yildiz', text: 'Saray önünde kalabalık toplanıyor. Lama kostümlü biri dans ediyor. Bence gerçek lama.' },
+  { id: 'e-l3', phase: 'late', lead: 'rival', text: 'Tablo netleşiyor: {rakip} önde. Saray mutfağında biri sessizce bavul hazırlamaya başladı.' },
+  { id: 'e-l4', phase: 'late', lead: 'rival', who: 'necla', text: 'İstifa dilekçenizin taslağını hazırladım. Yalnızca ihtimale karşı. Üç nüsha.' },
+  { id: 'e-l5', phase: 'late', lead: 'tie', text: 'Son sandıklar kaldı ve hâlâ başa baş! Bu gece bitmeyecek. Kahve söyledim.' },
+  { id: 'e-l6', phase: 'late', lead: 'tie', text: 'Fark birkaç oy. Uzmanlar son kararsız seçmenin bir lama olabileceğini söylüyor.' },
+  { id: 'e-ln', phase: 'late', lead: 'rival', rival: 'nurten', text: 'Pazarda kutlama başladı bile. Domatesler havada; şimdilik atılmıyor, dağıtılıyor.' },
+  // ── Sonuç ──
+  { id: 'e-e1', phase: 'end', result: 'big', text: 'Sonuç kesin: {lider} ezici bir zaferle yeniden seçildi! Rakip karargâhta biri hâlâ yeniden sayım istiyor, tek başına.' },
+  { id: 'e-e2', phase: 'end', result: 'big', who: 'yildiz', text: 'Saray önündeki kalabalık o kadar büyük ki havai fişekçiler bile sıra bekliyor. Zafer açık ara {lider} için.' },
+  { id: 'e-e3', phase: 'end', result: 'win', text: 'Kıl payı ama kazanan belli: {lider}! Grafik ekibimiz bayıldı; ayılınca haber vereceğiz.' },
+  { id: 'e-e4', phase: 'end', result: 'win', who: 'necla', text: 'Kazandınız. Tebrik formunu çoktan doldurdum, yalnızca imzanız eksik.' },
+  { id: 'e-e5', phase: 'end', result: 'close', text: 'Ve kazanan… {rakip}. Fark çok az. {lider} için en azından onurlu bir gece.' },
+  { id: 'e-e6', phase: 'end', result: 'close', text: 'Sonuç açıklandı: {rakip} kazandı. Saray anahtarlarının nerede olduğu soruluyor; kimse bilmiyor.' },
+  { id: 'e-e7', phase: 'end', result: 'lose', text: 'Sonuç kesin: {rakip} kazandı. Saray bahçesindeki lama bile başka tarafa bakıyor.' },
+  { id: 'e-e8', phase: 'end', result: 'rout', text: 'Bu bir hezimet. {rakip} açık ara kazandı. Ben gülmüyorum. Tamam, biraz gülüyorum.' },
+  { id: 'e-e9', phase: 'end', result: 'rout', who: 'yildiz', text: 'Saray önü bomboş. Yalnızca bir güvercin var; o da gitmek üzere.' },
+  { id: 'e-s1', phase: 'end', result: 'surprise', text: 'Sonuçlar geldi… ama bu gece bir sürpriz var. Stüdyo sustu. Yönetmen "devam et" diyor; nasıl, bilmiyorum.' },
+  { id: 'e-s2', phase: 'end', result: 'surprise', who: 'yildiz', text: 'Seçim Kurulu sonucu iki kez okudu, sonra bir kez daha. Kimse buna hazır değildi.' },
+];
+
+// Sonuç türü: oy oranı ve son id'sine göre (beklenmedik sonlarda "sürpriz")
+export function electionResult(vote, endId) {
+  if (['G2', 'G3', 'G4', 'K1'].includes(endId)) return 'surprise';
+  if (vote > 50) return vote >= 58 ? 'big' : 'win';
+  if (vote >= 45) return 'close';
+  return vote >= 35 ? 'lose' : 'rout';
+}
+
+// ctx: { phase, lead?, result?, rival } · used: bu gece kullanılan id'ler (tekrar yok)
+export function pickElectionLine(ctx, used = [], rng = Math.random) {
+  const ok = (l) => l.phase === ctx.phase && !used.includes(l.id)
+    && (!l.rival || l.rival === ctx.rival)
+    && (!l.lead || l.lead === ctx.lead) && (!l.result || l.result === ctx.result);
+  const pool = ELECTION_LINES.filter(ok);
+  if (!pool.length) return null;
+  // Rakibe özel satır varsa yarı yarıya öncelikli
+  const special = pool.filter(l => l.rival);
+  const list = special.length && rng() < 0.5 ? special : pool;
+  return list[Math.floor(rng() * list.length)];
+}

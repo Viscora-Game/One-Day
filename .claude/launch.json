@@ -4,8 +4,22 @@
     {
       "name": "oyun",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-I", "tools/serve.py", "8123"],
+      "runtimeArgs": [
+        "-I",
+        "tools/serve.py",
+        "8123"
+      ],
       "port": 8123
+    },
+    {
+      "name": "oyun-test",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-I",
+        "tools/serve.py",
+        "8124"
+      ],
+      "port": 8124
     }
   ]
 }
