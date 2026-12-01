@@ -128,6 +128,7 @@ async function showSettings(back) {
       <div class="setting-row"><span>${t('motion')}</span>
         <div class="lang-pill big">${['auto', 'on', 'reduce'].map(m => `<button data-motion="${m}" class="${(settings.motion || 'auto') === m ? 'on' : ''}">${t('motionOpts')[m]}</button>`).join('')}</div>
       </div>
+      <a class="btn ghost" href="./privacy.html#${getLang()}">${t('privacy')}</a>
       <button class="btn danger" data-act="reset">${t('resetProgress')}</button>
       <p class="muted" id="msg"></p>
       <button class="btn primary" data-act="back">${t('back')}</button>

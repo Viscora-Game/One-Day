@@ -18,6 +18,15 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Adım 5 — Play Store hazırlığı (F7-05, kısmi)
+**Yapılanlar:** `privacy.html` (TR/EN gizlilik politikası; veri toplanmaz, yalnızca yerel kayıt) — Ayarlar ekranından bağlantı. `docs/MAGAZA.md`: mağaza adı/kısa/uzun açıklama TR+EN (karakter sınırları doğrulandı), kategori, IARC içerik derecelendirme ve Veri güvenliği formu için önerilen cevaplar, eksik görsel varlık listesi.
+**Kullanıcı yapmalı:** `privacy.html` iletişim e-postası (yer tutucu bırakıldı — kişisel bilgi kendiliğinden yazılmadı), Play geliştirici hesabı, formları Play Console'da doldurmak.
+**Bekleyen:** feature graphic 1024×500, ekran görüntüleri, 1024 px ikon (görsel kredisi / Gemini kotası).
+**Sıradaki adım:** Adım 6 — ilk oyun ipuçları, kaydırma hareketi, yazı boyutu; 5 son daha (→30).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Adım 4 — geçişler, efektler, tipografi (v0.6)
 **Yapılanlar:**
 - `src/effects.js`: kart girişi (kriz sarsılır, absürt sallanarak düşer), son efektleri (mühür mürekkebi + sona özel: E1/E2/E4/E5/E6/E7/E9/G1/G2/H4, zafer kâğıt konfetisi). `main.js` `paint()`: sayfa geçişi (kâğıt kalkar/bırakılır). Takvim yaprağı ay geçişi, hikâye kartında mum mühür, perde ekranında lamba yanması, yoklama ibresi ve sayaç.

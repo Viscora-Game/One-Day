@@ -64,6 +64,7 @@ h2 { font-size: 1.55rem; line-height: 1.2; }
 .btn:active { transform: scale(.98); }
 .btn.primary { background: linear-gradient(180deg, #d4b05a, var(--brass)); color: #1a1408; border-color: #e0c27a; font-weight: 700; }
 .btn.primary small { color: #3b2f12; }
+.btn { text-decoration: none; }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--ivory-dim); justify-content: center; }
 .btn.small { padding: 8px; font-size: .9rem; }
 .menu { display: flex; flex-direction: column; gap: 10px; }

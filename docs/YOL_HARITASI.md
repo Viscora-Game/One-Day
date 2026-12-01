@@ -77,6 +77,6 @@
 - [ ] F7-02 Kayıt/yükleme + sonlar galerisi kalıcılığı — (Claude)
 - [ ] F7-03 PWA kalıcı yayın (GitHub Pages veya özel alan adı) + Lighthouse PWA kontrolü — (Gemini)
 - [ ] F7-04 TWA paketleme (Bubblewrap / PWABuilder) + Digital Asset Links — (Claude + Kullanıcı)
-- [ ] F7-05 Play Store hazırlığı: gizlilik politikası, içerik derecelendirme, ikon, mağaza görselleri, hedef API — (Kullanıcı + Gemini)
+- [~] Claude F7-05 Play Store hazırlığı — gizlilik politikası (`privacy.html`), mağaza metinleri TR/EN + IARC + Veri güvenliği cevapları (`docs/MAGAZA.md`) hazır; kalan: iletişim e-postası, feature graphic, ekran görüntüleri (Kullanıcı + Gemini)
 - [ ] F7-06 Play Store kapalı test → yayın — (Kullanıcı)
 - [ ] F7-07 (Opsiyonel) Native'e geçiş değerlendirmesi — (Claude)
