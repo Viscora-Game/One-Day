@@ -6,6 +6,7 @@ import { ENDINGS, ENDING_ORDER } from '../data/endings.js';
 import { CHARACTERS, STATS } from '../data/characters.js';
 import * as EN from '../data/i18n/en.js';
 import { UI } from '../data/i18n/ui.js';
+import { POLL_LINES } from '../data/dialogue.js';
 import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS } from '../src/engine.js';
 
 const quick = process.argv.includes('--quick');
@@ -21,7 +22,7 @@ function check(name, fn) {
 const REL_KEYS = new Set(['necla', 'general', 'baran', 'nurten', 'yildiz', 'kasirga', 'prof', 'isinsan']);
 const COUNTER_KEYS = new Set(['scandal', 'risk', 'authority', 'pamuk', 'loop']);
 const ALL = [...CARDS,
-  ...Object.entries(WARNINGS).map(([k, w]) => ({ id: 'warn-' + k, ...w })),
+  ...Object.entries(WARNINGS).flatMap(([k, list]) => list.map((w, i) => ({ id: 'warn-' + k + (i ? '-' + (i + 1) : ''), ...w }))),
   ...Object.entries(CRISES).map(([k, c]) => ({ id: 'crisis-' + k, ...c }))];
 
 console.log('\nVeri bütünlüğü');
@@ -77,6 +78,13 @@ check('her kartın İngilizce çevirisi var ve seçenek sayısı aynı', () => {
   }
   for (const id of Object.keys(EN.CARDS)) if (!ALL.find(c => c.id === id)) warn(`en.js'te sahipsiz çeviri: ${id}`);
 });
+check('yoklama yorumları çevrili, konuşmacıları tanımlı', () => {
+  for (const l of POLL_LINES) {
+    if (!EN.POLL?.[l.id]) fail(`yoklama ${l.id}: EN yok`);
+    if (!CHARACTERS[l.who]) fail(`yoklama ${l.id}: bilinmeyen konuşmacı ${l.who}`);
+  }
+  for (const b of ['high', 'mid', 'low']) if (POLL_LINES.filter(l => l.band === b && !l.when && !l.trend).length < 3) fail(`yoklama: ${b} bandında en az 3 koşulsuz satır olmalı`);
+});
 check('sonlar ve karakterler çevrili', () => {
   for (const k of ENDING_ORDER) for (const f of ['title', 'text', 'hint', 'stamp']) if (!EN.ENDINGS[k]?.[f]) fail(`son ${k}: EN "${f}" yok`);
   for (const k of Object.keys(CHARACTERS)) if (!EN.CHARACTERS[k]) fail(`karakter ${k}: EN yok`);
@@ -97,7 +105,7 @@ check('service worker listesindeki tüm dosyalar mevcut', () => {
 });
 check('kod ve veri dosyaları service worker listesinde', () => {
   const sw = readFileSync('service-worker.js', 'utf8');
-  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './data/cards.js', './data/endings.js', './data/i18n/en.js', './data/i18n/ui.js']) {
+  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './data/dialogue.js', './data/cards.js', './data/endings.js', './data/i18n/en.js', './data/i18n/ui.js']) {
     if (!sw.includes(`'${f}'`)) fail(`listede yok: ${f}`);
   }
 });

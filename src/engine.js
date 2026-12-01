@@ -54,7 +54,10 @@ const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
 // Bir kartın (veya uyarı/kriz kartının) tanımını döndür
 export function resolveCard(cur) {
   if (!cur) return null;
-  if (cur.kind === 'warning') return { id: 'warn-' + cur.key, kind: 'warning', ...WARNINGS[cur.key] };
+  if (cur.kind === 'warning') {
+    const v = cur.v || 0;
+    return { id: 'warn-' + cur.key + (v ? '-' + (v + 1) : ''), kind: 'warning', ...WARNINGS[cur.key][v] };
+  }
   if (cur.kind === 'crisis') return { id: 'crisis-' + cur.key, kind: 'crisis', ...CRISES[cur.key] };
   return CARD_BY_ID[cur.id];
 }
@@ -119,7 +122,13 @@ export function drawNext(s, rng = Math.random) {
     const last = s.warnedAt[k] ?? -99;
     if (s.stats[k] <= WARN_AT && s.month - last >= WARN_COOLDOWN) {
       s.warnedAt[k] = s.month;
-      s.current = { kind: 'warning', key: k };
+      // Arka arkaya aynı uyarı versiyonu gelmesin
+      s.warnVariant ??= {};
+      const n = WARNINGS[k].length, last = s.warnVariant[k] ?? -1;
+      let v = Math.floor(rng() * n);
+      if (n > 1 && v === last) v = (v + 1) % n;
+      s.warnVariant[k] = v;
+      s.current = { kind: 'warning', key: k, v };
       return s.current;
     }
   }

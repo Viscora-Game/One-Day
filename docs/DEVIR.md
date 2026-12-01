@@ -18,6 +18,13 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Diyalog çeşitliliği (kullanıcı geri bildirimi: "yıl sonu anketinde Nurten hep aynı şeyi söylüyor")
+**Yapılanlar:** `data/dialogue.js`: 22 yoklama yorumu, 9 konuşmacı (Nurten, Yıldız, Kasırga, Tufan, Necla, Baran, General, Kuzgun, Lama), oy bandı (yüksek/orta/düşük) + gidişat (yükseliş/düşüş) + koşul (lama sözü, skandal). Aynı oyunda satır ve konuşmacı tekrar etmez (`state.pollLines`). Uyarı kartları her gösterge için 3 versiyon (`WARNINGS[k]` dizi, `s.warnVariant` ile ardışık tekrar yok). EN: `POLL`, `warn-<k>-2/3`. Ölçüm: oyun içi tekrar 0/2000, ardışık oyunda aynı yorum %17. Test: yoklama çeviri/konuşmacı kontrolü eklendi (13 test).
+**Ders:** Tarayıcı panelinde kullanıcı oynarken test kaydı yazmak oyununu sildi — testler ayrı sekmede/ayrı portta yapılmalı.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Adım 6 tamam — 5 yeni son (27 → **32**)
 **Yapılanlar:** H10 Temiz Eller (Sayıştay raporunu yayımla `seffaf` + 0 skandal + kazan), E10 Sonsuz Karantina (`cayKarari` → `k5-salgin`), E11 Tek Yön Bilet (`peynirEkspres` + bir gösterge ≤30 → `k5-ekspres`), G4 Patates Cumhuriyeti (Dal D + `yumruYardimci` + kaybet), G5 Ataş Cumhuriyeti (`atasKultur` → `k5-atas`). TR+EN; MAGAZA.md ve yardım metni 32'ye güncellendi. **164 kart**, ardışık oyun tekrarı %14.
 **Bilinen:** H10 rastgele oyuncuda nadir (%0,1) — kazanmak gerektiği için beklenen. G4 Dal D kayıplarında sık (%3,4); gözlemlenmeli.

@@ -64,6 +64,10 @@ export function logLabel(entry, cardById) {
   return choiceEntry(entry.id, entry.ci)?.t || tr;
 }
 
+export function pollText(line) {
+  return content()?.POLL?.[line.id] || line.text;
+}
+
 export function ending(id) {
   const base = ENDINGS_TR[id];
   const loc = content()?.ENDINGS?.[id] || {};

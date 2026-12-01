@@ -279,6 +279,15 @@ export const CARDS = {
   'warn-duzen':  { text: 'The streets are getting restless, {lider}. My soldiers are nervous. I\'m nervous. My moustache is trembling.', c: ['Extra police budget', 'Calm down, General'] },
   'warn-itibar': { text: 'In world capitals your country is called "that odd place". My Kingdom is concerned. And a little excited.', c: ['Host a peace conference', 'Let them talk'] },
 
+  'warn-halk-2':   { text: 'Doors close when your name comes up in the neighbourhood, {lider}. Something must be done.', c: ['Tour every neighbourhood', 'Announce "all is well"'] },
+  'warn-halk-3':   { text: 'In street interviews we couldn\'t find a single person to praise you. We made one do it; they laughed.', c: ['Sponsor a free public concert', 'Stop watching the news'] },
+  'warn-hazine-2': { text: 'There\'s no money in the treasury, but there is optimism! Only optimism. A lot of optimism.', c: ['Luxury consumption tax', 'Be a bit more optimistic'] },
+  'warn-hazine-3': { text: 'Everything in the books is red. We even bought the red pen on credit.', c: ['Cut ministry budgets', 'Noted'] },
+  'warn-duzen-2':  { text: 'Tomatoes were thrown at your motorcade. Cheap tomatoes, luckily. Still tomatoes.', c: ['Reinforce neighbourhood police stations', 'Collect the tomatoes'] },
+  'warn-duzen-3':  { text: 'We ran out of complaint forms. People now write their complaints on napkins.', c: ['Set up a dialogue table', 'Stock up on napkins'] },
+  'warn-itibar-2': { text: 'The world press put you in its "weird news of the week" column three weeks running.', c: ['International press tour', 'We set a record'] },
+  'warn-itibar-3': { text: 'At foreign airports they laugh when they see our passport, {lider}.', c: ['International culture festival', 'Let\'s laugh at them too'] },
+
   // ── CRISES ──
   'crisis-halk':    { text: 'The squares are full. The people are banging pots and pans outside the palace. The rhythm isn\'t bad, actually.', c: ['Abolish all taxes for a year', 'Step onto the balcony and wave'] },
   'crisis-hazine':  { text: 'The treasury is empty. We considered selling the safe itself, but there were no buyers.', c: ['Take an emergency loan from the neighbour', 'Put the country up for auction'] },
@@ -289,6 +298,31 @@ export const CARDS = {
   'crisis-risk':    { text: 'Your head of security is drenched in sweat: "Mixing with the crowds like this is a security nightmare, {lider}. Please don\'t leave the palace for a while."', c: ['Fine, I\'ll stay in for a while', 'I am a man of the people!'] },
 };
 
+// Poll comments — keyed by data/dialogue.js id
+export const POLL = {
+  'p-h1': 'They speak well of you at the market, dear. But don\'t get cocky.',
+  'p-h2': 'Breaking: the Leader leads the polls! Hurricane dropped by the studio; his face wasn\'t great.',
+  'p-h3': 'I don\'t believe these polls. Still… I\'m a little jealous.',
+  'p-h4': 'Polls are rising! Let\'s turn this into an investment product: Poll Futures!',
+  'p-h5': 'Satisfaction forms doubled this year. No room left in the archive. Congratulations.',
+  'p-h6': 'Thank you on behalf of the llamas. The hay reserves thank you too.',
+  'p-h7': 'The people love you, {lider}! Shall we celebrate with a parade? A small one. Tanks included.',
+  'p-m1': 'Half love you, half grumble. Just like my street.',
+  'p-m2': 'The country is split right down the middle. Decide which half you belong to, {lider}.',
+  'p-m3': 'I\'m undecided. One day I say "yes", the next day I check the price of tomatoes.',
+  'p-m4': 'A slight dip in the polls. Experts are debating why; one blamed the llamas.',
+  'p-m5': 'The result is around fifty percent. In bureaucratic language that means: "It\'ll do."',
+  'p-m6': 'I audited the poll. The numbers are correct. Unfortunately.',
+  'p-m7': 'You\'re better than last year, dear. The market\'s grown a little softer.',
+  'p-l1': 'Honestly, dear, nobody at the market mentions you any more.',
+  'p-l2': 'I had the poll results framed and sent to you. Hang them on your wall.',
+  'p-l3': 'The last leader to win an election with numbers like these… doesn\'t exist. I checked.',
+  'p-l4': 'The Leader has hit rock bottom in the polls. Even the studio\'s potted plant is more popular.',
+  'p-l5': 'The polls are falling, but don\'t worry; every falling chart rises one day. Probably.',
+  'p-l6': 'My soldiers still support you. Most of them. Some of them. The band, at least.',
+  'p-l7': 'Still low, but better than last year, dear. Like a tomato; slowly ripening.',
+  'p-l8': 'Your files are thicker than your poll numbers, {lider}.',
+};
 export const ENDINGS = {
   E1: { title: 'Pots and Pans Symphony', stamp: 'OVERTHROWN', hint: 'Be someone who never listens to the people again.',
     text: 'You stepped onto the balcony and waved. The people waved back; but in the "goodbye" sense. The pots-and-pans rhythm was so good a record label made an album of it. You are remembered abroad as the "former leader" in the background of the cover photo.' },

@@ -5,9 +5,10 @@ import {
 } from './engine.js';
 import { save } from './save.js';
 import { ENDING_ORDER } from '../data/endings.js';
+import { pickPollLine } from '../data/dialogue.js';
 import { CHARACTERS as CHAR_DATA } from '../data/characters.js';
 import {
-  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending,
+  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText,
 } from './i18n.js';
 import { sfx, configure as configureAudio } from './audio.js';
 import { playEndingEffect, cardEnterEffect, reducedMotion, applyMotionSetting } from './effects.js';
@@ -482,7 +483,10 @@ async function showPoll(m) {
   const prev = [...state.polls];
   state.polls.push({ m, p });
   persist();
-  const comment = p >= 55 ? t('pollHigh') : p >= 45 ? t('pollMid') : t('pollLow');
+  const line = pickPollLine(state, p, prev.length ? prev[prev.length - 1].p : null);
+  state.pollLines = [...(state.pollLines || []), line.id];
+  persist();
+  const comment = esc(fill(pollText(line)));
   await paint(`
     <section class="screen paper poll">
       <p class="kicker">${t('yearEnd', { y: m / 12 })}</p>
@@ -490,7 +494,7 @@ async function showPoll(m) {
       <div class="gauge"><div class="gauge-fill" style="--p:${p}"></div><span class="gauge-num">%${p.toFixed(0)}</span></div>
       <p class="muted">${t('pollQ')}</p>
       ${prev.length ? `<div class="poll-hist"><span class="muted">${t('pollPrev')}:</span>${prev.map(x => `<b>${t('yearEnd', { y: x.m / 12 })}: %${x.p.toFixed(0)}</b>`).join('')}</div>` : ''}
-      <div class="quote"><img src="${portrait('nurten')}" alt=""><p>${comment}<br><small>— ${esc(character('nurten').name)}</small></p></div>
+      <div class="quote"><img src="${portrait(line.who)}" alt=""><p>${comment}<br><small>— ${esc(character(line.who).name)}</small></p></div>
       <button class="btn primary" data-act="cont">${t('continueDuty')}</button>
     </section>`);
   sfx.chime();

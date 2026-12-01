@@ -525,15 +525,40 @@ export const CARDS = [
 ];
 
 // ───────────── UYARI KARTLARI (istatistik ≤ 20) ─────────────
+// Her gösterge için birkaç versiyon; motor arka arkaya aynısını seçmez. Çeviri id'leri: warn-<k>, warn-<k>-2, warn-<k>-3
 export const WARNINGS = {
-  halk:   { who: 'nurten', text: 'Evladım, pazarda artık kimse senin adını anmıyor. Tencereler sesleniyor. Dikkat et.',
-    choices: [{ t: 'Halka ikramiye dağıt', fx: { halk: 12, hazine: -12 } }, { t: 'Anladım Nurten Teyze', fx: {} }] },
-  hazine: { who: 'necla', text: 'Hazine kritik seviyede. Kasada bir tükenmez kalem ve bir yazı tura parası kaldı.',
-    choices: [{ t: 'Acil tasarruf paketi', fx: { hazine: 12, halk: -10 } }, { t: 'Bir yolunu buluruz', fx: {} }] },
-  duzen:  { who: 'general', text: 'Sokaklar karışıyor {lider}. Askerlerim tedirgin. Ben de tedirginim. Bıyıklarım titriyor.',
-    choices: [{ t: 'Polise ek bütçe', fx: { duzen: 12, hazine: -10 } }, { t: 'Sakin olun General', fx: {}, rel: { general: -5 } }] },
-  itibar: { who: 'elci', text: 'Dünya başkentlerinde ülkenizden "o tuhaf yer" diye bahsediliyor. Krallığım endişeli. Ve biraz da heyecanlı.',
-    choices: [{ t: 'Barış konferansı düzenle', fx: { itibar: 12, hazine: -10 } }, { t: 'Varsın konuşsunlar', fx: {} }] },
+  halk: [
+    { who: 'nurten', text: 'Evladım, pazarda artık kimse senin adını anmıyor. Tencereler sesleniyor. Dikkat et.',
+      choices: [{ t: 'Halka ikramiye dağıt', fx: { halk: 12, hazine: -12 } }, { t: 'Anladım Nurten Teyze', fx: {} }] },
+    { who: 'vatandas', text: 'Mahallede adınız geçince kapılar kapanıyor {lider}. Bir şey yapmak lazım.',
+      choices: [{ t: 'Mahalle mahalle dolaş', fx: { halk: 10 }, add: { risk: 1 } }, { t: '"Her şey yolunda" duyurusu yap', fx: {} }] },
+    { who: 'spiker', text: 'Sokak röportajlarında sizi öven tek kişi bulamadık. Birini zorla övdürdük; o da güldü.',
+      choices: [{ t: 'Bedava halk konserine sponsor ol', fx: { halk: 11, hazine: -10 } }, { t: 'Haberleri izlemeyi bırak', fx: {} }] },
+  ],
+  hazine: [
+    { who: 'necla', text: 'Hazine kritik seviyede. Kasada bir tükenmez kalem ve bir yazı tura parası kaldı.',
+      choices: [{ t: 'Acil tasarruf paketi', fx: { hazine: 12, halk: -10 } }, { t: 'Bir yolunu buluruz', fx: {} }] },
+    { who: 'baran', text: 'Kasada para yok ama iyimserlik var! Sadece iyimserlik. Çok fazla iyimserlik.',
+      choices: [{ t: 'Lüks tüketim vergisi', fx: { hazine: 12, halk: -6, itibar: -2 } }, { t: 'Biraz daha iyimser ol', fx: {} }] },
+    { who: 'karga', text: 'Hesaplarda her şey kırmızı. Kırmızı kalemi bile borçla aldık.',
+      choices: [{ t: 'Bakanlık bütçelerini kes', fx: { hazine: 12, duzen: -8 } }, { t: 'Not aldım', fx: {} }] },
+  ],
+  duzen: [
+    { who: 'general', text: 'Sokaklar karışıyor {lider}. Askerlerim tedirgin. Ben de tedirginim. Bıyıklarım titriyor.',
+      choices: [{ t: 'Polise ek bütçe', fx: { duzen: 12, hazine: -10 } }, { t: 'Sakin olun General', fx: {}, rel: { general: -5 } }] },
+    { who: 'koruma', text: 'Konvoyunuza domates atıldı. Neyse ki ucuz domates. Ama yine de domates.',
+      choices: [{ t: 'Mahalle karakollarını güçlendir', fx: { duzen: 12, hazine: -10 } }, { t: 'Domatesleri toplayın', fx: {} }] },
+    { who: 'necla', text: 'Şikâyet formları bitti. İnsanlar artık şikâyetlerini peçeteye yazıyor.',
+      choices: [{ t: 'Diyalog masası kur', fx: { duzen: 10, halk: 2, hazine: -8 } }, { t: 'Peçete stoklayın', fx: {} }] },
+  ],
+  itibar: [
+    { who: 'elci', text: 'Dünya başkentlerinde ülkenizden "o tuhaf yer" diye bahsediliyor. Krallığım endişeli. Ve biraz da heyecanlı.',
+      choices: [{ t: 'Barış konferansı düzenle', fx: { itibar: 12, hazine: -10 } }, { t: 'Varsın konuşsunlar', fx: {} }] },
+    { who: 'spiker', text: 'Dünya basını sizi üç hafta üst üste "haftanın tuhaf haberi" köşesine koydu.',
+      choices: [{ t: 'Uluslararası basın turu', fx: { itibar: 12, hazine: -10 } }, { t: 'Rekor kırdık', fx: {} }] },
+    { who: 'rakun', text: 'Yabancı havalimanlarında pasaportumuzu görünce gülüyorlar {lider}.',
+      choices: [{ t: 'Uluslararası kültür festivali', fx: { itibar: 12, hazine: -10 } }, { t: 'Biz de onlara gülelim', fx: {} }] },
+  ],
 };
 
 // ───────────── KRİZ KARTLARI (son öncesi tek kurtuluş şansı) ─────────────
