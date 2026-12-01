@@ -268,6 +268,11 @@ export const CARDS = {
   'x4-rota': { text: 'I accidentally landed the plane in the Kingdom. The passengers bought cheese and came back; they\'re delighted.', c: ['Open a new route: the Cheese Express', 'Warn the pilot'] },
   'r4-mufettis': { text: 'I come on behalf of the Kingdom. I shall inspect your cheeses for "hole count". Please line them up.', c: ['Welcome the inspector', 'Our cheeses show their holes to no one'] },
   'r4-yumru': { text: 'I am a real potato. Well, my face is. That mascot wears a costume; I was born this way. I should be the real mascot!', c: ['Make him deputy mascot', 'Keep the costumed mascot'] },
+
+  // ── BATCH 5 — ENDING CHAINS (v0.8) ──
+  'k5-salgin': { text: 'The flu has become an epidemic; "plenty of tea" wasn\'t enough. Even the palace is at risk, {lider}.', c: ['Emergency vaccination drive', 'Quarantine yourself in the palace'] },
+  'k5-ekspres': { text: 'The Cheese Express leaves tonight. There\'s an empty seat in the back row. Nobody would notice, {lider}.', c: ['Thanks, I\'m staying', 'Get on board'] },
+  'k5-atas': { text: 'Our paperclip stock has reached 4 billion. We hold half the world\'s paperclip reserve. What shall we do?', c: ['Export the paperclips', 'Found a National Paperclip Museum'] },
   // ── WARNINGS ──
   'warn-halk':   { text: 'Dear, nobody mentions your name at the market any more. The pots and pans are talking. Be careful.', c: ['Hand out a bonus', 'I hear you, Auntie Nurten'] },
   'warn-hazine': { text: 'The treasury is at a critical level. There\'s a ballpoint pen and a coin for heads-or-tails left in the safe.', c: ['Emergency austerity package', 'We\'ll find a way'] },
@@ -336,6 +341,16 @@ export const ENDINGS = {
     text: 'You won the election and Dunno became the nation\'s first official "National Mood". Every Monday morning people wave at an accountant in a costume. Defne\'s drawing is on the banknotes; her bicycle is in a museum.' },
   H9: { title: 'Coo', stamp: 'COO', hint: 'Dissolve the Mascot Committee and lose the election.',
     text: 'You lost the election. In the fight between the potato and the committee, the real winner was the pigeon: the new national mascot. Its first official statement was "Coo", and everyone understood. You and Dunno have opened an accounting firm together.' },
+  H10: { title: 'Clean Hands', stamp: 'CLEAN', hint: 'Keep the books open, leave no scandal behind, and win.',
+    text: 'You won the election, and the Court of Accounts report had a single note next to your name: "No issues found." Chief Auditor Raven smiled for the first time; for a raven, that means shifting the beak one millimetre. For the first time in national history, a leader came out of an audit clean.' },
+  E10: { title: 'Endless Quarantine', stamp: 'QUARANTINE', hint: 'Answer an epidemic with tea, then hide.',
+    text: 'You quarantined yourself in the palace. The epidemic passed in three months, but you never came out; you kept running the country through notes slipped under the door. One day you opened the door and found someone else had been elected. Dr. Stripes still takes your temperature.' },
+  E11: { title: 'One-Way Ticket', stamp: 'ESCAPED', hint: 'Open a new air route to the neighbour; when things go wrong, check the back row.',
+    text: 'You boarded the Cheese Express. You opened a small cheese shop in the Kingdom; half the customers recognise you but nobody says a word. Captain Raccoon brings a new "former leader" every week. The shop is called "Once Upon a Time".' },
+  G4: { title: 'The Potato Republic', stamp: 'REAL POTATO', hint: 'Give the real potato a job, then lose the election.',
+    text: 'Neither you nor Hurricane won: Ziya Lumpy did. His campaign slogan was one word: "Natural." The costumed mascot became his deputy, and you his agriculture advisor. The nation now waves at a potato every morning; this time the potato really is a potato.' },
+  G5: { title: 'The Paperclip Republic', stamp: 'ARCHIVED', hint: 'Insist that paperclips are culture, and stand by it to the end.',
+    text: 'The National Paperclip Museum opened and became the centre of world tourism. You resigned to become its chief curator. Every morning you count 4 billion paperclips one by one; Necla drops by now and then to fill in a form. You have never been so organised.' },
   G1: { title: 'Meow', stamp: 'NEW LEADER', hint: 'Trust the quietest member of the cabinet. Three times.',
     text: 'Pamuk became Deputy Prime Minister, then, without anyone noticing, Leader. The most efficient era in national history began: every meeting lasts 4 minutes, then everyone naps in the sun. You are Pamuk\'s personal food advisor. You have never been happier.' },
   G2: { title: 'One Day', stamp: 'AGAIN', hint: 'Believe in déjà vu, and end the election exactly half and half.',

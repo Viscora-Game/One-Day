@@ -27,7 +27,7 @@ export const UI = {
       'Bir gösterge sıfıra inerse ülke krize girer. Kurtulmak için <b>tek bir şansınız</b> olur.',
       'Kararlarınız unutulmaz: aylar sonra karşınıza geri dönebilir. Menüdeki <b>Kabine Dosyası</b> kimin size ne kadar güvendiğini gösterir.',
       '48 ay sonunda seçim gecesi gelir. Ya da… daha önce bambaşka bir son.',
-      '27 farklı son var. Hepsini bulabilir misiniz?',
+      '32 farklı son var. Hepsini bulabilir misiniz?',
     ],
     introPages: [
       'Sıradan bir vatandaştınız. Arkadaşlarınızla şaka olsun diye bir parti kurdunuz: <b>Lama Partisi</b>.',
@@ -138,7 +138,7 @@ export const UI = {
       'If a gauge hits zero the country falls into crisis. You get <b>one chance</b> to recover.',
       'Your decisions are not forgotten: they may come back months later. The <b>Cabinet File</b> in the menu shows who trusts you and how much.',
       'After 48 months comes election night. Or… a very different ending before that.',
-      'There are 27 endings. Can you find them all?',
+      'There are 32 endings. Can you find them all?',
     ],
     introPages: [
       'You were an ordinary citizen. As a joke, you and your friends founded a party: <b>the Llama Party</b>.',

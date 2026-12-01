@@ -489,11 +489,11 @@ export const CARDS = [
   // ───────────── PARTİ 4 — YENİ KARAKTERLER (v0.7) ─────────────
   { id: 'r4-denetim', kind: 'routine', weight: 2, when: s => s.counters.scandal >= 1, who: 'karga',
     text: 'Hesapları denetledik. 400 kalem, bir altın tuvalet ve "Diğer" etiketli bir kasa buldum. Raporu yayımlayayım mı?',
-    choices: [{ t: 'Yayımla, şeffaf olalım', fx: { itibar: 6, halk: 3, duzen: -3 }, add: { scandal: -1 }, rel: { yildiz: 5 } }, { t: 'Raporu kanatlarının altına sakla', fx: { duzen: 2 }, add: { scandal: 1 }, rel: { yildiz: -5 } }] },
+    choices: [{ t: 'Yayımla, şeffaf olalım', fx: { itibar: 6, halk: 3, duzen: -3 }, add: { scandal: -1 }, rel: { yildiz: 5 }, set: { seffaf: true } }, { t: 'Raporu kanatlarının altına sakla', fx: { duzen: 2 }, add: { scandal: 1 }, rel: { yildiz: -5 } }] },
   { id: 'r4-atas', kind: 'routine', who: 'karga', text: 'Bakanlıkların yarısı aynı ataşı üç kez satın almış. Ataş tasarrufu genelgesi yayımlayalım mı?',
-    choices: [{ t: 'Genelgeyi yayımla', fx: { hazine: 6, duzen: -2 } }, { t: 'Ataş kültürdür', fx: { halk: 2, hazine: -1 } }] },
+    choices: [{ t: 'Genelgeyi yayımla', fx: { hazine: 6, duzen: -2 } }, { t: 'Ataş kültürdür', fx: { halk: 2, hazine: -1 }, set: { atasKultur: true } }] },
   { id: 'r4-grip', kind: 'routine', who: 'zebra', text: 'Grip mevsimi geliyor. Aşı kampanyası mı yapalım, yoksa "bol çay için" bildirisi mi?',
-    choices: [{ t: 'Aşı kampanyası', fx: { hazine: -8, halk: 6, itibar: 2 } }, { t: '"Bol çay için"', fx: { halk: -4, hazine: 2 } }] },
+    choices: [{ t: 'Aşı kampanyası', fx: { hazine: -8, halk: 6, itibar: 2 } }, { t: '"Bol çay için"', fx: { halk: -4, hazine: 2 }, set: { cayKarari: true } }] },
   { id: 'r4-bekleme', kind: 'routine', who: 'zebra', text: 'Hastanelerde bekleme süresi 6 saat. Bekleme salonlarına koltuk yerine yatak koyalım mı?',
     choices: [{ t: 'Yeni doktor kadrosu aç', fx: { hazine: -9, halk: 7 } }, { t: 'Yatak koyun', fx: { halk: 2, duzen: -2 }, res: 'Hastalar bekleme salonunda o kadar rahat ki muayeneye girmek istemiyorlar.' }] },
   { id: 'r4-havayolu', kind: 'routine', who: 'rakun', text: 'Ulusal havayolu batmak üzere. Tek uçağımız var ve onu da ben uçuruyorum. Özelleştirelim mi?',
@@ -504,13 +504,24 @@ export const CARDS = [
     when: s => s.flags.llama === 'kept' || s.flags.llama === 'late',
     choices: [{ t: 'Meraları paylaştır', fx: { duzen: 4, halk: 2, hazine: -3 } }, { t: 'Lamalar önceliklidir', fx: { halk: -6 }, rel: { nurten: 5 } }] },
   { id: 'x4-rota', kind: 'absurd', who: 'rakun', text: 'Uçağı yanlışlıkla Krallık\'a indirdim. Yolcular peynir alıp döndü; çok memnunlar.',
-    choices: [{ t: 'Yeni hat aç: Peynir Ekspresi', fx: { itibar: 5, hazine: 3 } }, { t: 'Pilotu uyar', fx: { duzen: 2, halk: -2 } }] },
+    choices: [{ t: 'Yeni hat aç: Peynir Ekspresi', fx: { itibar: 5, hazine: 3 }, set: { peynirEkspres: true } }, { t: 'Pilotu uyar', fx: { duzen: 2, halk: -2 } }] },
   { id: 'r4-mufettis', kind: 'routine', when: s => s.flags.branch === 'B', from: 15, who: 'fare',
     text: 'Krallık adına geldim. Peynirlerinizi "delik sayısı" açısından denetleyeceğim. Lütfen peynirleri sıraya dizin.',
     choices: [{ t: 'Müfettişi ağırla', fx: { itibar: 6, hazine: -3 } }, { t: 'Peynirlerimiz deliklerini kimseye göstermez', fx: { itibar: -6, halk: 4 } }] },
   { id: 'r4-yumru', kind: 'routine', when: s => s.flags.branch === 'D', from: 15, who: 'patates',
     text: 'Ben gerçek bir patatesim. Yani yüzüm öyle. O maskot kostüm giyiyor; ben doğuştan böyleyim. Asıl maskot ben olmalıyım!',
-    choices: [{ t: 'Onu maskot yardımcısı yap', fx: { halk: 5, itibar: -2 } }, { t: 'Kostümlü maskot kalsın', fx: { halk: -2, duzen: 2 } }] },
+    choices: [{ t: 'Onu maskot yardımcısı yap', fx: { halk: 5, itibar: -2 }, set: { yumruYardimci: true }, key: true }, { t: 'Kostümlü maskot kalsın', fx: { halk: -2, duzen: 2 } }] },
+
+  // ───────────── PARTİ 5 — SON ZİNCİRLERİ (v0.8) ─────────────
+  { id: 'k5-salgin', kind: 'routine', from: 14, weight: 4, when: s => s.flags.cayKarari, who: 'zebra',
+    text: 'Grip salgına döndü; "bol çay" yetmedi. Saray da risk altında, {lider}.',
+    choices: [{ t: 'Acil aşı seferberliği', fx: { hazine: -15, halk: 6 }, set: { cayKarari: false } }, { t: 'Kendini sarayda karantinaya al', end: 'E10', key: true }] },
+  { id: 'k5-ekspres', kind: 'routine', weight: 4, when: s => s.flags.peynirEkspres && Object.values(s.stats).some(v => v <= 30), who: 'rakun',
+    text: 'Peynir Ekspresi bu gece kalkıyor. Arka sırada bir koltuk boş. Kimse fark etmez, {lider}.',
+    choices: [{ t: 'Teşekkürler, kalıyorum', fx: { halk: 2 } }, { t: 'Bin', end: 'E11', key: true }] },
+  { id: 'k5-atas', kind: 'absurd', from: 18, weight: 3, when: s => s.flags.atasKultur, who: 'karga',
+    text: 'Ataş stoğumuz 4 milyar adede ulaştı. Dünya ataş rezervinin yarısı bizde. Ne yapalım?',
+    choices: [{ t: 'Ataşları ihraç et', fx: { hazine: 15, itibar: 2 } }, { t: 'Ulusal Ataş Müzesi kur', end: 'G5', key: true }] },
 ];
 
 // ───────────── UYARI KARTLARI (istatistik ≤ 20) ─────────────

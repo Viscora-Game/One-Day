@@ -89,7 +89,23 @@ export const ENDINGS = {
   H9: { cat: 'hikaye', title: 'Gruu', img: 'guvercin', stamp: 'GRUU',
     text: 'Seçimi kaybettiniz. Patates ile kurul arasındaki kavgada asıl kazanan güvercin oldu: yeni ulusal maskot. İlk resmî açıklaması "Gruu" oldu ve herkes ne demek istediğini anladı. Siz Bilmiyorum ile birlikte bir muhasebe bürosu açtınız.',
     hint: 'Maskot kurulunu dağıtın ve seçimi kaybedin.' },
+
+  H10: { cat: 'hikaye', title: 'Temiz Eller', img: 'karga', stamp: 'TEMİZ',
+    text: 'Seçimi kazandınız ve Sayıştay raporunda adınızın yanında tek bir not vardı: "Sorun bulunamadı." Başdenetçi Kuzgun ilk kez gülümsedi; kargalar için bu, gagayı bir milim yana kaydırmak demek. Ülke tarihinde ilk kez bir lider denetimden temiz çıktı.',
+    hint: 'Hesapları açık tutun, hiç skandal bırakmayın ve kazanın.' },
+  E10: { cat: 'erken', title: 'Sonsuz Karantina', img: 'zebra', stamp: 'KARANTİNA',
+    text: 'Kendinizi sarayda karantinaya aldınız. Salgın üç ayda geçti ama siz çıkmadınız; ülkeyi kapının altından atılan notlarla yönetmeye devam ettiniz. Bir gün kapıyı açtığınızda yerinize seçilmiş bir lider buldunuz. Dr. Çizgili hâlâ ateşinizi ölçüyor.',
+    hint: 'Bir salgına çayla cevap verin, sonra saklanın.' },
+  E11: { cat: 'erken', title: 'Tek Yön Bilet', img: 'rakun', stamp: 'FİRAR',
+    text: 'Peynir Ekspresi\'ne bindiniz. Krallık\'ta küçük bir peynir dükkânı açtınız; müşterilerin yarısı sizi tanıyor ama kimse bir şey söylemiyor. Kaptan Rakun her hafta yeni bir "eski lider" getiriyor. Dükkânın adı: "Bir Zamanlar".',
+    hint: 'Komşuya yeni bir hava hattı açın; işler kötüye gidince arka sıraya bakın.' },
+  G4: { cat: 'gizli', title: 'Patates Cumhuriyeti', img: 'patates', stamp: 'GERÇEK PATATES',
+    text: 'Seçimi ne siz kazandınız ne Kasırga: Ziya Yumru kazandı. Kampanya sloganı tek kelimeydi: "Doğal." Kostümlü maskot onun yardımcısı oldu, siz tarım danışmanı. Ülke artık her sabah bir patatese el sallıyor; bu sefer patates gerçekten patates.',
+    hint: 'Gerçek patatese görev verin, sonra seçimi kaybedin.' },
+  G5: { cat: 'gizli', title: 'Ataş Cumhuriyeti', img: 'necla', stamp: 'ARŞİVLENDİ',
+    text: 'Ulusal Ataş Müzesi açıldı ve dünya turizminin merkezi oldu. Görevi bırakıp müzenin baş küratörü oldunuz. Her sabah 4 milyar ataşı tek tek sayıyorsunuz; Necla Hanım arada bir uğrayıp form dolduruyor. Hiç bu kadar düzenli olmamıştınız.',
+    hint: 'Ataşların kültür olduğunu savunun ve sonuna kadar arkasında durun.' },
 };
 
-export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'K1', 'N1', 'H1', 'H2', 'H3', 'H8', 'H5', 'H6', 'H7', 'H9', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'G1', 'G2', 'G3'];
+export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'K1', 'N1', 'H10', 'H1', 'H2', 'H3', 'H8', 'H5', 'H6', 'H7', 'H9', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10', 'E11', 'G1', 'G2', 'G3', 'G4', 'G5'];
 export const CATEGORY_NAMES = { secim: 'Seçim', hikaye: 'Hikâye', erken: 'Erken Son', gizli: 'Gizli' };

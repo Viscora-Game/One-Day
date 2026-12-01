@@ -219,8 +219,10 @@ export function electionEnding(s) {
   if (!win) {
     if (s.flags.nurtenAday) return { vote: v, ending: 'N1' };
     if (s.flags.branch === 'A' && s.flags.lamaDanisman && v < 40) return { vote: v, ending: 'G3' };
+    if (s.flags.branch === 'D' && s.flags.yumruYardimci) return { vote: v, ending: 'G4' };
     if (s.flags.branchFail) return { vote: v, ending: { A: 'H5', B: 'H6', C: 'H7', D: 'H9' }[s.flags.branch] };
   }
+  if (win && s.flags.seffaf && s.counters.scandal === 0) return { vote: v, ending: 'H10' };
   if (v >= LANDSLIDE) return { vote: v, ending: 'S1' };
   if (win) return { vote: v, ending: 'S2' };
   if (v >= 40) return { vote: v, ending: 'S3' };

@@ -18,6 +18,14 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Adım 6 tamam — 5 yeni son (27 → **32**)
+**Yapılanlar:** H10 Temiz Eller (Sayıştay raporunu yayımla `seffaf` + 0 skandal + kazan), E10 Sonsuz Karantina (`cayKarari` → `k5-salgin`), E11 Tek Yön Bilet (`peynirEkspres` + bir gösterge ≤30 → `k5-ekspres`), G4 Patates Cumhuriyeti (Dal D + `yumruYardimci` + kaybet), G5 Ataş Cumhuriyeti (`atasKultur` → `k5-atas`). TR+EN; MAGAZA.md ve yardım metni 32'ye güncellendi. **164 kart**, ardışık oyun tekrarı %14.
+**Bilinen:** H10 rastgele oyuncuda nadir (%0,1) — kazanmak gerektiği için beklenen. G4 Dal D kayıplarında sık (%3,4); gözlemlenmeli.
+**Sıradaki adım:** Kullanıcı test geri bildirimi. Görsel: Play Store ikonu 1024 px + tanıtım görseli (fal.ai kotası / Gemini).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Adım 6 (kısmi) — v0.8
 **Yapılanlar:** Ayarlar > Yazı boyutu (Normal/Büyük/Çok büyük → `html[data-text]`, rem tabanlı ölçek). Kaydırarak seçme (yalnızca 2 seçenekli kartlar; sol = üst, sağ = alt; kart parmağı izler, üstte hedef seçenek etiketi; eşik ≈ kart genişliğinin %28'i). İlk oyun ipuçları: ilk 3 kartta not kâğıdı (`settings.tipsSeen`; kaydırma ipucu yalnızca 2 seçenekli kartta). Tarayıcıda test edildi (375×812): ipuçları, sola kaydırma → seçim, 3 seçenekte kaydırma yok, yazı 16→20 px, hata yok.
 **Sıradaki adım:** 5 yeni son (25+2 = 27 → ~32), sonra kullanıcı test geri bildirimi.
