@@ -386,3 +386,31 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--brass); out
 @property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
 .gauge-fill { animation: gauge 1s cubic-bezier(.2,.8,.2,1); }
 @keyframes gauge { from { --p: 0; } }
+
+/* ───────── v0.8 — yazı boyutu, kaydırma, ipuçları ───────── */
+html[data-text="large"] { font-size: 112%; }
+html[data-text="xlarge"] { font-size: 125%; }
+
+/* Kaydırma: kart parmağı izler, hedef seçenek mühürlenmeye hazır görünür */
+.card { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.card.dragging { transition: none; cursor: grabbing; }
+.card:not(.dragging) { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.swipe-label { position: absolute; top: 14px; left: 14px; right: 14px; text-align: center; pointer-events: none;
+  font-family: var(--type); font-size: .82rem; letter-spacing: .04em; padding: 6px 10px; border-radius: 6px;
+  background: rgba(18,20,23,.82); border: 1px solid var(--brass-dim); color: var(--ivory); opacity: 0; transition: opacity .15s; }
+.swipe-label.show { opacity: .85; }
+.swipe-label.strong { opacity: 1; border-color: var(--brass); color: var(--brass); }
+.card { position: relative; }
+.choice.swipe-target { outline: 2px solid var(--brass); outline-offset: 2px; filter: brightness(1.15); }
+
+/* İlk oyun ipucu: masaya bırakılmış not kâğıdı */
+.tip { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px 10px 14px;
+  background: #ece3cc; color: #2a241a; border-radius: 3px; transform: rotate(-.6deg);
+  box-shadow: 0 6px 14px rgba(0,0,0,.45); animation: paperIn .4s cubic-bezier(.2,.8,.2,1); font-size: .9rem; line-height: 1.4; }
+.tip::before { content: ""; position: absolute; top: -6px; left: 50%; width: 46px; height: 14px; transform: translateX(-50%) rotate(2deg);
+  background: rgba(200,162,74,.55); }
+.tip p { flex: 1; }
+.tip-ok { flex: none; background: none; border: 1px solid #8f7536; color: #5a4818; border-radius: 4px; padding: 4px 10px;
+  font-family: var(--type); font-size: .78rem; }
+
+.setting-row { flex-wrap: wrap; }

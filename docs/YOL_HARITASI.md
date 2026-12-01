@@ -73,7 +73,7 @@
 - [ ] F6-05 Geri bildirimlere göre düzeltme turları — (Claude + Gemini)
 
 ## Faz 7 — Yayın
-- [ ] F7-01 Başlangıç ekranı, eğitim (tutorial), ayarlar — (Gemini)
+- [x] F7-01 Başlangıç ekranı, ilk oyun ipuçları, ayarlar (dil, ses, titreşim, efektler, yazı boyutu) — Claude
 - [ ] F7-02 Kayıt/yükleme + sonlar galerisi kalıcılığı — (Claude)
 - [ ] F7-03 PWA kalıcı yayın (GitHub Pages veya özel alan adı) + Lighthouse PWA kontrolü — (Gemini)
 - [ ] F7-04 TWA paketleme (Bubblewrap / PWABuilder) + Digital Asset Links — (Claude + Kullanıcı)

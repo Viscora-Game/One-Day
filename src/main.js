@@ -56,7 +56,8 @@ async function paint(html) {
 }
 
 function persist() { if (state) save.saveRun(state); }
-function saveSettings() { save.saveSettings(settings); configureAudio(settings); applyMotionSetting(settings.motion); }
+function applyTextSize(size = 'normal') { document.documentElement.dataset.text = size; }
+function saveSettings() { save.saveSettings(settings); configureAudio(settings); applyMotionSetting(settings.motion); applyTextSize(settings.textSize); }
 function setAlarm(onOff) { document.body.classList.toggle('alarm', !!onOff); }
 
 // ───────── BAŞLIK EKRANI ─────────
@@ -125,6 +126,9 @@ async function showSettings(back) {
       </div>
       ${toggle('sound', t('sound'))}
       ${toggle('vibration', t('vibration'))}
+      <div class="setting-row"><span>${t('textSize')}</span>
+        <div class="lang-pill big">${['normal', 'large', 'xlarge'].map(z => `<button data-textsize="${z}" class="${(settings.textSize || 'normal') === z ? 'on' : ''}">${t('textSizeOpts')[z]}</button>`).join('')}</div>
+      </div>
       <div class="setting-row"><span>${t('motion')}</span>
         <div class="lang-pill big">${['auto', 'on', 'reduce'].map(m => `<button data-motion="${m}" class="${(settings.motion || 'auto') === m ? 'on' : ''}">${t('motionOpts')[m]}</button>`).join('')}</div>
       </div>
@@ -135,6 +139,7 @@ async function showSettings(back) {
     </section>`);
   app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { changeLang(b.dataset.lang); sfx.tap(); showSettings(back); }));
   app.querySelectorAll('[data-motion]').forEach(b => b.addEventListener('click', () => { settings.motion = b.dataset.motion; saveSettings(); sfx.tap(); showSettings(back); }));
+  app.querySelectorAll('[data-textsize]').forEach(b => b.addEventListener('click', () => { settings.textSize = b.dataset.textsize; saveSettings(); sfx.tap(); showSettings(back); }));
   app.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
     settings[b.dataset.toggle] = !settings[b.dataset.toggle]; saveSettings(); sfx.tap(); showSettings(back);
   }));
@@ -305,17 +310,75 @@ async function renderCard() {
   typewrite(app.querySelector('#text'), fill(cardText(card)));
 
   on('[data-act="menu"]', showMenu);
+  showTip(choices.length);
+  if (choices.length === 2) enableSwipe(app.querySelector('#card'), card);
   app.querySelectorAll('.choice').forEach(btn => {
     const preview = (onOff) => btn.dataset.aff.split(' ').filter(Boolean).forEach(k => app.querySelector(`.stat[data-stat="${k}"]`)?.classList.toggle('preview', onOff));
     btn.addEventListener('pointerenter', () => preview(true));
     btn.addEventListener('pointerleave', () => preview(false));
     btn.addEventListener('focus', () => preview(true));
     btn.addEventListener('blur', () => preview(false));
-    btn.addEventListener('click', () => choose(Number(btn.dataset.i), btn, card), { once: true });
+    btn.addEventListener('click', () => { if (!btn.disabled) choose(Number(btn.dataset.i), btn, card); }, { once: true });
   });
 }
 
+// ── İlk oyun ipuçları: ilk üç kartta birer not kâğıdı (bir kez) ──
+function showTip(choiceCount) {
+  const seen = settings.tipsSeen || 0;
+  const tips = t('tips');
+  if (seen >= tips.length) return;
+  if (seen === 2 && choiceCount !== 2) return;          // kaydırma ipucu iki seçenekli kartta gösterilir
+  const where = seen === 0 ? app.querySelector('.hud') : app.querySelector('.choices');
+  const note = document.createElement('div');
+  note.className = 'tip';
+  note.setAttribute('role', 'note');
+  note.innerHTML = `<p>${tips[seen]}</p><button class="tip-ok">${t('tipOk')}</button>`;
+  if (seen === 0) where.after(note); else where.before(note);
+  note.querySelector('.tip-ok').addEventListener('click', () => { sfx.tap(); note.remove(); });
+  settings.tipsSeen = seen + 1;
+  saveSettings();
+}
+
+// ── Kaydırarak seçme (yalnızca iki seçenekli kartlar): sol = üst seçenek, sağ = alt seçenek ──
+function enableSwipe(cardEl, card) {
+  if (!cardEl) return;
+  const buttons = [...app.querySelectorAll('.choice')];
+  const label = document.createElement('div');
+  label.className = 'swipe-label';
+  cardEl.appendChild(label);
+  let startX = null, startY = 0, dx = 0, dragging = false;
+  const threshold = () => Math.min(110, cardEl.offsetWidth * 0.28);
+  const reset = () => {
+    cardEl.style.transform = ''; cardEl.classList.remove('dragging');
+    label.className = 'swipe-label'; buttons.forEach(b => b.classList.remove('swipe-target'));
+    startX = null; dragging = false; dx = 0;
+  };
+  cardEl.addEventListener('pointerdown', (e) => { if (e.button !== 0 || buttons[0].disabled) return; startX = e.clientX; startY = e.clientY; });
+  cardEl.addEventListener('pointermove', (e) => {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    if (!dragging && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - startY)) { dragging = true; try { cardEl.setPointerCapture(e.pointerId); } catch { /* bazı tarayıcılarda desteklenmez */ } cardEl.classList.add('dragging'); }
+    if (!dragging) return;
+    cardEl.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`;
+    const idx = dx < 0 ? 0 : 1;
+    const strong = Math.abs(dx) > threshold();
+    buttons.forEach((b, i) => b.classList.toggle('swipe-target', strong && i === idx));
+    label.textContent = (dx < 0 ? '← ' : '') + buttons[idx].querySelector('.choice-label').textContent + (dx > 0 ? ' →' : '');
+    label.className = `swipe-label show ${dx < 0 ? 'left' : 'right'} ${strong ? 'strong' : ''}`;
+  });
+  const end = () => {
+    if (startX === null) return;
+    const go = dragging && Math.abs(dx) > threshold();
+    const idx = dx < 0 ? 0 : 1;
+    reset();
+    if (go) choose(idx, buttons[idx], card);
+  };
+  cardEl.addEventListener('pointerup', end);
+  cardEl.addEventListener('pointercancel', reset);
+}
+
 async function choose(i, btn, card) {
+  if (btn.disabled) return;
   clearInterval(typer);
   const textEl = app.querySelector('#text');
   textEl.textContent = fill(cardText(card)); textEl.classList.remove('typing');
@@ -551,6 +614,7 @@ async function showGallery(back) {
 setLang(detectLang(settings.lang));
 configureAudio(settings);
 applyMotionSetting(settings.motion);
+applyTextSize(settings.textSize);
 showTitle();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

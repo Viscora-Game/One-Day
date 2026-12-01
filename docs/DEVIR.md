@@ -18,6 +18,13 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** Adım 6 (kısmi) — v0.8
+**Yapılanlar:** Ayarlar > Yazı boyutu (Normal/Büyük/Çok büyük → `html[data-text]`, rem tabanlı ölçek). Kaydırarak seçme (yalnızca 2 seçenekli kartlar; sol = üst, sağ = alt; kart parmağı izler, üstte hedef seçenek etiketi; eşik ≈ kart genişliğinin %28'i). İlk oyun ipuçları: ilk 3 kartta not kâğıdı (`settings.tipsSeen`; kaydırma ipucu yalnızca 2 seçenekli kartta). Tarayıcıda test edildi (375×812): ipuçları, sola kaydırma → seçim, 3 seçenekte kaydırma yok, yazı 16→20 px, hata yok.
+**Sıradaki adım:** 5 yeni son (25+2 = 27 → ~32), sonra kullanıcı test geri bildirimi.
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** Parti 4 — kullanıcının portre arşivinden yeni karakterler (v0.7)
 **Yapılanlar:** 8 sayfa / 48 portre değerlendirildi → `docs/GORSEL_ARSIV.md` (eklenen / yedek / kullanılamaz + nedenleri). 6 yeni karakter (fare, patates, karga, zebra, rakun, manda) + 10 kart TR/EN (Sayıştay denetimi, sağlık, havayolu, hayvancılar, Peynir dalında Krallık müfettişi, Maskot dalında "gerçek patates"). `tools/crop_sheet.py`: ızgara sayfasını otomatik keser. Toplam **161 kart**.
 **Önemli:** Arşivde gerçek bir kişiye benzeyen portre, gerçek markalar ve ulusal/dinî stereotipler var — bunlar kesinlikle kullanılmaz (GORSEL_ARSIV.md).
