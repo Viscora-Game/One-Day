@@ -8,6 +8,7 @@ import { CHARACTERS, STATS } from '../data/characters.js';
 import * as EN from '../data/i18n/en.js';
 import { UI } from '../data/i18n/ui.js';
 import { POLL_LINES, ELECTION_LINES, pickElectionLine } from '../data/dialogue.js';
+import { LEDGER, ledgerEntries } from '../data/ledger.js';
 import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS, RIVALS, RIVAL_MONTH } from '../src/engine.js';
 
 const quick = process.argv.includes('--quick');
@@ -178,6 +179,29 @@ check('tüm kod dosyalarının sözdizimi geçerli (DOM gerektirenler dahil)', (
   }
 });
 
+console.log('\nSöz Defteri');
+check('kayıtlar geçerli: çeviri, portre, etiket, bayrak, bekleyen kart', () => {
+  const ids = LEDGER.map(e => e.id);
+  const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+  if (dup.length) fail('tekrar eden kayıt: ' + dup.join(', '));
+  const setKeys = new Set(CARDS.flatMap(c => (c.choices || []).flatMap(ch => Object.keys(ch.set || {}))));
+  const nextIds = new Set(CARDS.flatMap(c => (c.choices || []).map(ch => ch.next?.id).filter(Boolean)));
+  for (const e of LEDGER) {
+    const en = EN.LEDGER?.[e.id];
+    if (!en) fail(`${e.id}: EN yok`);
+    for (const ph of ['{who}', '{b}']) if (e.text.includes(ph) !== !!en?.includes(ph)) fail(`${e.id}: ${ph} TR/EN uyuşmuyor`);
+    if (!['path', 'open', 'kept', 'broken'].includes(e.tag)) fail(`${e.id}: bilinmeyen etiket ${e.tag}`);
+    if (typeof e.who === 'string') { if (!CHARACTERS[e.who]) fail(`${e.id}: bilinmeyen karakter ${e.who}`); else portraitOk(e.who, 'defter ' + e.id); }
+    if (e.flag && !setKeys.has(e.flag) && !['branch', 'rakip'].includes(e.flag)) fail(`${e.id}: hiçbir kartın koymadığı bayrak ${e.flag}`);
+    if (e.pending && !CARDS.find(c => c.id === e.pending && c.followup)) fail(`${e.id}: bekleyen kart yok ${e.pending}`);
+    if (!e.pending && typeof e.when !== 'function') fail(`${e.id}: when yok`);
+  }
+  // Her son yolu (next) defterde "yolda" olarak görünmeli
+  for (const id of nextIds) if (!LEDGER.find(e => e.pending === id)) fail(`son yolu ${id} defterde yok`);
+  for (const id of Object.keys(EN.LEDGER || {})) if (!ids.includes(id)) warn(`en.js LEDGER'da sahipsiz: ${id}`);
+  for (const lang of Object.keys(UI)) for (const k of ['path', 'open', 'kept', 'broken']) if (!UI[lang].ledgerTags?.[k]) fail(`ui.js ${lang}: ledgerTags.${k} yok`);
+});
+
 console.log('\nPWA');
 check('service worker listesindeki tüm dosyalar mevcut', () => {
   const sw = readFileSync('service-worker.js', 'utf8');
@@ -185,7 +209,7 @@ check('service worker listesindeki tüm dosyalar mevcut', () => {
 });
 check('kod ve veri dosyaları service worker listesinde', () => {
   const sw = readFileSync('service-worker.js', 'utf8');
-  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './src/report.js', './data/dialogue.js', './data/cards.js', './data/endings.js', './data/i18n/en.js', './data/i18n/ui.js']) {
+  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './src/report.js', './data/dialogue.js', './data/cards.js', './data/endings.js', './data/ledger.js', './data/i18n/en.js', './data/i18n/ui.js']) {
     if (!sw.includes(`'${f}'`)) fail(`listede yok: ${f}`);
   }
 });
@@ -229,6 +253,7 @@ const carefulPick = (s, ch) => {
 const counts = Object.fromEntries(ENDING_ORDER.map(k => [k, 0]));
 const rivalCounts = {};
 const seenCards = new Set();
+const ledgerSeen = new Set();
 check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
   for (let i = 0; i < N; i++) {
     const s = newState('Test');
@@ -243,6 +268,11 @@ check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
       if (!ch.length) throw new Error(`${card.id}: görünür seçenek yok`);
       applyChoice(s, i % 2 ? carefulPick(s, ch) : randomPick(ch));
       for (const k of STAT_KEYS) if (s.stats[k] < 0 || s.stats[k] > 100) throw new Error(`istatistik sınır dışı: ${k}=${s.stats[k]}`);
+      for (const e of ledgerEntries(s)) {
+        if (!CHARACTERS[e.who]) throw new Error(`defter ${e.id}: bilinmeyen karakter ${e.who}`);
+        if (e.m != null && e.m > s.month) throw new Error(`defter ${e.id}: gelecekteki ay ${e.m}`);
+        ledgerSeen.add(e.id);
+      }
     }
     if (!ENDINGS[s.ending]) throw new Error('tanımsız son: ' + s.ending);
     counts[s.ending]++;
@@ -255,6 +285,11 @@ check('seçime kalan oyunlarda rakip çeşitli (Kasırga ≤ %70, her rakip gör
   console.log('    rakip dağılımı: ' + RIVALS.map(k => `${k} %${pct(k)}`).join(' · '));
   if ((rivalCounts.kasirga || 0) / total > 0.7) fail('Kasırga çok baskın');
   if (!quick) for (const k of RIVALS) if (!rivalCounts[k]) fail(`rakip hiç görülmedi: ${k}`);
+});
+check('Söz Defteri kayıtları oyunda görünüyor', () => {
+  const missing = LEDGER.filter(e => !ledgerSeen.has(e.id)).map(e => e.id);
+  console.log(`    görülen kayıt: ${ledgerSeen.size}/${LEDGER.length}`);
+  if (!quick && missing.length) warn('simülasyonda hiç görülmeyen kayıt: ' + missing.join(', '));
 });
 if (!quick) {
   check('tüm sonlara ulaşılabiliyor', () => {

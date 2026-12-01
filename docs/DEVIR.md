@@ -18,6 +18,20 @@
 ---
 
 ### 2026-12-02 — Ajan: Claude
+**Görev(ler):** Söz Defteri (K-038) + Zor mod (K-039) — v0.8.15 (kullanıcı oynanabilirlik listesinden 1 ve 2'yi seçti)
+**Yapılanlar:**
+- **Söz Defteri:** `data/ledger.js` (yeni) — 47 kayıt, oyun durumundan türetilir: bayraklar + bekleyen son yolu kartları (8 "Yolda" kaydı, her `next` için bir tane; test denetler). Etiketler: YOLDA (amber taramalı), AÇIK DOSYA (pirinç), TUTULDU (yeşil), BOZULDU (bordo); solda konuşmacının portresi, sağ üstte ay. Sıralama: yolda olanlar üstte, sonra en yeni karar. `engine.js`: `state.flagAt` (bayrağın değiştiği ay; büyük kriz dalı ve rakip atamasında da). Eski kayıtlarda ay boş kalır, sorun değil. Menüde "Söz Defteri" düğmesi; Kabine Dosyası'ndaki "Verilen sözler" listesi kaldırıldı, yerine deftere düğme. Bir karar yeni kayıt açınca kartın altında küçük "📒 Söz Defteri'ne işlendi" notu (sonuç metni olmayan kararda da Devam düğmesiyle gösterilir). EN: `en.js LEDGER`, `ui.js ledger*`. Yardım metni deftere değiniyor.
+- **Zor mod:** Ayarlar > Zor mod (varsayılan kapalı, `settings.hard`). Açıkken `fxChips` yalnızca gri gösterge simgesi verir (yön yok); "geri dönüşü yok" / "her şeyi değiştirebilir" uyarıları kalır. Yardımın 3. maddesi ve 2. ilk oyun ipucu zor moda göre değişir (`helpHard`, `tipHard`).
+- **Testler (24):** defter kayıtları (EN, portre, etiket, bayrak gerçekten bir kartta konuyor mu, `pending` → followup kartı, her son yolunun defterde karşılığı, `{who}`/`{b}` TR/EN), simülasyonda her adımda `ledgerEntries` (bilinmeyen karakter / gelecekteki ay yok), 47/47 kayıt oyunda görüldü.
+- **Tarayıcı (8124, ayrı köken):** TR zor mod kartı (oksuz gri simgeler), TR defter (7 kayıt, yolda + bozuldu + açık), EN "Written in the Promise Book" notu, EN ayarlar; konsol hatası yok. SW `v0.8.15` (`data/ledger.js` listede).
+**Değişen dosyalar:** `data/ledger.js` (yeni), `src/engine.js`, `src/main.js`, `src/i18n.js`, `data/i18n/en.js`, `data/i18n/ui.js`, `styles/main.css`, `tools/test.mjs`, `service-worker.js`, `index.html`, `docs/GDD.md`, `docs/KARARLAR.md`.
+**Yapılan varsayımlar:** Zor mod oyun ortasında da açılıp kapatılabilir (tek oyunculu, kayıt/karne etkilenmez). Defter metinleri benim yazımım; kullanıcı beğenmezse kolayca değişir.
+**Sıradaki adım:** Kullanıcı onayıyla push. Sonra listeden 3 (meydan okumalar) veya 4 (ikinci dönem modu).
+**Öneriler:** Karnede "Zor mod" damgası (tüm dönem zor modda oynandıysa); defterde yeni kayıt varken ☰ düğmesinde küçük nokta.
+
+---
+
+### 2026-12-02 — Ajan: Claude
 **Görev(ler):** Kapsam kararı (kullanıcı)
 **Yapılanlar:** Kullanıcı: "One Day dışındaki uygulamalara karışmayalım." Ajanlar artık yalnızca One-Day üzerinde çalışır; başka bir projeden kaynaklanan sorun yalnızca raporlanır, o projede değişiklik yapılmaz. Önceki oturumda diğer repoların yerel kopyalarında yapılan 3 değişiklik (Eşleme Oyunu manifest + `sw.js`, Maze of Fear `sw.js`) kullanıcının isteğiyle **olduğu gibi bırakıldı**; onların commit/derleme/yayını kullanıcıya ait.
 **Sıradaki adım:** One-Day'deki push edilmemiş commit'ler (K-037 önbellek düzeltmesi dahil) kullanıcı onayıyla push; sonra kullanıcı test geri bildirimi / F7-05 görselleri.

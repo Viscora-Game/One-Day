@@ -80,3 +80,8 @@ export function ending(id, rival) {
   if (rival) Object.assign(e, base.byRival?.[rival], loc.byRival?.[rival]);
   return e;
 }
+
+// Söz Defteri kaydı (data/ledger.js) — İngilizcesi en.js LEDGER[id]
+export function ledgerText(entry) {
+  return content()?.LEDGER?.[entry.id] || entry.text;
+}

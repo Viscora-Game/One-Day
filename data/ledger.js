@@ -1,0 +1,129 @@
+// Söz Defteri — oyuncunun verdiği sözler, açık dosyalar ve yolda olan kararlar.
+// Oyun durumundan türetilir (bayraklar + bekleyen sonuç kartları); yeni durum alanı gerekmez.
+// Alanlar:
+//   id · who (portre; işlev olabilir) · tag: path (yolda) | open (açık dosya) | kept (tutuldu) | broken (bozuldu)
+//   when(s): ne zaman görünür · flag: ayı s.flagAt'ten okunacak bayrak · pending: bekleyen sonuç kartı id'si
+//   text: Türkçe metin ({who} = karakter adı, {b} = büyük kriz adı). İngilizce: data/i18n/en.js LEDGER[id]
+// İpuçları sonu ele vermez; yalnızca "bu dosya kapanmadı" hissi verir.
+
+const pend = (s, id) => (s.pending || []).some(p => p.id === id);
+
+export const LEDGER = [
+  // ── Yolda: birkaç ay içinde sonucu gelecek kararlar ──
+  { id: 'uzay', who: 'uzayli', tag: 'path', pending: 'y-uzay', flag: 'uzayTuru',
+    text: 'Uzay turundasınız. Ülke sizi bekliyor; galiba.' },
+  { id: 'ertele', who: 'general', tag: 'path', pending: 'y-ertele', flag: 'secimErtele',
+    text: 'Seçim "teknik nedenlerle" ertelendi. Sandıklar depoda, halk kapıda.' },
+  { id: 'balik', who: 'vatandas', tag: 'path', pending: 'y-balik', flag: 'balikta',
+    text: 'Balıktasınız. Devleti telefondan yönetiyorsunuz; göl kenarında çekmiyor.' },
+  { id: 'pamuk', who: 'pamuk', tag: 'path', pending: 'y-pamuk', flag: 'pamukYardimci',
+    text: 'Pamuk Başbakan Yardımcısı. İlk kararnamesi: mama saatleri.' },
+  { id: 'robot', who: 'isinsan', tag: 'path', pending: 'y-robot', flag: 'guncelleme',
+    text: 'Robot Bakan güncelleniyor… %3. Lütfen cihazı kapatmayın.' },
+  { id: 'karantina', who: 'zebra', tag: 'path', pending: 'y-karantina', flag: 'karantina',
+    text: 'Sarayda karantinadasınız. Kararnameler kapı altından geçiyor.' },
+  { id: 'ekspres', who: 'rakun', tag: 'path', pending: 'y-ekspres', flag: 'ekspreste',
+    text: 'Peynir Ekspresi\'ndesiniz. Sonraki durak: bilinmiyor.' },
+  { id: 'atasmuze', who: 'karga', tag: 'path', pending: 'y-atas', flag: 'atasMuze',
+    text: 'Ulusal Ataş Müzesi açıldı. Müdürlük koltuğu hâlâ boş.' },
+
+  // ── Lama sözü ──
+  { id: 'lama-kept', who: 'nurten', tag: 'kept', flag: 'llama', when: s => s.flags.llama === 'kept',
+    text: '"Her vatandaşa bir lama!" sözü tutuldu. Bakkallar saman satıyor.' },
+  { id: 'lama-late', who: 'nurten', tag: 'kept', flag: 'llama', when: s => s.flags.llama === 'late',
+    text: 'Lama sözü geç de olsa tutuldu. Nurten Teyze affetti; unutmadı.' },
+  { id: 'lama-sticker', who: 'nurten', tag: 'open', flag: 'llama', when: s => s.flags.llama === 'sticker',
+    text: 'Lama sözü çıkartmayla geçiştirildi. Çıkartmalar hâlâ buzdolaplarında.' },
+  { id: 'lama-broken', who: 'nurten', tag: 'broken', flag: 'llama', when: s => s.flags.llama === 'broken',
+    text: '"Hangi lama?" dediniz. Pazarda herkes hatırlıyor.' },
+
+  // ── İlk yıl ──
+  { id: 'cember', who: s => s.flags.circle, tag: 'open', flag: 'circle', when: s => !!s.flags.circle,
+    text: 'İç çemberiniz: {who}. Kapınızdan ilk o giriyor.' },
+  { id: 'prof', who: 'prof', tag: 'open', flag: 'profListened', when: s => s.flags.profListened,
+    text: 'Profesöre teleskop bütçesi verildi. Gökyüzü artık izleniyor.' },
+  { id: 'maskot', who: 'maskot', tag: 'open', flag: 'maskotKabul', when: s => s.flags.maskotKabul,
+    text: 'Ulusal maskot Bilmiyorum Bey oldu. Halk mutlu; patates de.' },
+  { id: 'robotbakan', who: 'isinsan', tag: 'open', flag: 'robotBakan', when: s => s.flags.robotBakan && !pend(s, 'y-robot'),
+    text: 'Robot Bakan deneme süresinde. Garanti belgesini kimse bulamıyor.' },
+  { id: 'cay', who: 'zebra', tag: 'open', flag: 'cayKarari', when: s => s.flags.cayKarari,
+    text: 'Grip salgınına resmî tavsiye: "Bol çay için."' },
+  { id: 'ekspreshat', who: 'rakun', tag: 'open', flag: 'peynirEkspres', when: s => s.flags.peynirEkspres && !s.flags.ekspreste,
+    text: 'Peynir Ekspresi hattı açıldı. Kaptan Rakun bilet kesiyor.' },
+  { id: 'atas', who: 'karga', tag: 'open', flag: 'atasKultur', when: s => s.flags.atasKultur && !s.flags.atasMuze,
+    text: 'Ataş resmen kültür mirası ilan edildi.' },
+  { id: 'seffaf', who: 'karga', tag: 'kept', flag: 'seffaf', when: s => s.flags.seffaf,
+    text: 'Sayıştay raporu olduğu gibi yayımlandı. Çekmecede bir şey kalmadı.' },
+
+  // ── Büyük kriz ──
+  { id: 'dal', who: s => ({ A: 'lama', B: 'elci', C: 'uzayli', D: 'maskot' }[s.flags.branch]), tag: 'open', flag: 'branch', when: s => !!s.flags.branch,
+    text: 'Büyük kriz: {b}.' },
+  { id: 'borsa', who: 'baran', tag: 'open', flag: 'lamaBorsa', when: s => s.flags.lamaBorsa === true && s.flags.balonSatti === undefined,
+    text: 'Lama Borsası kuruldu. Grafik hep yukarı bakıyor; lamalar da.' },
+  { id: 'balon-sat', who: 'necla', tag: 'kept', flag: 'balonSatti', when: s => s.flags.balonSatti === true,
+    text: 'Lama hisseleri zirvede satıldı. Hazine gülümsedi.' },
+  { id: 'balon-tut', who: 'baran', tag: 'open', flag: 'balonSatti', when: s => s.flags.balonSatti === false,
+    text: 'Lama hisseleri satılmadı: "Daha da yükselecek."' },
+  { id: 'ihracat', who: 'elci', tag: 'kept', flag: 'lamaIhracat', when: s => s.flags.lamaIhracat,
+    text: 'Lama yünü ihracatı başladı. Komşu Krallık kazak örüyor.' },
+  { id: 'danisman', who: 'lama', tag: 'open', flag: 'lamaDanisman', when: s => s.flags.lamaDanisman,
+    text: 'Sayın Lama danışman koltuğunda. Toplantılarda tükürmüyor; henüz.' },
+  { id: 'peynir-diplomasi', who: 'elci', tag: 'open', flag: 'peynirYol', when: s => s.flags.peynirYol === 'diplomasi' && s.flags.peynirAnlasma === undefined,
+    text: 'Peynir sınırı için ortak komisyon kuruldu. İlk toplantı: tadım.' },
+  { id: 'peynir-sert', who: 'general', tag: 'open', flag: 'peynirYol', when: s => s.flags.peynirYol === 'sert' && s.flags.peynirAnlasma === undefined,
+    text: 'Peynir sınırında geçit töreni yapıldı. Komşu Krallık not aldı.' },
+  { id: 'peynir-evet', who: 'elci', tag: 'kept', flag: 'peynirAnlasma', when: s => s.flags.peynirAnlasma === true,
+    text: 'Peynir anlaşması imzalandı. Ad ortak, tat bizde.' },
+  { id: 'peynir-hayir', who: 'elci', tag: 'broken', flag: 'peynirAnlasma', when: s => s.flags.peynirAnlasma === false,
+    text: 'Peynir anlaşması reddedildi: "O peynir bizim adımızı taşır."' },
+  { id: 'temas', who: 'prof', tag: 'open', flag: 'uzayliTemas', when: s => s.flags.uzayliTemas && s.flags.uzayliDost === undefined,
+    text: 'Gökyüzüne cevap gönderildi: "Var."' },
+  { id: 'uzayli-dost', who: 'uzayli', tag: 'kept', flag: 'uzayliDost', when: s => s.flags.uzayliDost === true && !pend(s, 'y-uzay'),
+    text: 'Uzaylılar sarayda ağırlandı. Ziyaretçi defterine dokunaçla imza attılar.' },
+  { id: 'uzayli-saklan', who: 'general', tag: 'broken', flag: 'uzayliDost', when: s => s.flags.uzayliDost === false,
+    text: 'Uzaylılardan saklandınız. Onlar da not aldı.' },
+  { id: 'maskot-resmi', who: 'maskot', tag: 'kept', flag: 'maskotResmi', when: s => s.flags.maskotResmi === true,
+    text: 'Bilmiyorum Bey\'e resmî görev verildi. Kartvizit bastırdı.' },
+  { id: 'maskot-cikar', who: 'maskot', tag: 'broken', flag: 'maskotResmi', when: s => s.flags.maskotResmi === false,
+    text: 'Maskottan kostümünü çıkarması istendi. Çıkarmadı.' },
+  { id: 'maskot-lisans', who: 'reklamci', tag: 'open', flag: 'maskotTicari', when: s => s.flags.maskotTicari === true,
+    text: 'Maskotun lisansı satıldı. Yüzü artık deterjan kutularında.' },
+  { id: 'maskot-satilmaz', who: 'reklamci', tag: 'kept', flag: 'maskotTicari', when: s => s.flags.maskotTicari === false,
+    text: '"Maskot satılık değil." Cem Slogan bunu slogan yaptı.' },
+  { id: 'cocuk', who: 'cocuk', tag: 'kept', flag: 'cocukHak', when: s => s.flags.cocukHak,
+    text: 'Defne\'ye telif hakkı ve bir bisiklet verildi.' },
+  { id: 'ciftci-pay', who: 'ciftci', tag: 'kept', flag: 'ciftciPay', when: s => s.flags.ciftciPay === true,
+    text: 'Patates çiftçilerine maskottan pay verildi.' },
+  { id: 'ciftci-yok', who: 'ciftci', tag: 'broken', flag: 'ciftciPay', when: s => s.flags.ciftciPay === false,
+    text: '"Maskot devletindir." Çiftçiler tarlada toplantı yapıyor.' },
+  { id: 'yumru', who: 'patates', tag: 'open', flag: 'yumruYardimci', when: s => s.flags.yumruYardimci,
+    text: 'Ziya Yumru maskot yardımcısı oldu. Kendisi doğuştan patates.' },
+
+  // ── Siyaset ──
+  { id: 'nurten-aday', who: 'nurten', tag: 'broken', flag: 'nurtenAday', when: s => s.flags.nurtenAday,
+    text: 'Nurten Teyze aday oldu. Pazardaki standı sizinkinden kalabalık.' },
+  { id: 'koalisyon', who: 'kasirga', tag: 'open', flag: 'koalisyon', when: s => s.flags.koalisyon,
+    text: 'Hikmet Kasırga\'ya kapı aralık bırakıldı.' },
+  { id: 'rakip', who: s => s.flags.rakip, tag: 'open', flag: 'rakip', when: s => !!s.flags.rakip,
+    text: 'Seçimdeki rakibiniz: {who}.' },
+  { id: 'vaat-lama', who: 'necla', tag: 'open', flag: 'vaat', when: s => s.flags.vaat === 'lama',
+    text: 'Kampanya vaadi: "Herkese bir lama daha!"' },
+  { id: 'vaat-is', who: 'necla', tag: 'open', flag: 'vaat', when: s => s.flags.vaat === 'is',
+    text: 'Kampanya vaadi: "Daha az vaat, daha çok iş."' },
+  { id: 'vaat-tatil', who: 'necla', tag: 'open', flag: 'vaat', when: s => s.flags.vaat === 'tatil',
+    text: 'Kampanya vaadi: "Her pazartesi tatil!" Takvimler şimdiden basıldı.' },
+];
+
+const TAG_ORDER = { path: 0, broken: 1, open: 2, kept: 3 };
+
+// Görünen kayıtlar: önce yolda olanlar, sonra en yeni karar en üstte
+export function ledgerEntries(s) {
+  const flagAt = s.flagAt || {};
+  return LEDGER
+    .filter(e => (e.pending ? pend(s, e.pending) : e.when(s)))
+    .map(e => ({ ...e, who: typeof e.who === 'function' ? e.who(s) : e.who, m: e.flag ? flagAt[e.flag] : undefined }))
+    .filter(e => e.who)
+    .sort((a, b) => (a.tag === 'path' ? 0 : 1) - (b.tag === 'path' ? 0 : 1)
+      || (b.m ?? 0) - (a.m ?? 0)
+      || TAG_ORDER[a.tag] - TAG_ORDER[b.tag]);
+}

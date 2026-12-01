@@ -8,8 +8,9 @@ import { ENDING_ORDER } from '../data/endings.js';
 import { pickPollLine, pickElectionLine, electionResult } from '../data/dialogue.js';
 import { CHARACTERS as CHAR_DATA } from '../data/characters.js';
 import {
-  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText, electionText,
+  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText, electionText, ledgerText,
 } from './i18n.js';
+import { ledgerEntries } from '../data/ledger.js';
 import { sfx, configure as configureAudio } from './audio.js';
 import { renderReport, shareReport, downloadReport, safeFileName } from './report.js';
 import { playEndingEffect, cardEnterEffect, reducedMotion, applyMotionSetting } from './effects.js';
@@ -130,6 +131,8 @@ async function showSettings(back) {
       </div>
       ${toggle('sound', t('sound'))}
       ${toggle('vibration', t('vibration'))}
+      ${toggle('hard', t('hardMode'))}
+      <p class="setting-note">${t('hardModeSub')}</p>
       <div class="setting-row"><span>${t('textSize')}</span>
         <div class="lang-pill big">${['normal', 'large', 'xlarge'].map(z => `<button data-textsize="${z}" class="${(settings.textSize || 'normal') === z ? 'on' : ''}">${t('textSizeOpts')[z]}</button>`).join('')}</div>
       </div>
@@ -155,7 +158,8 @@ async function showSettings(back) {
 
 // ───────── NASIL OYNANIR ─────────
 async function showHelp(back) {
-  const items = t('helpItems').map(x => x.replace(/\{(halk|hazine|duzen|itibar)\}/g, (_, k) => icon(k)));
+  // Zor modda 3. madde (ok açıklaması) yön gizli versiyonuyla değişir
+  const items = t('helpItems').map((x, i) => (i === 2 && settings.hard ? t('helpHard') : x)).map(x => x.replace(/\{(halk|hazine|duzen|itibar)\}/g, (_, k) => icon(k)));
   await paint(`
     <section class="screen paper">
       <h2>${t('helpTitle')}</h2>
@@ -268,6 +272,8 @@ function fxArrow(up, big) {
   return `<svg class="arr" viewBox="0 0 ${big ? 16 : 10} 12" aria-hidden="true">${big ? one(4.5) + one(11.5) : one(5)}</svg>`;
 }
 function fxChips(c) {
+  // Zor mod: yalnızca etkilenen göstergenin simgesi, yön gizli (K-022'deki eski davranış)
+  if (settings.hard) return affected(c).map(k => `<span class="fx-chip hidden-dir" role="img" aria-label="${esc(stat(k).name)}" title="${esc(stat(k).name)}">${icon(k, 'mini')}</span>`).join('');
   return affected(c).map(k => {
     const d = c.setStat?.[k] != null ? c.setStat[k] - state.stats[k] : scaledFx(k, c.fx[k]);
     if (!d) return '';
@@ -366,7 +372,7 @@ function showTip(choiceCount) {
   note.innerHTML = `
     <svg class="tip-clip" viewBox="0 0 24 56" aria-hidden="true"><path d="M8 40V10a5 5 0 0 1 10 0v34a8 8 0 0 1-16 0V14" /></svg>
     <div class="tip-head"><span>${t('tipHead')}</span><span>No. ${seen + 1}/${tips.length}</span></div>
-    <p>${tips[seen]}</p>
+    <p>${seen === 1 && settings.hard ? t('tipHard') : tips[seen]}</p>
     <div class="tip-foot"><span class="tip-sign">${t('tipSign')}</span><button class="tip-ok">${t('tipOk')}</button></div>`;
   if (seen === 0) where.after(note); else where.before(note);
   note.querySelector('.tip-ok').addEventListener('click', () => { sfx.tap(); note.remove(); });
@@ -423,7 +429,11 @@ async function choose(i, btn, card) {
   const choice = visibleChoices(state, card)[i];
   const res = choiceRes(card, choice);
   const prevMonth = state.month;
+  const ledgerBefore = new Set(ledgerEntries(state).map(e => e.id));
   const { deltas, ending } = applyChoice(state, i);
+  // Karar Söz Defteri'ne yeni bir kayıt açtıysa sonuç metninin altında küçük bir not
+  const newEntry = !ending && ledgerEntries(state).some(e => !ledgerBefore.has(e.id));
+  const ledgerNote = newEntry ? `<p class="ledger-note">${BOOK_ICON}<span>${t('ledgerNew')}</span></p>` : '';
   persist();
   await wait(380);
 
@@ -432,8 +442,8 @@ async function choose(i, btn, card) {
   const vals = Object.values(deltas);
   if (vals.some(v => v > 0) && !vals.some(v => v < 0)) sfx.up(); else if (vals.some(v => v < 0)) sfx.down();
 
-  if (res) {
-    app.querySelector('#card').insertAdjacentHTML('beforeend', `<p class="result">${esc(fill(res))}</p>`);
+  if (res || ledgerNote) {
+    app.querySelector('#card').insertAdjacentHTML('beforeend', (res ? `<p class="result">${esc(fill(res))}</p>` : '') + ledgerNote);
     const choicesEl = app.querySelector('.choices');
     choicesEl.innerHTML = `<button class="btn primary" data-act="cont">${t('cont')}</button>`;
     await new Promise(r => choicesEl.querySelector('[data-act="cont"]').addEventListener('click', () => { sfx.tap(); r(); }, { once: true }));
@@ -468,12 +478,14 @@ function showMenu() {
       <h3>${t('menuTitle')}</h3>
       <p class="muted">${t('autosave')}</p>
       <button class="btn primary" data-act="resume">${t('resume')}</button>
+      <button class="btn" data-act="ledger">${t('ledger')}</button>
       <button class="btn" data-act="cabinet">${t('cabinet')}</button>
       <button class="btn" data-act="gallery">${t('gallery')}</button>
       <button class="btn" data-act="help">${t('help')}</button>
       <button class="btn" data-act="settings">${t('settings')}</button>
       <button class="btn ghost" data-act="title">${t('mainMenu')}</button>`);
   on('[data-act="resume"]', close, overlay);
+  on('[data-act="ledger"]', () => { close(); showLedger(); }, overlay);
   on('[data-act="cabinet"]', () => { close(); showCabinet(); }, overlay);
   on('[data-act="gallery"]', () => { close(); showGallery(() => renderCard()); }, overlay);
   on('[data-act="help"]', () => { close(); showHelp(() => renderCard()); }, overlay);
@@ -487,9 +499,6 @@ function showCabinet() {
   const rv = state.flags.rakip;
   if (rv && !people.includes(rv) && rv in state.rel) people.push(rv);
   const dots = (n, max) => Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
-  const promises = [];
-  if (state.flags.llama) promises.push(t('llamaPromise')[state.flags.llama]);
-  if (state.flags.branch) promises.push(t('branchNow', { b: t('branches')[state.flags.branch] }));
   const { overlay, close } = sheet(`
       <h3>${t('cabinet')}</h3>
       <h4 class="sub">${t('cabinetTrust')}</h4>
@@ -505,8 +514,34 @@ function showCabinet() {
         <div><span>${t('risk')}</span><span class="dots">${dots(state.counters.risk, 3)}</span></div>
         <div><span>${t('authority')}</span><span class="dots">${dots(state.counters.authority, 3)}</span></div>
       </div>
-      <h4 class="sub">${t('promises')}</h4>
-      <ul class="promises">${promises.length ? promises.map(p => `<li>${p}</li>`).join('') : `<li class="muted">${t('nothingYet')}</li>`}</ul>
+      <button class="btn" data-act="ledger">${t('ledger')}</button>
+      <button class="btn primary" data-act="close">${t('resume')}</button>`);
+  on('[data-act="ledger"]', () => { close(); showLedger(); }, overlay);
+  on('[data-act="close"]', close, overlay);
+}
+
+// ───────── SÖZ DEFTERİ ─────────
+// Verilen sözler, açık dosyalar ve yolda olan kararlar (data/ledger.js). Durumdan türetilir.
+const BOOK_ICON = '<svg class="ic book" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2V3Zm2 2v12.2c.3-.1.6-.2 1-.2h9V6a1 1 0 0 0-1-1H7Zm1 14h9v-1H8a.5.5 0 0 0 0 1Zm2-11h5v1.5h-5V8Zm0 3h5v1.5h-5V11Z"/></svg>';
+function showLedger() {
+  const entries = ledgerEntries(state);
+  const text = (e) => fill(ledgerText(e)
+    .replaceAll('{who}', character(e.who).name)
+    .replaceAll('{b}', t('branches')[state.flags.branch] || ''));
+  const when = (e) => (e.tag === 'path' ? t('ledgerWaiting') : e.m ? monthLabel(e.m) : '');
+  const { overlay, close } = sheet(`
+      <h3>${t('ledger')}</h3>
+      <p class="muted ledger-sub">${t('ledgerSub')}</p>
+      <ol class="ledger">
+        ${entries.length ? entries.map(e => `
+          <li class="entry ${e.tag}">
+            <img src="${portrait(e.who)}" alt="${esc(character(e.who).name)}">
+            <div>
+              <div class="entry-head"><span class="entry-tag">${t('ledgerTags')[e.tag]}</span><span class="entry-when">${esc(when(e))}</span></div>
+              <p>${esc(text(e))}</p>
+            </div>
+          </li>`).join('') : `<li class="muted empty">${t('ledgerEmpty')}</li>`}
+      </ol>
       <button class="btn primary" data-act="close">${t('resume')}</button>`);
   on('[data-act="close"]', close, overlay);
 }

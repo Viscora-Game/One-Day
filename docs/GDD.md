@@ -31,6 +31,7 @@ AÇIK — *(öneri)* "Kimsenin kazanmasını beklemediği bir seçimi kazandın;
 ## 6. Seçimlerin Önemi (K-010)
 - **Bayraklar (flags):** Önemli kararlar kalıcı olarak kaydedilir (`flags.promisedFreeBread = true`).
 - **Geri dönen olaylar:** Bayraklar ileride yeni kartları açar/kapatır ("3 ay önce verdiğin söz…").
+- **Söz Defteri (K-038):** Menüdeki defter, oyuncunun verdiği sözleri, açık dosyaları ve yolda olan kararları (son yolları) portre + ay ile listeler; etiketler: Yolda / Açık dosya / Tutuldu / Bozuldu. Durumdan türetilir (`data/ledger.js`). Bir karar yeni kayıt açınca kartın altında "Söz Defteri'ne işlendi" notu çıkar. Sonu ele vermez.
 - **Karakter ilişkileri:** Ana karakterlerin sana güveni değişir; kimin yanında kalacağı sonu etkiler.
 - **İstatistikler:** Ülkenin durumu (bkz. §8) hem anlık sonuçları hem seçim sonucunu belirler.
 - **Sonlar:** Son; bayraklar + ilişkiler + istatistiklerin birleşimiyle seçilir.
@@ -82,7 +83,7 @@ AÇIK — F2-03'te tanımlanacak. *(öneri)* Halk memnuniyeti · Hazine · Düze
 ## 9. Temel Oyun Döngüsü
 AÇIK — F2-02'de netleşecek. *(öneri)*
 1. Tur başı (1 ay): bir karakter bir talep/olay kartı getirir
-2. Oyuncu 2–3 seçenekten birini seçer. Her seçeneğin altında etkilediği göstergeler yön okuyla gösterilir (▲ artar, ▼ azalır, çift ok büyük etki ≥8 puan; K-036). İlişki, bayrak ve sayaç etkileri gizli kalır.
+2. Oyuncu 2–3 seçenekten birini seçer. Her seçeneğin altında etkilediği göstergeler yön okuyla gösterilir (▲ artar, ▼ azalır, çift ok büyük etki ≥8 puan; K-036). İlişki, bayrak ve sayaç etkileri gizli kalır. **Zor mod** (Ayarlar, K-039): yön okları gizlenir, yalnızca etkilenen göstergenin simgesi görünür (eski K-022 davranışı).
 3. İstatistikler, ilişkiler ve bayraklar güncellenir
 4. Koşullar kontrol edilir → hikâye kartı, absürt olay veya kriz tetiklenebilir
 5. Belirli aralıklarla kamuoyu yoklaması gösterilir

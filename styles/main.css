@@ -382,7 +382,27 @@ body.alarm::after { animation: alarm 1.6s ease-in-out infinite; }
 .dots { display: inline-flex; gap: 4px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #b33c4b; }
 .dots i.on { background: #b33c4b; }
-.promises { padding-left: 18px; font-family: var(--serif); display: flex; flex-direction: column; gap: 4px; }
+/* Söz Defteri: kayıt satırları — solda portre, üstte daktilo etiket + ay, altta serif metin */
+.ledger-sub { font-size: .85rem; }
+.ledger { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ledger .entry { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start; padding: 8px 10px 9px; border-radius: 8px;
+  background: var(--smoke-2); border-left: 3px solid var(--tag, var(--brass-dim)); }
+.ledger .entry img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid #3a3f46; }
+.ledger .entry p { font-family: var(--serif); font-size: .92rem; line-height: 1.35; }
+.entry-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 2px; font-family: var(--type); font-size: .66rem; letter-spacing: .08em; }
+.entry-tag { color: var(--tag, var(--brass)); font-weight: 700; }
+.entry-when { color: var(--ivory-dim); text-align: right; }
+.entry.path { --tag: #d9a441; background: repeating-linear-gradient(-45deg, rgba(217,164,65,.07) 0 8px, transparent 8px 16px), var(--smoke-2); }
+.entry.open { --tag: var(--brass); }
+.entry.kept { --tag: #7fb08c; }
+.entry.broken { --tag: #d0545f; }
+.ledger .empty { font-family: var(--serif); padding: 6px 0; }
+/* Karar deftere yeni kayıt açınca kartın altındaki not */
+.ledger-note { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-family: var(--type); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: #d9a441; animation: fade .5s ease .2s both; }
+.ledger-note .ic.book { width: 15px; height: 15px; fill: #d9a441; }
+/* Zor mod: yönsüz simge */
+.fx-chip.hidden-dir .ic.mini { fill: var(--ivory-dim); }
+.setting-note { font-size: .78rem; color: var(--ivory-dim); margin-top: -6px; padding-bottom: 6px; }
 
 /* Yoklama geçmişi */
 .poll-hist { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; font-size: .82rem; }

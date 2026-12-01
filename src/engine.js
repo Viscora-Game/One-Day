@@ -38,6 +38,7 @@ export function newState(name = 'Sayın Lider', rng = Math.random, recent = []) 
     rel: { necla: 50, general: 50, baran: 50, nurten: 50, yildiz: 50, kasirga: 50, prof: 50, isinsan: 50 },
     counters: { scandal: 0, risk: 0, authority: 0, pamuk: 0, loop: 0 },
     flags: {},
+    flagAt: {},      // bayrağın son değiştiği ay (Söz Defteri)
     seen: [],
     crisisUsed: {},
     pending: [],     // gecikmeli sonuç kartları: [{ id, at }] (seçenekteki next alanından)
@@ -107,6 +108,7 @@ function assignBranch(s, rng = Math.random) {
   else if (s.flags.maskotKabul) s.flags.branch = 'D';
   else if (s.flags.profListened) s.flags.branch = 'C';
   else s.flags.branch = rng() < UNPROMPTED_LIGHTS ? 'C' : 'B';
+  (s.flagAt ||= {}).branch = s.month;
 }
 
 // Seçim rakibi (Ay 40'ta belirlenir): oyun içi olaylara göre değişir.
@@ -114,8 +116,9 @@ function assignBranch(s, rng = Math.random) {
 export const RIVALS = ['kasirga', 'isinsan', 'general', 'lama', 'nurten'];
 export const RIVAL_MONTH = 40;
 function assignRival(s, rng = Math.random) {
+  if (s.flags.rakip && (s.flags.rakip === 'nurten' || !s.flags.nurtenAday)) return;
+  (s.flagAt ||= {}).rakip = s.month;
   if (s.flags.nurtenAday) { s.flags.rakip = 'nurten'; return; }
-  if (s.flags.rakip) return;
   const opts = [];
   if (!s.flags.koalisyon) opts.push(['kasirga', 3]);
   // Lama sözü inkâr edildiyse (ya da çıkartmayla geçiştirildiyse) Lama Birliği aday çıkarır
@@ -205,6 +208,8 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
   for (const [k, v] of Object.entries(choice.add || {})) s.counters[k] = Math.max(0, (s.counters[k] || 0) + v);
   for (const [k, v] of Object.entries(choice.setCounter || {})) s.counters[k] = v;
   Object.assign(s.flags, choice.set || {});
+  // Söz Defteri için: her bayrağın son değiştiği ay
+  for (const k of Object.keys(choice.set || {})) (s.flagAt ||= {})[k] = s.month;
   // Son yolu: oyun hemen bitmez; birkaç ay sonra bir sonuç kartı gelir (orada son ya da geri dönüş)
   if (choice.next) (s.pending ||= []).push({ id: choice.next.id, at: s.month + (choice.next.in || 1) });
 
