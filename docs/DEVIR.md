@@ -18,6 +18,13 @@
 ---
 
 ### 2026-12-02 — Ajan: Claude
+**Görev(ler):** Kapsam kararı (kullanıcı)
+**Yapılanlar:** Kullanıcı: "One Day dışındaki uygulamalara karışmayalım." Ajanlar artık yalnızca One-Day üzerinde çalışır; başka bir projeden kaynaklanan sorun yalnızca raporlanır, o projede değişiklik yapılmaz. Önceki oturumda diğer repoların yerel kopyalarında yapılan 3 değişiklik (Eşleme Oyunu manifest + `sw.js`, Maze of Fear `sw.js`) kullanıcının isteğiyle **olduğu gibi bırakıldı**; onların commit/derleme/yayını kullanıcıya ait.
+**Sıradaki adım:** One-Day'deki push edilmemiş commit'ler (K-037 önbellek düzeltmesi dahil) kullanıcı onayıyla push; sonra kullanıcı test geri bildirimi / F7-05 görselleri.
+
+---
+
+### 2026-12-02 — Ajan: Claude
 **Görev(ler):** "Testçilerde diğer projeler açılıyor" — kullanıcının diğer repoları incelendi (salt okunur, herkese açık GitHub verisi)
 **Asıl sebep (yüksek olasılık):** `esle-gitsin-3d/twa_project/app/src/main/AndroidManifest.xml` satır ~170–175: `autoVerify="true"`, `android:host="viscora-game.github.io"` ve **yol kısıtı olmayan** ikinci bir intent-filter var (ilki doğru: `pathPrefix="/esle-gitsin-3d/"`). Kök repodaki `viscora-game.github.io/.well-known/assetlinks.json` bu uygulamayı (ve `com.viscoragame.app`, `com.mazeoffear.game`) doğruladığı için Android, Eşle Gitsin 3D yüklü telefonlarda `viscora-game.github.io/One-Day/` dahil **tüm** bağlantıları o uygulamada açar. "Bazen" olması: yalnızca o uygulamayı yükleyen testçilerde, bağlantıya dokunarak açıldığında.
 **Düzeltme (o repoda, kullanıcının işi/onayı):** ikinci intent-filter'ı silip yalnızca `pathPrefix` olanı bırakmak → yeni AAB derleyip Play'e yüklemek (imza anahtarı kullanıcıda). Maze of Fear manifestinde host'u sahiplenen filtre görülmedi; `com.viscoragame.app` (Viscora) Android projesi repoda yok, kontrol edilemedi.
