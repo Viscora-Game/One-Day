@@ -58,3 +58,19 @@ Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real
 | sayfa-9 r1c0 evsiz adam (karton, teneke kutu) | 🟡 Dikkat | Konut / ekonomik kriz kartı — oyuncunun yardım edebildiği taraf | **Asla espri hedefi olmaz** (hiciv sistemlere yönelik, §5); saygılı kullanım |
 | sayfa-10 r0c2 subay (madalyalar, kanatlı rozet) | ❌ Kullanılmaz | — | Kırmızı yaka armaları + meşe yaprakları + kanatlı brövet **gerçek bir ordunun general nişanlarını** andırıyor (§5 gerçek nişan); ayrıca General zaten var |
 | sayfa-10 r1c2 din adamı (yaka, haç, kitap) | ❌ Kullanılmaz | — | Gerçek bir dine ait kıyafet ve sembol (§5 siyasi/dinî tarafsızlık) |
+
+---
+
+## ✅ Parti 5 — oyuna eklenenler (2026-12-02)
+> Yeni sayfalar: `sayfa-11.jpg` (yaşlı arşivci/kil tablet, gelincik pilot, pabuçgaga, kimyager, samur denizci/havuç, baykuş) ve `sayfa-12.jpg` (aynı kadronun ikinci versiyonu: kitaplı yaşlı, tilki pilot, ibis, usturlaplı bilim insanı, samur/şalgam, baykuş). `sayfa-9-duz.jpg`: sayfa-9'un düz/çizgi roman versiyonu — Stil D'den ayrıştığı için yalnızca arşiv.
+
+| Hücre | Karakter (`id`) | Not |
+|---|---|---|
+| sayfa-10 r0c1 | `manav` Cevdet Turfanda — Pazar Esnafı | Domates; Nurten'in pazar dünyası |
+| sayfa-10 r1c1 | `ogretmen` Zeynep Tebeşir — Öğretmen | Karatahta (yazı yok) |
+| sayfa-12 r1c2 | `baykus` Yargıç Peçeli — Yüksek Mahkeme Başkanı | Kadife cüppe + jenerik arma madalyonu |
+| sayfa-11 r0c2 (rötuşlu) | `pabucgaga` Pabuçgaga Bey — Protokol Şefi | Yakadaki **devedikeni rozeti (İskoçya ulusal sembolü) boyandı** → `cells/sayfa-11-r0c2-temiz.png` |
+| sayfa-12 r0c1 | `tilki` Kurye Tilki — Posta Genel Müdürü | Gelincik versiyonu (sayfa-11) göğüs bandında sahte yazı olduğu için seçilmedi |
+| sayfa-12 r1c1 | `samur` Reis Samur — Liman Başkanı | Şalgam çizimi; kol rozeti jenerik |
+
+**Yedekte:** sayfa-12 r0c0 kitaplı yaşlı adam (arşivci / tarihçi — sayfa-11'deki kil tablet gerçek bir yazı sistemine benzediği için kitaplı versiyon tercih edilmeli), sayfa-12 r1c0 usturlaplı bilim insanı (Dal C "gökyüzü" kartları için), sayfa-11/12 r0c2 ibis (yaka rozeti boyanmalı), sayfa-9 çiftçi ve genç (hazır).

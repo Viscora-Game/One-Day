@@ -601,6 +601,73 @@ export const CARDS = [
   { id: 'k5-atas', kind: 'absurd', from: 18, weight: 3, when: s => s.flags.atasKultur, who: 'karga',
     text: 'Ataş stoğumuz 4 milyar adede ulaştı. Dünya ataş rezervinin yarısı bizde. Ne yapalım?',
     choices: [{ t: 'Ataşları ihraç et', fx: { hazine: 15, itibar: 2 } }, { t: 'Ulusal Ataş Müzesi kur', fx: { hazine: -6, itibar: 3 }, set: { atasMuze: true }, next: { id: 'y-atas', in: 3 }, key: true, res: 'Müze inşaatı başladı. Açılışta kurdele yerine 400 metrelik bir ataş zinciri kesildi.' }] },
+  // ───────────── PARTİ 5 — pazar, okul, mahkeme, protokol, posta, liman ─────────────
+  { id: 'p5-domates', kind: 'routine', who: 'manav',
+    text: 'Domates fiyatı uçtu {lider}. Tezgâhta tanesi altınla aynı rafta duruyor; müşteriler domatese bakıp iç çekiyor.',
+    choices: [
+      { t: 'Domatese tavan fiyat koy', fx: { halk: 5, hazine: -3, duzen: -2 }, res: 'Tavan fiyat geldi. Domatesler tezgâhtan kayboldu; söylentiye göre gerçekten tavana çıkmışlar.' },
+      { t: 'Serbest piyasa, karışmam', fx: { hazine: 3, halk: -5 }, rel: { nurten: -5 } },
+    ] },
+  { id: 'p5-pazar', kind: 'absurd', from: 6, who: 'manav',
+    text: 'Pazar yerine yürüyen merdiven istiyoruz. Teyzeler yokuşu çıkamıyor; domatesler de aşağı yuvarlanıyor.',
+    choices: [
+      { t: 'Yürüyen merdiven yap', fx: { halk: 6, hazine: -7 }, rel: { nurten: 5 } },
+      { t: 'Teyzelere taşıyıcı lama ver', fx: { halk: 3, hazine: -2, duzen: -1 }, res: 'Lamalar file taşımayı öğrendi. Pazarlık etmeyi de; fiyatlar biraz arttı.' },
+    ] },
+  { id: 'p5-okul', kind: 'routine', who: 'ogretmen',
+    text: 'Okulların çatısı akıyor. Çocuklar derste şemsiye tutuyor; defterler ıslak, notlar da.',
+    choices: [
+      { t: 'Bütün çatıları onar', fx: { hazine: -8, halk: 5, itibar: 2 } },
+      { t: 'Şemsiye dağıt', fx: { hazine: -2, halk: -3 }, res: 'Ulusal Şemsiye Programı başladı. Bir öğrenci rüzgârda havalandı; şimdi meteoroloji okuyor.' },
+    ] },
+  { id: 'p5-mufredat', kind: 'absurd', from: 8, who: 'ogretmen',
+    text: 'Bakanlık yeni bir zorunlu ders istiyor: "Lama Bilgisi". Ne öğreteceğimi bilmiyorum. Lamalar da bilmiyor.',
+    choices: [
+      { t: 'Zorunlu ders olsun', fx: { halk: 3, itibar: -3, duzen: -2 }, res: 'İlk sınavın tek sorusu: "Lama nedir?" Sınıf ortalaması %100. Lama sınava girmedi.' },
+      { t: 'Seçmeli olsun', fx: { duzen: 2 } },
+    ] },
+  { id: 'p5-mahkeme', kind: 'routine', from: 10, who: 'baykus',
+    text: 'Yüksek Mahkeme saray çukuru davasında kararını verdi: çukur anayasaya aykırı. Karara uyacak mısınız {lider}?',
+    choices: [
+      { t: 'Karara uy, çukuru kapat', fx: { hazine: -6, itibar: 6, duzen: 2 }, res: 'Çukur kapandı. Yıllardır içine düşen bakanlar bir tören düzenledi.' },
+      { t: 'Kararı "yorumla"', fx: { itibar: -6, duzen: 2 }, add: { authority: 1 }, key: true, res: 'Yorumunuza göre çukur "anayasal bir girinti". Yargıç Peçeli başını 270 derece çevirip size baktı.' },
+    ] },
+  { id: 'p5-gece', kind: 'absurd', who: 'baykus',
+    text: 'Mahkeme artık yalnızca gece çalışacak. Ben gündüz göremiyorum. Adalet de kör diyorlar; böylece eşitiz.',
+    choices: [
+      { t: 'Gece mesaisine onay ver', fx: { duzen: -3, itibar: 3 } },
+      { t: 'Mahkemeye gözlük al', fx: { hazine: -2, duzen: 2 }, res: 'Gözlüklü yargıç ilk gün 400 dosya okudu, sonra 14 saat uyudu.' },
+    ] },
+  { id: 'p5-protokol', kind: 'routine', who: 'pabucgaga',
+    text: 'Komşu Krallık heyeti geliyor. Protokol sorusu: reverans mı, el sıkışma mı, yoksa gaga selamı mı?',
+    choices: [
+      { t: 'Derin reverans', fx: { itibar: 5, halk: -3 } },
+      { t: 'Gaga selamı', fx: { itibar: -3, halk: 4 }, res: 'Kont Kaşarovski şaşırdı, sonra o da denedi. Diplomatik kriz bir öğle yemeğine dönüştü.' },
+    ] },
+  { id: 'p5-bakis', kind: 'absurd', from: 12, who: 'pabucgaga',
+    text: 'Elçilerle toplantıda kırk dakika kıpırdamadan baktım. Antlaşmayı imzaladılar. Bu yöntemi ulusal politika yapalım mı?',
+    choices: [
+      { t: '"Bakış Diplomasisi" başlasın', fx: { itibar: 6, duzen: -2 }, res: 'Büyükelçiler artık toplantılara güneş gözlüğüyle geliyor.' },
+      { t: 'Biraz konuşalım lütfen', fx: { itibar: 2 } },
+    ] },
+  { id: 'p5-posta', kind: 'routine', who: 'tilki',
+    text: 'Mektuplar bazen yanlış adrese gidiyor. Bazen de bana. Postaneyi özelleştirelim mi {lider}? Ben alırım.',
+    choices: [
+      { t: 'Postaneyi tilkiye ver', fx: { hazine: 8, halk: -3 }, add: { scandal: 1 }, res: 'Kargolar iki kat hızlandı. İçinde tavuk olan paketler ise hiç ulaşmıyor.' },
+      { t: 'Postane devlette kalsın', fx: { hazine: -3, duzen: 2 } },
+    ] },
+  { id: 'p5-liman', kind: 'routine', from: 6, who: 'samur',
+    text: 'Komşuya üç gemi şalgam gidecekti. Fırtına çıktı, şalgamlar ezildi; gemiler şalgam suyunun üstünde yüzüyor. Ne yapalım?',
+    choices: [
+      { t: 'Şalgam suyunu marka yap', fx: { hazine: 6, itibar: 2, duzen: -2 }, res: '"Tuhafya Şalgamı" dünyada tutuldu. Kimse ne olduğunu bilmiyor ama herkes içiyor.' },
+      { t: 'Limanı temizle', fx: { hazine: -4, duzen: 3 } },
+    ] },
+  { id: 'p5-yuzme', kind: 'absurd', from: 10, who: 'samur',
+    text: 'Denizcilerimiz yüzmeyi unutmuş. Hatırlatmaya çalıştım; "Sen samursun, sana kolay" dediler.',
+    choices: [
+      { t: 'Ulusal yüzme kursu aç', fx: { hazine: -4, halk: 4 } },
+      { t: 'Gemilere can simidi dağıt', fx: { hazine: -1, itibar: -2 }, res: 'Donanma artık denize can simidiyle iniyor. Uzaktan bakınca bir havuz partisine benziyor.' },
+    ] },
   // ───────────── SON YOLLARI — sonuç kartları (K-034) ─────────────
   // Bir seçenekteki next: { id, in } bu kartları birkaç ay sonraya sıraya koyar. Burada son ya da bedelli geri dönüş seçilir.
   { id: 'y-uzay', kind: 'absurd', followup: true, who: 'uzayli',

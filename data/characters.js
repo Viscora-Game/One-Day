@@ -30,6 +30,13 @@ export const CHARACTERS = {
   zebra:    { name: 'Dr. Çizgili',           title: 'Sağlık Bakanı' },
   rakun:    { name: 'Kaptan Rakun',          title: 'Tuhafya Havayolları' },
   manda:    { name: 'Rıza Manda',            title: 'Hayvancılar Birliği' },
+  // Parti 5 — kullanıcının portre sayfaları (assets/raw/arsiv/sayfa-10/11/12)
+  manav:    { name: 'Cevdet Turfanda',       title: 'Pazar Esnafı' },
+  ogretmen: { name: 'Zeynep Tebeşir',        title: 'Öğretmen' },
+  baykus:   { name: 'Yargıç Peçeli',         title: 'Yüksek Mahkeme Başkanı' },
+  pabucgaga:{ name: 'Pabuçgaga Bey',         title: 'Protokol Şefi' },
+  tilki:    { name: 'Kurye Tilki',           title: 'Posta Genel Müdürü' },
+  samur:    { name: 'Reis Samur',            title: 'Liman Başkanı' },
 };
 
 export const STATS = {
