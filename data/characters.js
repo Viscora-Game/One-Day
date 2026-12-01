@@ -19,9 +19,9 @@ export const CHARACTERS = {
   // Dal D — Ulusal Maskot Krizi (portreler: fal.ai Nano Banana, assets/raw/dal-d-*)
   maskot:   { name: 'Bilmiyorum',            title: 'Ulusal Maskot' },
   reklamci: { name: 'Cem Slogan',            title: 'Reklamcı' },
-  ciftci:   { name: 'Hatice Çuval',          title: 'Çiftçi Sendikası · Nurten\'in ikizi' },
+  ciftci:   { name: 'Hatice Çuval',          title: 'Patates Çiftçileri Sendikası' },
   kurul:    { name: 'Saadet Rozet',          title: 'Maskot Kurulu Başkanı' },
-  cocuk:    { name: 'Defne',                 title: 'Güzel Sanatlar öğrencisi' },
+  cocuk:    { name: 'Defne',                 title: 'Mahalleden, 11 yaşında' },
   guvercin: { name: 'Güvercin Milletvekili', title: 'Gruu' },
 };
 

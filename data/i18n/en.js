@@ -19,9 +19,9 @@ export const CHARACTERS = {
   spiker:   { name: 'Tufan Newsly',            title: 'Evening News Anchor' },
   maskot:   { name: 'Dunno',                 title: 'National Mascot' },
   reklamci: { name: 'Cem Slogan',            title: 'Advertising Executive' },
-  ciftci:   { name: 'Hatice Sack',           title: 'Farmers\' Union · Nurten\'s twin' },
+  ciftci:   { name: 'Hatice Sack',           title: 'Potato Farmers\' Union' },
   kurul:    { name: 'Saadet Rosette',        title: 'Chair of the Mascot Committee' },
-  cocuk:    { name: 'Defne',                 title: 'Fine Arts student' },
+  cocuk:    { name: 'Defne',                 title: 'From the neighbourhood, age 11' },
   guvercin: { name: 'The Pigeon MP',         title: 'Coo' },
 };
 
@@ -98,9 +98,9 @@ export const CARDS = {
     c: ['Give him an official role', 'Tell him to take the costume off'] },
   'D2': { text: 'The "Dunno" brand is worth millions! Crisps, T-shirts, an anthem remix… Half the income for me, half for the state.',
     c: ['Grant the licence', 'The mascot is not for sale'] },
-  'D-cocuk': { text: 'I drew the mascot! It was my art school homework. I want my copyright. And a bicycle.',
+  'D-cocuk': { text: 'I drew the mascot! It was art homework. I want my copyright. And a bicycle.',
     c: ['Copyright and a bicycle', ['A medal, but no copyright', 'She thought the medal was a bicycle. She was very upset.']] },
-  'D3': { text: 'My sister Nurten gets along with you. I don\'t. That mascot is OUR potato! A share of the income, or we close the fields.',
+  'D3': { text: 'That mascot is OUR potato! The farmers want their due: a share of the income, or we close the fields.',
     c: ['Give the farmers a share', 'The mascot belongs to the state'] },
   'D4-iyi': { text: 'On National Mascot Day, Dunno gave a speech: "I don\'t know either. But let\'s not know together." The nation wept.',
     c: ['Have schools read the speech', 'Be quietly proud'] },

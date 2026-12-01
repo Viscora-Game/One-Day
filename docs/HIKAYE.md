@@ -112,8 +112,10 @@ Tetik: 8. ay hikâye kartı `x-maskot`'ta patates "Bilmiyorum" kabul edilirse (l
 |---|---|---|
 | Maskot Adam ("Bilmiyorum"un içindeki kişi) | `maskot` | Hareketin isteksiz yüzü |
 | Reklamcı Cem Slogan | `reklamci` | Maskotu ticarileştirmek ister |
-| Sendika Başkanı Hatice Çuval | `ciftci` | **Nurten Teyze'nin ikiz kardeşi**; patates çiftçileri; maskotun gerçek sahibi olduğunu iddia eder |
+| Sendika Başkanı Hatice Çuval | `ciftci` | Patates çiftçileri; maskotun gerçek sahibi olduğunu iddia eder |
 | Maskot Kurulu Başkanı Saadet Rozet | `kurul` | Kurallara takıntılı, seçimi iptal etmek ister |
-| Defne, güzel sanatlar öğrencisi | `cocuk` | Maskotu dönem ödevi olarak çizdi; telif hakkı ister (portre yetişkin çıktığı için çocuk yerine öğrenci yapıldı) |
+| Mahalleden Defne (11) | `cocuk` | Maskotu okul ödevi olarak çizen çocuk; telif hakkı ve bisiklet ister |
 | Güvercin Milletvekili | `guvercin` | Meclise giren güvercin (x-guvercin) geri döner, rakip maskot olur |
 Portre sayfası promptu: `docs/PROMPTLAR.md` §8.
+
+**Arşiv — gelecek fikir:** `assets/raw/boga-arsiv.png` — takım elbiseli boğa ("boğa piyasası"); Lama Borsası'na rakip bir borsa spekülatörü karakteri olarak kullanılabilir.

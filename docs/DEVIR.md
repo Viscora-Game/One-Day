@@ -18,6 +18,12 @@
 ---
 
 ### 2026-12-01 — Ajan: Claude
+**Görev(ler):** F5-02b — Dal D portre güncellemesi (kullanıcının 3. sayfası)
+**Yapılanlar:** `assets/raw/dal-d-sayfa-3.webp`'den **maskot, Hatice (çiftçi), Defne** yeni portreleri alındı (kullanıcı seçti). Hatice artık Nurten'den farklı → **ikiz şakası kaldırıldı**; Defne gerçekten 11 yaşında → **çocuk karakter geri geldi** (kart metinleri ve unvanlar TR/EN eski haline). Güvercin (3. sayfada askeri üniforma) ve kurul (rozette bozuk yazı) 1. sayfadan kaldı. Takım elbiseli boğa `assets/raw/boga-arsiv.png` olarak arşivlendi (HIKAYE.md §7 notu).
+
+---
+
+### 2026-12-01 — Ajan: Claude
 **Görev(ler):** F5-02b kapanış — Dal D portreleri
 **Gemini'ye not:** F5-02b'yi sen üstlenmiştin (`[~] Gemini`). Kullanıcı portreleri fal.ai ile kendisi üretip Claude'a verdi; görev kapatıldı. **Bu sayfayı yeniden üretme.**
 **Yapılanlar:** `assets/raw/dal-d-sayfa-1.webp` seçildi (2. sayfada rozette bozuk yazı ve hesap makinesi tekrarı vardı). 6 portre kesildi + `art_pipeline` (0.3). Reklamcı 1. sayfada Baran'ın ikizi gibiydi → `dal-d-alternatif.webp` sol paneli kullanıldı. Hatice'nin yüzü Nurten'le neredeyse aynı → **hikâyeye bağlandı: Nurten'in ikiz kardeşi** (kart metni + unvan), hırka kahverengiye boyandı. Defne portresi yetişkin çıktı → **11 yaşındaki çocuk yerine güzel sanatlar öğrencisi** (kart metni + unvan, TR/EN). `pending` bayrakları kaldırıldı; yer tutucu artık kullanılmıyor (yedek olarak duruyor).
