@@ -53,6 +53,36 @@ export function newState(name = 'Sayın Lider', rng = Math.random, recent = []) 
 
 const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
 
+// ── İkinci dönem (K-040) ──
+// Kazanılan seçim sonlarından sonra aynı ülkeyle 48 ay daha. Bayraklar, ilişkiler ve görülen kartlar taşınır.
+export const TERM2_BONUS = 5;
+export const CONTINUE_ENDINGS =['S1', 'S2', 'H1', 'H2', 'H3', 'H8', 'H10', 'K1'];
+export const canStartSecondTerm = (s) => (s.term || 1) === 1 && CONTINUE_ENDINGS.includes(s.ending);
+// Mutlak ay (2. dönemin 1. ayı = 49): Söz Defteri ve takvim etiketleri için
+export const absMonth = (s, m = s.month) => Math.min(m, TOTAL_MONTHS) + ((s.term || 1) - 1) * TOTAL_MONTHS;
+// Döneme özgü bayraklar sıfırlanır (rakip, münazara, kampanya vaadi, büyük kriz sonucu…)
+const TERM_RESET_FLAGS = ['rakip', 'munazara', 'vaat', 'nurtenAday', 'branchWin', 'branchFail', 'secimErtele'];
+export function startSecondTerm(s) {
+  s.prevTerms = [...(s.prevTerms || []), { ending: s.ending, vote: s.vote ?? null }];
+  s.term = 2;
+  s.month = 1;
+  s.act = 0;
+  // Balayı bitti: göstergeler yarı yarıya 50'ye döner
+  for (const k of STAT_KEYS) s.stats[k] = Math.round((s.stats[k] + 50) / 2);
+  s.counters.scandal = Math.max(0, (s.counters.scandal || 0) - 1);
+  s.counters.risk = 0;
+  for (const k of TERM_RESET_FLAGS) delete s.flags[k];
+  s.crisisUsed = {};
+  s.pending = [];
+  s.warnedAt = {};
+  s.log = [];
+  s.polls = [];
+  s.current = null;
+  s.ending = null;
+  delete s.vote;
+  return s;
+}
+
 // Bir kartın (veya uyarı/kriz kartının) tanımını döndür
 export function resolveCard(cur) {
   if (!cur) return null;
@@ -82,6 +112,8 @@ function crisisKey(s) {
 
 function eligible(s, c) {
   if (c.followup) return false;   // sonuç kartları yalnızca sıradan (pending) gelir
+  // Dönem: hikâye kartları varsayılan 1. dönemdir; term alanı olan kartlar yalnızca o dönemde gelir
+  if ((c.kind === 'story' || c.term) && (c.term || 1) !== (s.term || 1)) return false;
   if (s.seen.includes(c.id) && !c.repeat) return false;
   if (c.from && s.month < c.from) return false;
   if (c.to && s.month > c.to) return false;
@@ -108,7 +140,7 @@ function assignBranch(s, rng = Math.random) {
   else if (s.flags.maskotKabul) s.flags.branch = 'D';
   else if (s.flags.profListened) s.flags.branch = 'C';
   else s.flags.branch = rng() < UNPROMPTED_LIGHTS ? 'C' : 'B';
-  (s.flagAt ||= {}).branch = s.month;
+  (s.flagAt ||= {}).branch = absMonth(s);
 }
 
 // Seçim rakibi (Ay 40'ta belirlenir): oyun içi olaylara göre değişir.
@@ -117,7 +149,7 @@ export const RIVALS = ['kasirga', 'isinsan', 'general', 'lama', 'nurten'];
 export const RIVAL_MONTH = 40;
 function assignRival(s, rng = Math.random) {
   if (s.flags.rakip && (s.flags.rakip === 'nurten' || !s.flags.nurtenAday)) return;
-  (s.flagAt ||= {}).rakip = s.month;
+  (s.flagAt ||= {}).rakip = absMonth(s);
   if (s.flags.nurtenAday) { s.flags.rakip = 'nurten'; return; }
   const opts = [];
   if (!s.flags.koalisyon) opts.push(['kasirga', 3]);
@@ -209,7 +241,7 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
   for (const [k, v] of Object.entries(choice.setCounter || {})) s.counters[k] = v;
   Object.assign(s.flags, choice.set || {});
   // Söz Defteri için: her bayrağın son değiştiği ay
-  for (const k of Object.keys(choice.set || {})) (s.flagAt ||= {})[k] = s.month;
+  for (const k of Object.keys(choice.set || {})) (s.flagAt ||= {})[k] = absMonth(s);
   // Son yolu: oyun hemen bitmez; birkaç ay sonra bir sonuç kartı gelir (orada son ya da geri dönüş)
   if (choice.next) (s.pending ||= []).push({ id: choice.next.id, at: s.month + (choice.next.in || 1) });
 
@@ -247,6 +279,15 @@ export function voteShare(s) {
   if (s.flags.munazara === -1) v -= 4;
   if (s.flags.munazara === 'rakam') v += st.hazine >= 50 ? 5 : -5;
   if (s.flags.vaat === 'tatil') v += 2;
+  // 2. dönem: miras projesi, dönem sınırını kaldırmak, veliaht (sizin kadar tanınmıyor; size yakınlığı kadar oy taşır)
+  // Tanınmışlık bonusu, göstergelerin 50'ye dönmesini ve ilk dönem dal bonusunun (branchWin) düşmesini dengeler.
+  // Dönem sınırını kaldırmanın bedeli otoriter eğilim sayacından ve kartın kendi etkilerinden gelir.
+  if (s.term === 2) {
+    v += TERM2_BONUS;
+    if (s.flags.mirasOk === true) v += 4;
+    if (s.flags.mirasOk === false) v -= 4;
+    if (s.flags.veliaht) v += -1 + ((s.rel[s.flags.veliaht] ?? 50) - 50) * 0.1;
+  }
   v -= 2 * s.counters.scandal;
   v -= Math.max(0, s.counters.authority - 1) * 1.5;
   // Kasırga en zayıf noktanızı hedef alır
@@ -264,6 +305,11 @@ export function electionEnding(s) {
   const v = voteShare(s);
   if (s.counters.loop >= 1 && Math.abs(v - 50) < 1.5) return { vote: 50, ending: 'G2' };
   const win = v > 50;
+  // 2. dönem: dönem sınırına uyduysanız veliahtınız yarışır (T3/T4), kaldırdıysanız siz (T1/T2)
+  if (s.term === 2) {
+    if (s.flags.veliaht) return { vote: v, ending: win ? 'T3' : 'T4' };
+    return { vote: v, ending: win ? 'T1' : 'T2' };
+  }
   if (win && s.flags.branchWin) {
     if (s.flags.branch === 'A' && s.flags.llama === 'kept') return { vote: v, ending: 'H1' };
     if (s.flags.branch === 'B') return { vote: v, ending: 'H2' };

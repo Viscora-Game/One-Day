@@ -547,3 +547,6 @@ html[data-text="xlarge"] { font-size: 125%; }
   font-size: .88rem; animation: toastIn .3s ease; }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } }
 .update-toast button { flex: none; background: var(--brass); color: #1a1408; border: 0; border-radius: 5px; padding: 6px 12px; font-weight: 700; }
+
+/* İkinci dönem (K-040): son ekranında devam notu */
+.second-note { font-family: var(--serif); font-style: italic; color: var(--brass); text-align: center; font-size: .92rem; margin-top: 4px; }

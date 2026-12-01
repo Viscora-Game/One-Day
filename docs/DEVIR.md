@@ -18,6 +18,21 @@
 ---
 
 ### 2026-12-02 — Ajan: Claude
+**Görev(ler):** F4-05 İkinci dönem modu (K-040) — v0.8.16
+**Yapılanlar:**
+- **Akış:** Kazanılan seçim sonlarında (S1, S2, H1, H2, H3, H8, H10, K1) son ekranında "İkinci Döneme Başla" (birincil) + "Yeniden Başla". Kayıt silinmez; ana menüye dönülürse başlık ekranında "İkinci Dönem" düğmesi kalır. 2. dönem bitince üçüncü dönem yok.
+- **Motor (`engine.js`):** `startSecondTerm` (bayrak/ilişki/görülen kartlar taşınır; rakip, münazara, vaat, dal sonucu, kriz hakları, yoklamalar, log sıfırlanır; göstergeler `(v+50)/2`, skandal −1, risk 0), `canStartSecondTerm`, `CONTINUE_ENDINGS`, `absMonth`. `eligible`: hikâye kartları varsayılan 1. dönem; `term: 2` kartlar yalnızca 2. dönemde. Oy: 2. dönemde `TERM2_BONUS` +5, miras ±4, veliaht −1 + (güven−50)×0,1. Seçim: veliaht varsa T3/T4, yoksa T1/T2. Söz Defteri ayları artık mutlak (`flagAt`, 2. dönemde 49+).
+- **İçerik (TR/EN):** 27 kart — yemin, ilk dönem hesabı (lama sözüne göre 2 varyant), kabine, yorgunluk, miras (metro/heykel/kütüphane) → ara karar → açılış/kriz, dönem sınırı (Yargıç Peçeli), veliaht (Necla/Nurten/Baran), kampanya ({rakip}), münazara (kendin / veliaht varyantı), veda; ilk dönem bayraklarına bağlı 6 geri dönüş kartı + 4 genel kart. 4 son: T1 Üçüncü Dönem, T2 Bir Dönem Fazla, T3 Emekli Lider, T4 Neredeyse (kategori "İkinci Dönem"; toplam **36 son**). Söz Defteri'ne 6 kayıt (miras, dönem sınırı, veliaht). Perde ekranları 2. döneme özel (II. perde başlığı miras projesi). Takvim Yıl 5–8; son ekranı/karne "2. Dönem" etiketi ve toplam görev süresi (ör. 96 ay). Yardım ve MAGAZA.md 36 son.
+- **Denge (simülasyon, dikkatli bot):** dönem sınırına uyunca veliaht ~%52 kazanır; sınırı kaldırınca ~%21 kazanır (bilerek daha zor). Rastgele botta 2. dönem daha zor; iflas (E6) ~%8.
+- **Testler (25):** 2. dönem simülasyonu (kazananların %80'i devam eder), yanlış dönem kartı gelmez, 4 dönem sonu ve tüm 2. dönem kartları görülür (tam modda), 3. döneme geçiş kapalı. Rakip kartı testi yalnızca 1. dönem kartlarını sayar. `d2-hesap` (lama sözü hiç verilmemiş varyantı) ulaşılamaz olduğu için çıkarıldı.
+- **Tarayıcı (8124):** TR S1 → İkinci Döneme Başla → perde ekranı → Yıl 5 yemin kartı → Yıl 5 Şubat lama kartı → defterde 1. dönem kayıtları (Yıl 1–3); EN veliaht seçimi (aday adı yarışta) → T3 "The Retired Leader", 96 ay; başlık ekranında "İkinci Dönem" düğmesi. Konsol hatası yok. SW `v0.8.16`.
+**Yapılan varsayımlar:** 48 aylık ikinci dönem, veliaht adayları, bonus sayıları ve kart metinleri benim tasarımım (K-040 ayrıntıları "Önerildi").
+**Sıradaki adım:** Kullanıcı onayıyla push; testçi geri bildirimi. Sonra listeden 3 (meydan okumalar).
+**Öneriler:** Karnede "8 yıl" özeti (iki dönemin sonları yan yana); veliaht olarak Sayın Lama (ilişki değeri yok, ayrı formül gerekir).
+
+---
+
+### 2026-12-02 — Ajan: Claude
 **Görev(ler):** Söz Defteri (K-038) + Zor mod (K-039) — v0.8.15 (kullanıcı oynanabilirlik listesinden 1 ve 2'yi seçti)
 **Yapılanlar:**
 - **Söz Defteri:** `data/ledger.js` (yeni) — 47 kayıt, oyun durumundan türetilir: bayraklar + bekleyen son yolu kartları (8 "Yolda" kaydı, her `next` için bir tane; test denetler). Etiketler: YOLDA (amber taramalı), AÇIK DOSYA (pirinç), TUTULDU (yeşil), BOZULDU (bordo); solda konuşmacının portresi, sağ üstte ay. Sıralama: yolda olanlar üstte, sonra en yeni karar. `engine.js`: `state.flagAt` (bayrağın değiştiği ay; büyük kriz dalı ve rakip atamasında da). Eski kayıtlarda ay boş kalır, sorun değil. Menüde "Söz Defteri" düğmesi; Kabine Dosyası'ndaki "Verilen sözler" listesi kaldırıldı, yerine deftere düğme. Bir karar yeni kayıt açınca kartın altında küçük "📒 Söz Defteri'ne işlendi" notu (sonuç metni olmayan kararda da Devam düğmesiyle gösterilir). EN: `en.js LEDGER`, `ui.js ledger*`. Yardım metni deftere değiniyor.

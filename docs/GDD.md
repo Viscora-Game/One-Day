@@ -77,6 +77,13 @@ Nadir koşullarla açılır (ör. ülkeyi yanlışlıkla danışmanın kedisine 
 Darbe, ölüm, devrilme **ekran dışında, grafik olmayan, mizahi/ironik** anlatılır; kan, yaralanma görseli, gerçekçi silah detayı yok. Gerçek tarihî darbe/suikastlere gönderme yok.
 Ör. *"Generaller tanklarla saraya geldi ama park yeri bulamadılar. Yine de devrildin."*
 
+### 7.7 İkinci dönem (K-040)
+Kazanılan seçim sonlarından (S1, S2, H1, H2, H3, H8, H10, K1) sonra son ekranında **İkinci Döneme Başla** / **Yeniden Başla** seçeneği çıkar (oyuncu ana menüye dönerse başlık ekranında "İkinci Dönem" düğmesi kalır).
+- **Taşınanlar:** bayraklar (Söz Defteri dahil), ilişkiler, görülen kartlar (tekrar yok), otoriter eğilim. **Sıfırlananlar:** rakip, münazara, kampanya vaadi, dal sonucu, kriz kurtuluş hakları, yoklamalar, karar kaydı; göstergeler yarı yarıya 50'ye döner, skandal −1, güvenlik endişesi 0.
+- **Yapı:** 48 ay, takvim Yıl 5–8. I. Perde "Balayı Bitti" · II. Perde "Miras Meselesi" (Ay 12'de metro / lama heykeli / form kütüphanesi; Ay 20 ara karar; Ay 28 açılış ya da kriz → oy ±4) · III. Perde "Son Düzlük" (Ay 30 **dönem sınırı**: uyarsanız Ay 36'da veliaht seçersiniz ve seçimde o yarışır; "yazım hatası" düzeltilirse siz yarışırsınız). Ay 40 kampanya, Ay 44 münazara, Ay 47 veda. İlk dönem bayraklarına bağlı 6 geri dönüş kartı + 4 genel kart. 1. dönemin hikâye kartları 2. dönemde gelmez (kartta `term` alanı).
+- **Sonlar (yeni kategori "İkinci Dönem"):** T1 Üçüncü Dönem (sınır kaldırıldı + kazandı), T2 Bir Dönem Fazla (sınır kaldırıldı + kaybetti), T3 Emekli Lider (veliaht kazandı), T4 Neredeyse (veliaht kaybetti). Erken sonlar ve G2 ikinci dönemde de mümkün. Üçüncü dönem yok.
+- **Oy:** 2. dönemde +5 tanınmışlık bonusu (göstergelerin 50'ye dönmesini dengeler); veliaht −1 + (ona güven − 50) × 0,1.
+
 ## 8. Ülke İstatistikleri
 AÇIK — F2-03'te tanımlanacak. *(öneri)* Halk memnuniyeti · Hazine · Düzen/istikrar · Uluslararası itibar · (opsiyonel) Medya. İstatistik uçlarına ulaşmak anında oyun sonu değil, önce **kriz zinciri** başlatır (kendi sistemimiz; mevcut oyunların birebir kopyası değil).
 

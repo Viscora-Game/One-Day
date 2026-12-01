@@ -2,6 +2,7 @@
 import {
   newState, drawNext, applyChoice, resolveCard, visibleChoices, pollShare,
   electionEnding, blameDecisions, rivalOf, scaledFx, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
+  canStartSecondTerm, startSecondTerm, absMonth,
 } from './engine.js';
 import { save } from './save.js';
 import { ENDING_ORDER } from '../data/endings.js';
@@ -29,9 +30,12 @@ document.addEventListener('error', (e) => {
   if (img.tagName === 'IMG' && !img.dataset.fallback) { img.dataset.fallback = '1'; img.src = PLACEHOLDER; }
 }, true);
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
-const fill = (text) => String(text)
-  .replaceAll('{lider}', state ? state.name : t('defaultName'))
-  .replaceAll('{rakip}', state ? character(rivalOf(state)).name : '');
+// s: oyun durumu (son ekranından sonra state boşalır; karne/galeri için verilebilir)
+const fill = (text, s = state) => String(text)
+  .replaceAll('{lider}', s ? s.name : t('defaultName'))
+  .replaceAll('{rakip}', s ? character(rivalOf(s)).name : t('rivalGeneric'))
+  .replaceAll('{veliaht}', s?.flags.veliaht ? character(s.flags.veliaht).name : t('heirGeneric'))
+  .replaceAll('{miras}', t('mirasNames')[s?.flags.miras] || '');
 const on = (sel, fn, root = app) => root.querySelector(sel)?.addEventListener('click', (e) => { sfx.tap(); fn(e); });
 
 const ICONS = {
@@ -42,9 +46,10 @@ const ICONS = {
 };
 const icon = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 
-function monthLabel(m) {
-  const mm = Math.min(m, TOTAL_MONTHS);
-  return t('monthLabel', { y: Math.ceil(mm / 12), m: t('months')[(mm - 1) % 12] });
+// Dönem içi ay → takvim etiketi (2. dönemde yıllar 5–8). Mutlak ay için term = 1 verilir.
+const absLabel = (abs) => t('monthLabel', { y: Math.ceil(abs / 12), m: t('months')[(abs - 1) % 12] });
+function monthLabel(m, term = state?.term || 1) {
+  return absLabel(Math.min(m, TOTAL_MONTHS) + (term - 1) * TOTAL_MONTHS);
 }
 const actOf = (m) => (m <= 12 ? 1 : m <= 36 ? 2 : 3);
 
@@ -71,6 +76,7 @@ async function showTitle() {
   const run = save.loadRun();
   const found = Object.keys(save.loadEndings()).length;
   const canContinue = run && !run.ending;
+  const canSecond = run && run.ending && canStartSecondTerm(run);
   await paint(`
     <section class="screen title-screen">
       <div class="title-art" style="background-image:url(./assets/art/title.webp)"></div>
@@ -86,8 +92,9 @@ async function showTitle() {
         <h1>${t('gameTitle')}</h1>
         <p class="tagline">${t('tagline')}</p>
         <div class="menu">
-          ${canContinue ? `<button class="btn primary" data-act="continue">${t('continue')} <small>${monthLabel(run.month)}</small></button>` : ''}
-          <button class="btn ${canContinue ? '' : 'primary'}" data-act="new">${t('newGame')}</button>
+          ${canContinue ? `<button class="btn primary" data-act="continue">${t('continue')} <small>${monthLabel(run.month, run.term || 1)}</small></button>` : ''}
+          ${canSecond ? `<button class="btn primary" data-act="second">${t('secondTermShort')} <small>${esc(run.name)}</small></button>` : ''}
+          <button class="btn ${canContinue || canSecond ? '' : 'primary'}" data-act="new">${t('newGame')}</button>
           <button class="btn" data-act="gallery">${t('gallery')} <small>${found}/${ENDING_ORDER.length}</small></button>
           <button class="btn ghost" data-act="help">${t('help')}</button>
         </div>
@@ -96,6 +103,7 @@ async function showTitle() {
     </section>`);
   app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { sfx.tap(); changeLang(b.dataset.lang); showTitle(); }));
   on('[data-act="continue"]', () => { state = migrate(run); nextTurn(); });
+  on('[data-act="second"]', () => beginSecondTerm(run));
   on('[data-act="new"]', showIntro);
   on('[data-act="gallery"]', () => showGallery(showTitle));
   on('[data-act="help"]', () => showHelp(showTitle));
@@ -115,6 +123,16 @@ function migrate(s) {
   s.act ??= actOf(s.month);
   s.polls ??= [];
   return s;
+}
+// 2. dönemde yıl numaraları 4 kayar (yoklama "5. yıl sonu" vb.)
+const yearOffset = (s = state) => ((s?.term || 1) - 1) * (TOTAL_MONTHS / 12);
+
+// Kazanılmış 1. dönemden ikinci döneme geçiş (K-040)
+function beginSecondTerm(run) {
+  state = startSecondTerm(migrate(run));
+  lastMonthShown = null;
+  persist();
+  nextTurn();
 }
 
 // ───────── AYARLAR ─────────
@@ -215,15 +233,17 @@ async function showIntro() {
 
 // ───────── PERDE GEÇİŞİ ─────────
 async function showAct(n) {
-  const a = t('acts')[n];
-  const b = state.flags.branch;
-  const title = n === 2 && b ? t('branches')[b] : a.t;
-  const sub = n === 2 && b ? t('branchSub')[b] : a.s;
+  const second = state.term === 2;
+  const a = t(second ? 'acts2' : 'acts')[n];
+  const b = second ? null : state.flags.branch;
+  const mi = second && n === 2 ? state.flags.miras : null;
+  const title = n === 2 && b ? t('branches')[b] : mi ? t('mirasNames')[mi] : a.t;
+  const sub = n === 2 && b ? t('branchSub')[b] : mi ? t('mirasSub')[mi] : a.s;
   await paint(`
     <section class="screen act-screen" data-act-n="${n}">
       <p class="act-num">${a.n}</p>
       <h2 class="act-title">${title}</h2>
-      ${n === 2 && b ? `<p class="kicker">${a.t}</p>` : ''}
+      ${n === 2 && (b || mi) ? `<p class="kicker">${a.t}</p>` : ''}
       <p class="act-sub">${sub}</p>
       <button class="btn primary" data-act="cont">${t('cont')}</button>
     </section>`);
@@ -528,7 +548,7 @@ function showLedger() {
   const text = (e) => fill(ledgerText(e)
     .replaceAll('{who}', character(e.who).name)
     .replaceAll('{b}', t('branches')[state.flags.branch] || ''));
-  const when = (e) => (e.tag === 'path' ? t('ledgerWaiting') : e.m ? monthLabel(e.m) : '');
+  const when = (e) => (e.tag === 'path' ? t('ledgerWaiting') : e.m ? absLabel(e.m) : '');
   const { overlay, close } = sheet(`
       <h3>${t('ledger')}</h3>
       <p class="muted ledger-sub">${t('ledgerSub')}</p>
@@ -560,11 +580,11 @@ async function showPoll(m) {
   const comment = esc(fill(pollText(line)));
   await paint(`
     <section class="screen paper poll">
-      <p class="kicker">${t('yearEnd', { y: m / 12 })}</p>
+      <p class="kicker">${t('yearEnd', { y: m / 12 + yearOffset() })}</p>
       <h2>${t('pollTitle')}</h2>
       <div class="gauge"><div class="gauge-fill" style="--p:${p}"></div><span class="gauge-num">%${p.toFixed(0)}</span></div>
       <p class="muted">${t('pollQ')}</p>
-      ${prev.length ? `<div class="poll-hist"><span class="muted">${t('pollPrev')}:</span>${prev.map(x => `<b>${t('yearEnd', { y: x.m / 12 })}: %${x.p.toFixed(0)}</b>`).join('')}</div>` : ''}
+      ${prev.length ? `<div class="poll-hist"><span class="muted">${t('pollPrev')}:</span>${prev.map(x => `<b>${t('yearEnd', { y: x.m / 12 + yearOffset() })}: %${x.p.toFixed(0)}</b>`).join('')}</div>` : ''}
       <div class="quote"><img src="${portrait(line.who)}" alt=""><p>${comment}<br><small>— ${esc(character(line.who).name)}</small></p></div>
       <button class="btn primary" data-act="cont">${t('continueDuty')}</button>
     </section>`);
@@ -586,7 +606,7 @@ async function showElection() {
       <h2>${t('electionTitle')}</h2>
       <div class="tv"><img id="tv-img" src="${portrait('spiker')}" alt=""><p id="tv-line"></p></div>
       <div class="race">
-        <div class="cand"><span>${esc(state.name)}</span><div class="bar big"><i id="v-you" style="width:0%"></i></div><b id="n-you">%0</b></div>
+        <div class="cand"><span>${esc(state.flags.veliaht ? character(state.flags.veliaht).name : state.name)}</span><div class="bar big"><i id="v-you" style="width:0%"></i></div><b id="n-you">%0</b></div>
         <div class="cand"><span>${esc(character(rival).name)}</span><div class="bar big rival"><i id="v-rival" style="width:0%"></i></div><b id="n-rival">%0</b></div>
       </div>
       <p class="muted" id="opened">${t('opened', { p: 0 })}</p>
@@ -640,27 +660,31 @@ async function showEnding() {
   const blame = blameDecisions(state, e.stat);
   const found = Object.keys(save.loadEndings()).length;
   const s = state;
+  const canSecond = canStartSecondTerm(s);
   save.pushRecent(s.seen);
-  save.clearRun();
+  // İkinci döneme geçilebiliyorsa kayıt silinmez: oyuncu ana menüden de devam edebilir
+  if (canSecond) save.saveRun(s); else save.clearRun();
   await paint(`
     <section class="screen paper ending">
-      <p class="kicker">${t('endingOf', { c: t('categories')[e.cat] })}${isNew ? ` · <span class="new">${t('newBadge')}</span>` : ''}</p>
+      <p class="kicker">${s.term === 2 && e.cat !== 'donem' ? t('termTag') + ' · ' : ''}${t('endingOf', { c: t('categories')[e.cat] })}${isNew ? ` · <span class="new">${t('newBadge')}</span>` : ''}</p>
       <div class="ending-art">
         <img src="${portrait(e.img)}" alt="">
         <span class="stamp">${esc(e.stamp)}</span>
       </div>
       <h2>${esc(e.title)}</h2>
-      ${s.vote ? `<p class="muted">${t('yourVote', { v: s.vote.toFixed(1) })}</p>` : ''}
+      ${s.vote ? `<p class="muted">${s.flags.veliaht ? t('yourHeir', { h: esc(character(s.flags.veliaht).name) }) + ' · %' + s.vote.toFixed(1) : t('yourVote', { v: s.vote.toFixed(1) })}</p>` : ''}
       <p class="ending-text">${esc(fill(e.text))}</p>
       ${blame.length ? `
         <div class="blame">
           <h4>${e.cat === 'erken' ? t('blameEarly') : t('blameOther')}</h4>
-          <ol>${blame.map(b => `<li><span>${monthLabel(b.m)} · ${esc(character(b.who).name)}</span>"${esc(fill(logLabel(b)))}"</li>`).join('')}</ol>
+          <ol>${blame.map(b => `<li><span>${monthLabel(b.m, s.term || 1)} · ${esc(character(b.who).name)}</span>"${esc(fill(logLabel(b), s))}"</li>`).join('')}</ol>
         </div>` : ''}
-      <p class="muted">${t('foundServed', { f: found, t: ENDING_ORDER.length, m: Math.min(s.month, TOTAL_MONTHS) })}</p>
+      <p class="muted">${t('foundServed', { f: found, t: ENDING_ORDER.length, m: absMonth(s) })}</p>
+      ${canSecond ? `<p class="second-note">${t('secondTermNote')}</p>` : ''}
       <div class="menu">
+        ${canSecond ? `<button class="btn primary" data-act="second">${t('secondTerm')}</button>` : ''}
         <button class="btn report-btn" data-act="report">${t('report.button')}</button>
-        <button class="btn primary" data-act="new">${t('restart')}</button>
+        <button class="btn ${canSecond ? '' : 'primary'}" data-act="new">${t('restart')}</button>
         <button class="btn" data-act="gallery">${t('gallery')}</button>
         <button class="btn ghost" data-act="title">${t('mainMenu')}</button>
       </div>
@@ -668,6 +692,7 @@ async function showEnding() {
   if (e.cat === 'erken') sfx.lose(); else sfx.chime();
   playEndingEffect(id, e.cat, app.querySelector('.ending'));
   on('[data-act="report"]', () => showReport(s, e, found));
+  on('[data-act="second"]', () => beginSecondTerm(s));
   on('[data-act="new"]', () => { state = null; showIntro(); });
   on('[data-act="gallery"]', () => showGallery(showTitle));
   on('[data-act="title"]', showTitle);
@@ -684,21 +709,21 @@ function reportData(s, e, found) {
     || [...entries].reverse().find(x => kindOf(x) === 'absurd')
     || [...entries].reverse().find(x => x.key) || entries[entries.length - 1];
   const polls = (s.polls || []).map(p => p.p);
-  const pollLabels = (s.polls || []).map(p => t('report.yearShort', { y: p.m / 12 }));
+  const pollLabels = (s.polls || []).map(p => t('report.yearShort', { y: p.m / 12 + yearOffset(s) }));
   if (s.vote != null) { polls.push(s.vote); pollLabels.push(t('report.election')); }
-  const months = Math.min(s.month, TOTAL_MONTHS);
+  const months = absMonth(s);
   return {
     L: { ...t('report'), served: t('report.served', { m: months }) },
     leader: s.name, months,
     endingTitle: e.title, endingStamp: e.stamp,
-    category: t('endingOf', { c: t('categories')[e.cat] }),
+    category: (s.term === 2 && e.cat !== 'donem' ? t('termTag') + ' · ' : '') + t('endingOf', { c: t('categories')[e.cat] }),
     vote: s.vote ?? null,
     rivalName: s.vote != null ? character(rivalOf(s)).name : null,
     found, total: ENDING_ORDER.length,
     portrait: portrait(e.img),
     stats: STAT_KEYS.map(k => ({ label: stat(k).name, value: s.stats[k] })),
     polls, pollLabels,
-    quote: pick ? { who: character(pick.who).name, when: monthLabel(pick.m), text: fill(logLabel(pick)).replace(/^"|"$/g, '') } : null,
+    quote: pick ? { who: character(pick.who).name, when: monthLabel(pick.m, s.term || 1), text: fill(logLabel(pick), s).replace(/^"|"$/g, '') } : null,
     url: GAME_URL,
   };
 }

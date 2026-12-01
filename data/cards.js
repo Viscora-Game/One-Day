@@ -668,6 +668,184 @@ export const CARDS = [
       { t: 'Ulusal yüzme kursu aç', fx: { hazine: -4, halk: 4 } },
       { t: 'Gemilere can simidi dağıt', fx: { hazine: -1, itibar: -2 }, res: 'Donanma artık denize can simidiyle iniyor. Uzaktan bakınca bir havuz partisine benziyor.' },
     ] },
+  // ───────────── İKİNCİ DÖNEM (K-040) ─────────────
+  // term: 2 → yalnızca ikinci dönemde gelir. Ay numaraları dönemin içindedir (1–48).
+  // Perde I: Balayı bitti · Perde II: Miras Meselesi (Ay 12'de proje seçilir) · Perde III: Son Düzlük (Ay 30 dönem sınırı)
+  { id: 'd2-yemin', kind: 'story', term: 2, at: 1, who: 'necla',
+    text: 'İkinci yemin töreni {lider}. Bu kez kürsü çelikten, mikrofon kapalı, bando yalnızca kendi marşımızı biliyor. Lama da kordonun dışında. Yine de bir konuşma yapmanız lazım.',
+    choices: [
+      { t: '"Bu dönem daha iyisini yapacağız."', fx: { halk: 5, duzen: -1 }, res: 'Halk alkışladı. Necla Hanım "daha iyisi" kelimesini hemen bir forma dönüştürdü: Form D-2.' },
+      { t: '"İlk dönem provaydı."', fx: { halk: 2, itibar: -2 }, rel: { kasirga: -5 }, res: 'Kasırga bu cümleyi bir pankarta yazdırdı. Altına da ekledi: "Prova için dört yıl çok değil mi?"' },
+      { t: '"Kısa keseceğim."', fx: { duzen: 4, halk: -1 }, rel: { necla: 5 }, res: 'Konuşma 11 saniye sürdü. Ülke tarihinin en sevilen konuşması oldu.' },
+    ] },
+  // Ay 2: ilk dönemin hesabı (lama sözüne göre üç varyanttan biri)
+  { id: 'd2-hesap-lama', kind: 'story', term: 2, at: 2, group: 'd2-hesap', when: s => s.flags.llama === 'kept' || s.flags.llama === 'late', who: 'nurten',
+    text: 'Evladım, lamalar çoğaldı. Dört yılda 3 milyondan 9 milyona. Pazarda yürüyecek yer kalmadı. Bir de sıraya girmeyi öğrendiler; en önde onlar.',
+    choices: [
+      { t: 'Lama nüfus planlaması başlat', fx: { duzen: 5, halk: -3 }, res: 'Lamalara aile planlaması broşürü dağıtıldı. Broşürleri yediler.' },
+      { t: 'Lama yünüyle kış seferberliği', fx: { hazine: 6, duzen: -3 }, res: 'Bütün ülke aynı desenli kazağı giydi. Yabancı turistler hepimizi aynı kişi sanıyor.' },
+    ] },
+  { id: 'd2-hesap-soz', kind: 'story', term: 2, at: 2, group: 'd2-hesap', when: s => s.flags.llama === 'broken' || s.flags.llama === 'sticker', who: 'nurten',
+    text: 'İkinci dönemin hayırlı olsun evladım. Ama pazarda hâlâ soruyorlar: "Hani lama?" Çocuklar artık lama resmi çizip kapına bırakıyor.',
+    choices: [
+      { t: 'Sonunda lamaları getir', fx: { hazine: -10, halk: 8 }, rel: { nurten: 10 }, set: { llama: 'late' }, key: true, res: 'Lamalar dört yıl gecikmeyle geldi. Nurten Teyze "Geç olsun, güç olmasın" dedi. Lama da hak verir gibi baktı.' },
+      { t: 'Çizimleri sergile', fx: { halk: 3, itibar: 1 }, res: '"Lama Bekleyen Çocuklar" sergisi açıldı. Eleştirmenler "acı ama dürüst" dedi.' },
+    ] },
+  { id: 'd2-kabine', kind: 'story', term: 2, at: 4, who: 'necla',
+    text: 'Kabine yorgun {lider}. Baran Bey grafikleri ters asıyor, General törenlerde ayakta uyukluyor. İkinci dönemde birini değiştirmek âdettendir.',
+    choices: [
+      { t: 'Baran\'ı "Gelecek Bakanı" yap', fx: { hazine: -3, itibar: 3 }, rel: { baran: -10 }, res: 'Baran Bey artık yalnızca 2090 yılının bütçesinden sorumlu. Çok mutlu; o yıla kimse itiraz edemiyor.' },
+      { t: 'General\'e emeklilik töreni öner', fx: { duzen: -4, halk: 3 }, rel: { general: -15 }, res: 'General emekliliği reddetti ama töreni kabul etti. Tören üç gün sürdü.' },
+      { t: 'Kimseye dokunma', fx: { duzen: 3 }, rel: { necla: -5 }, res: 'Necla Hanım "Değişiklik Yoktur" formunu doldurdu. Form da değişmedi.' },
+    ] },
+  { id: 'd2-yorgun', kind: 'story', term: 2, at: 8, who: 'necla',
+    text: 'İkinci dönem yorgunluğu başladı {lider}. Aynı toplantılar, aynı formlar, aynı lama. Saray doktoru bir hafta tatil öneriyor.',
+    choices: [
+      { t: 'Tatile çık', fx: { halk: 2, duzen: -3, hazine: -2 }, res: 'Tatilde de durmadınız: otel resepsiyonundaki kuyruğu düzene soktunuz. Otel size madalya verdi.' },
+      { t: 'Tatil yok, devam', fx: { duzen: 4, halk: -2 }, rel: { necla: 5 }, res: 'Dördüncü kahvede masaya bir form yapıştırdınız. Necla Hanım gurur duydu.' },
+      { t: 'Kabineyi tatile gönder', fx: { hazine: -5, halk: 2 }, res: 'Ülke bir hafta bakansız kaldı. Hiçbir şey değişmedi; bu en çok bakanları üzdü.' },
+    ] },
+  // Ay 12: miras projesi → Ay 20 ara karar (mirasYol) → Ay 28 açılış ya da kriz (mirasOk)
+  { id: 'd2-miras', kind: 'story', term: 2, at: 12, who: 'baran',
+    text: 'İkinci dönem liderleri arkalarında bir eser bırakır {lider}: bir miras! Üç projem var. Üçü de pahalı, üçü de muhteşem.',
+    choices: [
+      { t: 'Başkente metro: tek durak, iki yön', fx: { hazine: -8, halk: 3 }, set: { miras: 'metro' }, key: true },
+      { t: 'Dünyanın en büyük lama heykeli', fx: { hazine: -6, itibar: 3 }, set: { miras: 'heykel' }, key: true },
+      { t: 'Ulusal Form Kütüphanesi', fx: { hazine: -4, duzen: 3 }, rel: { necla: 15 }, set: { miras: 'kutuphane' }, key: true },
+    ] },
+  { id: 'd2-metro', kind: 'story', term: 2, at: 20, when: s => s.flags.miras === 'metro', who: 'baran',
+    text: 'Metro kazısında sorun var {lider}: kazıcılar eski çukura denk geldi. Meğer çukur, 40 yıl önce yarım kalmış bir metroymuş. Şimdi iki metromuz var; ikisi de yarım.',
+    choices: [
+      { t: 'İkisini birleştir', fx: { hazine: -8 }, set: { mirasYol: 'iyi' }, key: true, res: 'İki yarım metro bir tam metro etti. Matematikçiler itiraz etti; yolcular etmedi.' },
+      { t: 'Çukuru kapat, hızlı bitir', fx: { hazine: 3 }, set: { mirasYol: 'kotu' }, key: true, res: 'Çukur kapatıldı. Metro hattı şimdi çukurun etrafından dolanıyor; tek durak arası 40 dakika.' },
+    ] },
+  { id: 'd2-heykel', kind: 'story', term: 2, at: 20, when: s => s.flags.miras === 'heykel', who: 'lama',
+    text: 'Heykelin yüzü benim değil. Heykeltıraş sizin yüzünüzü yapmış; bana yalnızca kulaklar kalmış. Bu kabul edilemez.',
+    choices: [
+      { t: 'Yüzü lamaya çevir', fx: { hazine: -5, itibar: 2 }, set: { mirasYol: 'iyi' }, key: true, res: 'Heykel artık tam bir lama. Gözleri biraz size benziyor ama kimse söylemiyor.' },
+      { t: 'Yüz benim kalsın', fx: { halk: -4 }, add: { authority: 1 }, set: { mirasYol: 'kotu' }, key: true, res: 'Dünyanın en büyük lama heykelinin yüzü sizsiniz. Turistler fotoğraf çekiyor; gülerek.' },
+    ] },
+  { id: 'd2-kutuphane', kind: 'story', term: 2, at: 20, when: s => s.flags.miras === 'kutuphane', who: 'necla',
+    text: 'Kütüphane doldu {lider}: 40 milyon form, 3 milyon dilekçe ve tek bir okur. O da Pamuk. Halk "İçeri girmek için hangi formu doldurmalıyım?" diye soruyor.',
+    choices: [
+      { t: 'Kapıları aç, form isteme', fx: { duzen: -3, halk: 5 }, rel: { necla: -10 }, set: { mirasYol: 'iyi' }, key: true, res: 'Halk akın etti. En çok okunan eser: "1987 Kırtasiye Talep Formu, Ek-3". Kimse nedenini bilmiyor.' },
+      { t: 'Giriş formu zorunlu olsun', fx: { duzen: 4, halk: -5 }, rel: { necla: 10 }, set: { mirasYol: 'kotu' }, key: true, res: 'Giriş formu 14 sayfa. Formu dolduranlar kütüphaneye değil, form arşivine kaydedildi.' },
+    ] },
+  { id: 'd2-acilis', kind: 'story', term: 2, at: 28, when: s => s.flags.mirasYol === 'iyi', who: 'baran',
+    text: 'Açılış günü {lider}! {miras} hazır. Kurdele, makas, bando, hepsi yerinde. Kurdeleyi kim kesecek?',
+    choices: [
+      { t: 'Kurdeleyi bir çocuk kessin', fx: { halk: 6 }, set: { mirasOk: true }, key: true, res: 'Kurdeleyi mahalleden Defne kesti, makası da geri vermedi. Eser halkın oldu. Siz fotoğrafın kenarında gülümsüyorsunuz.' },
+      { t: 'Kendim keserim, adım verilsin', fx: { halk: -2, itibar: 2 }, add: { authority: 1 }, set: { mirasOk: true }, key: true, res: 'Eserin adı artık sizin adınız. Halk yine de ona eski adıyla sesleniyor.' },
+    ] },
+  { id: 'd2-miras-kriz', kind: 'story', term: 2, at: 28, when: s => s.flags.mirasYol === 'kotu', who: 'yildiz',
+    text: '{miras} için son rapor elimde {lider}. Bütçe üçe katlandı, takvim dörde. Halk projeye "Bitmeyen Senfoni" diyor. Yayımlamadan önce bir yorumunuz var mı?',
+    choices: [
+      { t: 'Durdur, parayı halka geri ver', fx: { hazine: 8, halk: 2 }, set: { mirasOk: false }, key: true, res: 'Proje durdu. Yarım kalan eser bir yürüyüş parkına dönüştü; halk orada yarım kalan işlerini konuşuyor.' },
+      { t: 'Ne pahasına olursa olsun bitir', fx: { hazine: -16, halk: -3 }, add: { scandal: 1 }, set: { mirasOk: true }, key: true, res: 'Eser bitti. Fatura da. Yıldız Mikrofon\'un dosyasına bir sayfa daha eklendi.' },
+    ] },
+  // Ay 30: dönem sınırı — uyarsanız Ay 36'da veliaht seçersiniz ve seçimde o yarışır
+  { id: 'd2-anayasa', kind: 'story', term: 2, at: 30, who: 'baykus',
+    text: 'Anayasa açık {lider}: bir lider en fazla iki dönem görev yapar. Bazı danışmanlarınız bu maddenin "yazım hatası" olduğunu söylüyor. Mahkeme olarak merak ediyoruz: siz ne diyorsunuz?',
+    choices: [
+      { t: 'Kurala uyacağım, veliaht seçerim', fx: { itibar: 5, duzen: 2 }, rel: { general: -5 }, set: { ucuncu: false }, key: true, res: 'Yargıç Peçeli başını 270 derece çevirdi. Baykuşlarda bu, derin saygı demek.' },
+      { t: '"Yazım hatası" düzeltilsin', fx: { itibar: -6, halk: -3 }, rel: { general: 10 }, add: { authority: 1 }, set: { ucuncu: true }, key: true, res: 'Madde düzeltildi: "iki" kelimesinin üstüne "iki ve fazlası" yazıldı. Yargıç Peçeli bir şey demedi; yalnızca not aldı.' },
+    ] },
+  { id: 'd2-veliaht', kind: 'story', term: 2, at: 36, when: s => s.flags.ucuncu === false, who: 'necla',
+    text: 'Veliahtınızı açıklama zamanı {lider}. Seçimde sizin yerinize o yarışacak. Aday listesi hazır. Pamuk listeden çıkarıldı; itiraz etti.',
+    choices: [
+      { t: 'Necla Hanım', rel: { necla: 10 }, fx: { duzen: 3 }, set: { veliaht: 'necla' }, key: true, res: 'Necla Hanım adaylığı kabul etti. Önce bir başvuru formu doldurdu, sonra onu kendisi onayladı.' },
+      { t: 'Nurten Teyze', rel: { nurten: 10 }, fx: { halk: 3 }, set: { veliaht: 'nurten' }, key: true, res: 'Nurten Teyze tezgâhını kampanya otobüsüne taşıdı. Otobüs domates kokuyor.' },
+      { t: 'Baran Bey', rel: { baran: 10 }, fx: { hazine: 3 }, set: { veliaht: 'baran' }, key: true, res: 'Baran Bey ilk kampanya grafiğini çizdi. Bu sefer düz tuttu.' },
+    ] },
+  { id: 'd2-kampanya', kind: 'story', term: 2, at: 40, who: 'spiker',
+    text: 'Son dakika! {rakip} seçim kampanyasını başlattı. Slogan: "Bir dönem az, iki dönem çok, üçüncüsü yok!" Kampanya otobüsü şu an sarayın önünden geçiyor.',
+    choices: [
+      { t: 'Otobüse el salla', fx: { halk: 4 }, res: 'Otobüsten de el sallandı. Bir an herkes aynı taraftaydı.' },
+      { t: 'Otobüsü "yol çalışması" ile durdur', fx: { duzen: 5, halk: -8 }, add: { authority: 1, scandal: 1 }, key: true },
+      { t: 'Kendi otobüsünü çıkar', fx: { hazine: -6, halk: 2 }, res: 'İki otobüs aynı kavşakta karşılaştı. Bu sefer biri geri verdi: sizinki.' },
+    ] },
+  { id: 'd2-munazara', kind: 'story', term: 2, at: 44, when: s => !s.flags.veliaht, who: 'spiker',
+    text: 'Canlı münazara! {rakip}: "Sekiz yıldır aynı yüz, aynı söz! Bu ülke sizden sıkıldı." Stüdyo nefesini tuttu. Cevabınız?',
+    choices: [
+      { t: '"Sıkıldıysanız lama izleyin!"', fx: { halk: 5 }, set: { munazara: 1 } },
+      { t: 'Sekiz yılın rakamlarını oku', set: { munazara: 'rakam' }, key: true },
+      { t: 'Masayı terk et', fx: { halk: -6 }, set: { munazara: -1 } },
+    ] },
+  { id: 'd2-munazara-veliaht', kind: 'story', term: 2, at: 44, when: s => !!s.flags.veliaht, who: 'spiker',
+    text: 'Canlı münazara: {veliaht} ile {rakip} karşı karşıya. {rakip}: "Bu aday yalnızca bir gölge! Asıl lider hâlâ perdenin arkasında!" Kulaklık sizde. Ne fısıldayacaksınız?',
+    choices: [
+      { t: '"Gölge serinletir de!"', fx: { halk: 5 }, set: { munazara: 1 } },
+      { t: '"Rakamları oku."', set: { munazara: 'rakam' }, key: true },
+      { t: 'Hiçbir şey fısıldama', fx: { halk: -6 }, set: { munazara: -1 }, res: 'Adayınız on saniye boyunca kameraya baktı, sonra hapşırdı. Münazaradan akılda kalan tek şey o oldu.' },
+    ] },
+  { id: 'd2-veda', kind: 'story', term: 2, at: 47, who: 'nurten',
+    text: 'Yarın sandık var evladım. Sekiz yıl oldu; pazardaki çocuklar lider deyince yalnızca seni biliyor. Halka son bir söz söyle, ben yayarım.',
+    choices: [
+      { t: '"Teşekkürler. Her şey için."', fx: { halk: 5 }, rel: { nurten: 10 } },
+      { t: '"Lamalar sizi seviyor."', fx: { halk: 3 } },
+    ] },
+  // İkinci dönem rutin kartları: ilk dönemin kararları geri döner
+  { id: 'd2c-zip', kind: 'routine', term: 2, weight: 3, when: s => s.flags.uzayliDost === true, who: 'uzayli',
+    text: 'Kuzenlerim tatile gelmek istiyor {lider}. Yalnızca 400 kişiyiz. Park yerine sığarız.',
+    choices: [
+      { t: 'Gelsinler', fx: { itibar: 5, hazine: -5, duzen: -3 }, res: 'Turizm rekoru kırıldı. Otellerin yarısı tavana kadar dolu; tavanda kalanlar şikâyetçi değil.' },
+      { t: 'Önce vize formu', fx: { duzen: 3, itibar: -2 }, rel: { necla: 5 }, res: 'Uzaylılar formu doldurdu. Dördüncü yüz kişiden sonra Necla Hanım el yazılarının aynı olduğunu fark etti.' },
+    ] },
+  { id: 'd2c-peynir', kind: 'routine', term: 2, weight: 3, when: s => s.flags.peynirAnlasma === true, who: 'elci',
+    text: 'Ortak peynir festivalimiz dördüncü yılında. Bu yıl ev sahibi siz misiniz, biz mi? Yine tartışıyoruz; tartışma da festivalin bir parçası oldu.',
+    choices: [
+      { t: 'Siz olun, biz gelelim', fx: { itibar: 4, hazine: 2 } },
+      { t: 'Bu yıl biz', fx: { halk: 4, hazine: -4 } },
+    ] },
+  { id: 'd2c-maskot', kind: 'routine', term: 2, weight: 3, when: s => s.flags.maskotResmi === true, who: 'maskot',
+    text: 'Kostümüm eskidi {lider}. Yenisini halk mı seçsin, ben mi?',
+    choices: [
+      { t: 'Halk seçsin', fx: { halk: 5, duzen: -2 }, res: 'Halk oylamasının sonucu: yine patates. Ama bu sefer şapkalı.' },
+      { t: 'Sen seç', fx: { itibar: 2 }, res: 'Bilmiyorum Bey yeni kostümünü seçemedi. Adına yakışır şekilde.' },
+    ] },
+  { id: 'd2c-robot', kind: 'routine', term: 2, weight: 3, when: s => s.flags.robotBakan === true, who: 'isinsan',
+    text: 'Robot Bakan\'ın garantisi bitti {lider}. Uzatılmış garanti paketim var: yalnızca dört yıllık bir hazine bütçesi.',
+    choices: [
+      { t: 'Garantiyi uzat', fx: { hazine: -8, duzen: 4 } },
+      { t: 'Robotu emekli et', fx: { duzen: -3, halk: 2 }, set: { robotBakan: false }, res: 'Robot Bakan veda konuşmasında "Teşekkürler. Bip." dedi. Salonda ağlamayan kalmadı.' },
+    ] },
+  { id: 'd2c-kasirga', kind: 'routine', term: 2, weight: 3, when: s => s.flags.koalisyon === true, who: 'kasirga',
+    text: 'Koalisyonun beşinci yılındayız. Artık neye karşı olduğumu unuttum {lider}. Bu beni korkutuyor.',
+    choices: [
+      { t: '"Bana karşı ol, eski günlerdeki gibi."', fx: { halk: 2 }, rel: { kasirga: 10 }, res: 'Kasırga gözleri dolarak size karşı bir konuşma yaptı. Çok güzeldi. Ayakta alkışladınız.' },
+      { t: '"Artık bir ekibiz."', fx: { duzen: 4 }, rel: { kasirga: -5 } },
+    ] },
+  { id: 'd2c-lamalar', kind: 'routine', term: 2, weight: 3, from: 6, when: s => s.flags.llama === 'kept' || s.flags.llama === 'late', who: 'lama',
+    text: 'Lama sayımı tamamlandı. Nüfusun yarısı lama. Lamalar oy hakkı istiyor. Ben de istiyorum.',
+    choices: [
+      { t: 'Lama Danışma Meclisi kur', fx: { halk: 3, duzen: -3 }, res: 'Meclisin ilk oturumu sessiz geçti. Kararlar geviş getirilerek alınıyor.' },
+      { t: '"Önce okuma yazma."', fx: { duzen: 3, halk: -2 }, res: 'Lama okuma yazma kursu açıldı. İlk haftanın sonunda bütün kitaplar yenmişti.' },
+    ] },
+  { id: 'd2r-ani', kind: 'routine', term: 2, who: 'yildiz',
+    text: 'Anılarınızı yazacak mısınız {lider}? Yayınevleri bekliyor. Önerim: her şeyi anlatın. Önerim genelde budur.',
+    choices: [
+      { t: 'Her şeyi anlat', fx: { halk: 4 }, add: { scandal: 1 }, res: 'Kitap rekor kırdı. En çok alıntılanan bölüm: "Pamuk Haklıydı".' },
+      { t: 'Anılar görevden sonra', fx: { duzen: 2 }, rel: { yildiz: -5 } },
+    ] },
+  { id: 'd2r-heykel', kind: 'routine', term: 2, who: 'vatandas',
+    text: 'Mahalleye heykelinizi dikmek istiyoruz {lider}. Usta benim, mermer de benim. Tek sorun: sizi hiç yakından görmedim.',
+    choices: [
+      { t: 'Bir gün poz veririm', fx: { halk: 4, hazine: -2 }, res: 'Poz verdiniz. Heykel biraz Baran Bey\'e benzedi. Baran Bey çok sevindi.' },
+      { t: 'Heykel yerine park', fx: { halk: 3, hazine: -4, itibar: 1 } },
+    ] },
+  { id: 'd2r-necla', kind: 'routine', term: 2, who: 'necla',
+    text: 'İzin formu dolduruyorum {lider}. Otuz yıldır ilk kez, bir haftalık. Formu onaylayacak kişi de... sizsiniz.',
+    choices: [
+      { t: 'Onayla, iyi tatiller', fx: { duzen: -5 }, rel: { necla: 15 }, res: 'Necla Hanım yokken hiçbir form doldurulmadı. Ülke bir hafta boyunca tuhaf bir özgürlük yaşadı.' },
+      { t: '"Siz olmadan yapamayız."', fx: { duzen: 3 }, rel: { necla: -5 } },
+    ] },
+  { id: 'd2r-pamuk', kind: 'routine', term: 2, who: 'pamuk',
+    text: 'Pamuk sarayın en kıdemli çalışanı oldu. Kıdem tazminatı olarak güneş alan bir pencere istiyor. Dilekçesi masanızda; üstünde de kendisi yatıyor.',
+    choices: [
+      { t: 'Güneşli pencereyi ver', fx: { halk: 2, duzen: 1 }, res: 'Pamuk pencereye yerleşti. Sabah toplantıları da oraya taşındı.' },
+      { t: '"Kedi kıdemi yasal değil."', fx: { halk: -3 }, rel: { necla: -5 }, res: 'Pamuk itiraz olarak masanızdaki bütün kalemleri yere itti. Teker teker.' },
+    ] },
+
   // ───────────── SON YOLLARI — sonuç kartları (K-034) ─────────────
   // Bir seçenekteki next: { id, in } bu kartları birkaç ay sonraya sıraya koyar. Burada son ya da bedelli geri dönüş seçilir.
   { id: 'y-uzay', kind: 'absurd', followup: true, who: 'uzayli',

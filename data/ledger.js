@@ -112,6 +112,20 @@ export const LEDGER = [
     text: 'Kampanya vaadi: "Daha az vaat, daha çok iş."' },
   { id: 'vaat-tatil', who: 'necla', tag: 'open', flag: 'vaat', when: s => s.flags.vaat === 'tatil',
     text: 'Kampanya vaadi: "Her pazartesi tatil!" Takvimler şimdiden basıldı.' },
+
+  // ── İkinci dönem (K-040) ──
+  { id: 'miras', who: 'baran', tag: 'open', flag: 'miras', when: s => !!s.flags.miras && s.flags.mirasOk === undefined,
+    text: 'Miras projeniz: {miras}. İnşaat sürüyor; bütçe de.' },
+  { id: 'miras-ok', who: 'baran', tag: 'kept', flag: 'mirasOk', when: s => s.flags.mirasOk === true,
+    text: '{miras} açıldı. Arkanızda bir eser var.' },
+  { id: 'miras-yarim', who: 'yildiz', tag: 'broken', flag: 'mirasOk', when: s => s.flags.mirasOk === false,
+    text: '{miras} yarım kaldı. Şimdi bir yürüyüş parkı.' },
+  { id: 'ucuncu', who: 'baykus', tag: 'open', flag: 'ucuncu', when: s => s.flags.ucuncu === true,
+    text: 'Anayasadaki "iki" kelimesinin üstüne "iki ve fazlası" yazıldı. Yargıç Peçeli not aldı.' },
+  { id: 'sinir', who: 'baykus', tag: 'kept', flag: 'ucuncu', when: s => s.flags.ucuncu === false && !s.flags.veliaht,
+    text: 'Dönem sınırına uyacağınızı açıkladınız. Veliahtınızı seçmeniz bekleniyor.' },
+  { id: 'veliaht', who: s => s.flags.veliaht, tag: 'open', flag: 'veliaht', when: s => !!s.flags.veliaht,
+    text: 'Veliahtınız: {who}. Seçimde sizin yerinize o yarışacak.' },
 ];
 
 const TAG_ORDER = { path: 0, broken: 1, open: 2, kept: 3 };

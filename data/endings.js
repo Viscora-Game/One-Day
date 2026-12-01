@@ -124,7 +124,21 @@ export const ENDINGS = {
   G5: { cat: 'gizli', title: 'Ataş Cumhuriyeti', img: 'necla', stamp: 'ARŞİVLENDİ',
     text: 'Ulusal Ataş Müzesi açıldı ve dünya turizminin merkezi oldu. Görevi bırakıp müzenin baş küratörü oldunuz. Her sabah 4 milyar ataşı tek tek sayıyorsunuz; Necla Hanım arada bir uğrayıp form dolduruyor. Hiç bu kadar düzenli olmamıştınız.',
     hint: 'Ataşların kültür olduğunu savunun ve sonuna kadar arkasında durun.' },
+
+  // ── İkinci dönem sonları (K-040): yalnızca ikinci dönemin seçiminde ──
+  T1: { cat: 'donem', title: 'Üçüncü Dönem', img: 'baykus', stamp: 'YİNE SİZ',
+    text: 'Seçimi kazandınız. Üçüncü dönem başladı; dördüncüsü de konuşulmaya başlandı. Anayasadaki "iki ve fazlası" maddesine bir de "ve dahası" eklendi. Bir gün uyandınız ve hâlâ lider sizsiniz. Ertesi gün de. Ondan sonraki gün de. Pamuk bile artık şaşırmıyor.',
+    hint: 'Dönem sınırını "düzeltin" ve bir kez daha kazanın.' },
+  T2: { cat: 'donem', title: 'Bir Dönem Fazla', img: 'spiker', stamp: 'YETER',
+    text: 'Kuralı değiştirdiniz ama halk fikrini değiştirmedi: "Sekiz yıl yeter" dediler. Sarayın anahtarını {rakip} aldı. Siz eşyalarınızı toplarken anayasadaki "iki ve fazlası" yazısını silgiyle sildiniz. Biraz geç oldu.',
+    hint: 'Dönem sınırını kaldırın ve seçimi kaybedin.' },
+  T3: { cat: 'donem', title: 'Emekli Lider', img: 'lama', stamp: 'EMEKLİ',
+    text: 'Kurala uydunuz ve seçimi veliahtınız {veliaht} kazandı. Devir töreninde kürsü çökmedi, mikrofon kapalıydı, bando doğru marşı çaldı. Siz şimdi bir lama çiftliğinde anılarınızı yazıyorsunuz. Arada bir telefon çalıyor: "Şu form nasıl dolduruluyordu?"',
+    hint: 'Dönem sınırına uyun, bir veliaht seçin ve onu kazandırın.' },
+  T4: { cat: 'donem', title: 'Neredeyse', img: 'necla', stamp: 'DEVİR',
+    text: 'Kurala uydunuz ama veliahtınız {veliaht} seçimi kaybetti. Sarayın anahtarını uzatırken {rakip} "Sekiz yıl fena değildi, gerisini ben hallederim" dedi. Siz bir lama çiftliğinde anılarınızı yazıyorsunuz. Kitabın adı: "Neredeyse".',
+    hint: 'Dönem sınırına uyun ama veliahtınız seçimi kaybetsin.' },
 };
 
-export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'K1', 'N1', 'H10', 'H1', 'H2', 'H3', 'H8', 'H5', 'H6', 'H7', 'H9', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10', 'E11', 'G1', 'G2', 'G3', 'G4', 'G5'];
-export const CATEGORY_NAMES = { secim: 'Seçim', hikaye: 'Hikâye', erken: 'Erken Son', gizli: 'Gizli' };
+export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'T1', 'T2', 'T3', 'T4', 'K1', 'N1', 'H10', 'H1', 'H2', 'H3', 'H8', 'H5', 'H6', 'H7', 'H9', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10', 'E11', 'G1', 'G2', 'G3', 'G4', 'G5'];
+export const CATEGORY_NAMES = { secim: 'Seçim', hikaye: 'Hikâye', erken: 'Erken Son', gizli: 'Gizli', donem: 'İkinci Dönem' };

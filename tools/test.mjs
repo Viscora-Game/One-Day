@@ -9,7 +9,7 @@ import * as EN from '../data/i18n/en.js';
 import { UI } from '../data/i18n/ui.js';
 import { POLL_LINES, ELECTION_LINES, pickElectionLine } from '../data/dialogue.js';
 import { LEDGER, ledgerEntries } from '../data/ledger.js';
-import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS, RIVALS, RIVAL_MONTH } from '../src/engine.js';
+import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS, RIVALS, RIVAL_MONTH, canStartSecondTerm, startSecondTerm, absMonth, CONTINUE_ENDINGS } from '../src/engine.js';
 
 const quick = process.argv.includes('--quick');
 let failed = 0, warned = 0, passed = 0;
@@ -141,7 +141,7 @@ check('rakipler: her rakibin kampanya ve münazara kartı var', () => {
     for (const rel of [80, 20]) {
       st.rel[rival] = rel; st.rel.general = rel;
       for (const at of [RIVAL_MONTH, 44]) {
-        const n = CARDS.filter(c => c.kind === 'story' && c.at === at && (!c.when || c.when(st))).length;
+        const n = CARDS.filter(c => c.kind === 'story' && !c.term && c.at === at && (!c.when || c.when(st))).length;
         if (n !== 1) fail(`rakip ${rival}, ay ${at}: ${n} kart uygun (1 olmalı)`);
       }
     }
@@ -189,7 +189,7 @@ check('kayıtlar geçerli: çeviri, portre, etiket, bayrak, bekleyen kart', () =
   for (const e of LEDGER) {
     const en = EN.LEDGER?.[e.id];
     if (!en) fail(`${e.id}: EN yok`);
-    for (const ph of ['{who}', '{b}']) if (e.text.includes(ph) !== !!en?.includes(ph)) fail(`${e.id}: ${ph} TR/EN uyuşmuyor`);
+    for (const ph of ['{who}', '{b}', '{miras}']) if (e.text.includes(ph) !== !!en?.includes(ph)) fail(`${e.id}: ${ph} TR/EN uyuşmuyor`);
     if (!['path', 'open', 'kept', 'broken'].includes(e.tag)) fail(`${e.id}: bilinmeyen etiket ${e.tag}`);
     if (typeof e.who === 'string') { if (!CHARACTERS[e.who]) fail(`${e.id}: bilinmeyen karakter ${e.who}`); else portraitOk(e.who, 'defter ' + e.id); }
     if (e.flag && !setKeys.has(e.flag) && !['branch', 'rakip'].includes(e.flag)) fail(`${e.id}: hiçbir kartın koymadığı bayrak ${e.flag}`);
@@ -254,9 +254,10 @@ const counts = Object.fromEntries(ENDING_ORDER.map(k => [k, 0]));
 const rivalCounts = {};
 const seenCards = new Set();
 const ledgerSeen = new Set();
-check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
-  for (let i = 0; i < N; i++) {
-    const s = newState('Test');
+const term2Counts = {};
+let term2Runs = 0;
+// Bir dönemi sonuna kadar oynatır. Dönem dışı hikâye kartı gelirse hata verir.
+function playTerm(s, i) {
     let steps = 0;
     while (!s.ending) {
       if (++steps > 250) throw new Error('oyun bitmedi (sonsuz döngü?)');
@@ -264,20 +265,43 @@ check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter`, () => {
       const card = resolveCard(s.current);
       if (card) seenCards.add(card.id);
       if (!card) throw new Error('kart çözülemedi: ' + JSON.stringify(s.current));
+      if ((card.kind === 'story' || card.term) && (card.term || 1) !== (s.term || 1)) throw new Error(`${card.id}: ${s.term || 1}. dönemde yanlış dönem kartı`);
       const ch = visibleChoices(s, card);
       if (!ch.length) throw new Error(`${card.id}: görünür seçenek yok`);
       applyChoice(s, i % 2 ? carefulPick(s, ch) : randomPick(ch));
       for (const k of STAT_KEYS) if (s.stats[k] < 0 || s.stats[k] > 100) throw new Error(`istatistik sınır dışı: ${k}=${s.stats[k]}`);
       for (const e of ledgerEntries(s)) {
         if (!CHARACTERS[e.who]) throw new Error(`defter ${e.id}: bilinmeyen karakter ${e.who}`);
-        if (e.m != null && e.m > s.month) throw new Error(`defter ${e.id}: gelecekteki ay ${e.m}`);
+        if (e.m != null && e.m > absMonth(s)) throw new Error(`defter ${e.id}: gelecekteki ay ${e.m}`);
         ledgerSeen.add(e.id);
       }
     }
     if (!ENDINGS[s.ending]) throw new Error('tanımsız son: ' + s.ending);
     counts[s.ending]++;
     if (s.flags.rakip) rivalCounts[s.flags.rakip] = (rivalCounts[s.flags.rakip] || 0) + 1;
+}
+check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter; kazananların çoğu 2. döneme devam eder`, () => {
+  for (let i = 0; i < N; i++) {
+    const s = newState('Test');
+    playTerm(s, i);
+    if (ENDINGS[s.ending].cat === 'donem') throw new Error('1. dönemde 2. dönem sonu: ' + s.ending);
+    if (canStartSecondTerm(s) && Math.random() < 0.8) {
+      startSecondTerm(s);
+      term2Runs++;
+      playTerm(s, i);
+      term2Counts[s.ending] = (term2Counts[s.ending] || 0) + 1;
+      if (canStartSecondTerm(s)) throw new Error('2. dönemden sonra 3. döneme geçiş açık kalmış');
+    }
   }
+});
+check('2. dönem: kartları oynanıyor, 4 dönem sonu da çıkıyor', () => {
+  const total = term2Runs || 1;
+  console.log(`    2. dönem oyunları: ${term2Runs} · sonlar: ` + Object.entries(term2Counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} %${(100 * v / total).toFixed(1)}`).join(' · '));
+  if (!term2Runs) fail('hiç 2. dönem oynanmadı');
+  if (!quick) for (const k of ['T1', 'T2', 'T3', 'T4']) if (!term2Counts[k]) fail(`2. dönem sonu hiç görülmedi: ${k}`);
+  const unseen = CARDS.filter(c => c.term === 2 && !c.followup && !seenCards.has(c.id)).map(c => c.id);
+  if (!quick && unseen.length) fail('2. dönem kartı hiç gelmedi: ' + unseen.join(', '));
+  for (const id of CONTINUE_ENDINGS) if (!ENDINGS[id] || ['erken', 'donem'].includes(ENDINGS[id].cat)) fail(`devam edilebilir son geçersiz: ${id}`);
 });
 check('seçime kalan oyunlarda rakip çeşitli (Kasırga ≤ %70, her rakip görülür)', () => {
   const total = Object.values(rivalCounts).reduce((a, b) => a + b, 0);

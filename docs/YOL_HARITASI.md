@@ -56,6 +56,7 @@
 - [~] Claude F4-02c Absürt kart havuzu — 27 absürt (hedef ~40)
 - [ ] F4-03 Karakterler: ilişki sistemi & karakter kartları — (Claude)
 - [ ] F4-04 Tüm son metinleri + sonlar galerisi içeriği — (Claude)
+- [x] F4-05 İkinci dönem modu (K-040): 27 kart + 4 son, TR/EN — Claude
 
 ## Faz 5 — Görsel & UI Cilası
 - [ ] F5-01 Stil rehberi (renk, font, ikon) — (Gemini)
