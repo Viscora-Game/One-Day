@@ -124,6 +124,10 @@ export const LEDGER = [
     text: 'Anayasadaki "iki" kelimesinin üstüne "iki ve fazlası" yazıldı. Yargıç Peçeli not aldı.' },
   { id: 'sinir', who: 'baykus', tag: 'kept', flag: 'ucuncu', when: s => s.flags.ucuncu === false && !s.flags.veliaht,
     text: 'Dönem sınırına uyacağınızı açıkladınız. Veliahtınızı seçmeniz bekleniyor.' },
+  { id: 'genc-is', who: 'genc', tag: 'kept', flag: 'gencIs', when: s => s.flags.gencIs,
+    text: 'Gençlere ilk iş programı başladı. Can Bekler artık beklemiyor; çoğunlukla.' },
+  { id: 'kase-form', who: 'kase', tag: 'open', flag: 'kaseForm', when: s => s.flags.kaseForm,
+    text: 'Saniye Kaşe\'nin yeni formu yürürlükte. Necla Hanım bunu unutmadı.' },
   { id: 'veliaht', who: s => s.flags.veliaht, tag: 'open', flag: 'veliaht', when: s => !!s.flags.veliaht,
     text: 'Veliahtınız: {who}. Seçimde sizin yerinize o yarışacak.' },
 ];

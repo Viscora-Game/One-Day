@@ -18,6 +18,20 @@
 ---
 
 ### 2026-12-02 — Ajan: Claude
+**Görev(ler):** F4-05b İkinci dönem içerik paketi (Parti 6) — v0.8.17 (kullanıcı: "yeterince yeni diyalog ve gerekirse yeni karakter")
+**Ölçüm (öncesi):** 2. dönemde 1. dönem kartı tekrarı yok, ama kartların yalnızca %31'i 2. döneme özeldi; Necla %20.
+**Yapılanlar:**
+- **5 yeni karakter** (mevcut arşiv hücrelerinden, yeni görsel üretimi yok): `kumes` Hayri Kümes (Tavukçular Birliği), `genc` Can Bekler (Yeni Mezun), `arsivci` Rüştü Mürekkep (Devlet Arşivi), `gozlemevi` Dr. Leyla Açıölçer (Ulusal Gözlemevi), `kase` Saniye Kaşe (Personel Dairesi — Necla'nın rakibi; yaka rozetindeki okunur yazı boyandı). TR/EN adlar. `GORSEL_ARSIV.md` Parti 6, `KAYNAKLAR.md`.
+- **15 kart (TR/EN, `term: 2`):** yeni karakterlere ikişer (Kaşe'nin formu → Form N-S zinciri `kaseForm`; ilk iş programı → masasız genç zinciri `gencIs`; yumurta fiyatı / tavuk grevi; 48 kutuluk arşiv / 300 yıllık salı çorbası yasası; kuyruklu yıldız "Lama-1" / kayıp salı) + Parti 5'e birer (manav, öğretmen, tilki, samur, pabuçgaga). `d2-yorgun` artık Dr. Çizgili'nin kartı. Söz Defteri'ne 2 kayıt (`genc-is`, `kase-form`).
+- **Ağırlık:** 2. dönem rutin/absürt kartları (d2c/d2k/d2p/d2r, 25 kart) ağırlık 3.
+- **Sonuç (simülasyon):** 2. döneme özel kart payı **%31 → %49**, Necla %20 → %16, 1. dönem tekrarı yine %0. Veliaht kazanma oranı dikkatli botta biraz arttı (T3 ~%64 test botunda).
+- Testler 25/25; tarayıcıda Saniye Kaşe kartı ve 5 portrenin yüklenmesi doğrulandı. SW `v0.8.17` (5 portre listede).
+**Sıradaki adım:** Kullanıcı onayıyla push. Sonra meydan okumalar (listede 3).
+**Öneriler:** Yedekteki temizlik işçisi (çöp krizi) ve boksör ("münazara yerine boks") küçük rötuşla 1. döneme de eklenebilir; ortak havuz büyür, oyunlar arası tekrar azalır.
+
+---
+
+### 2026-12-02 — Ajan: Claude
 **Görev(ler):** F4-05 İkinci dönem modu (K-040) — v0.8.16
 **Yapılanlar:**
 - **Akış:** Kazanılan seçim sonlarında (S1, S2, H1, H2, H3, H8, H10, K1) son ekranında "İkinci Döneme Başla" (birincil) + "Yeniden Başla". Kayıt silinmez; ana menüye dönülürse başlık ekranında "İkinci Dönem" düğmesi kalır. 2. dönem bitince üçüncü dönem yok.

@@ -37,6 +37,12 @@ export const CHARACTERS = {
   pabucgaga:{ name: 'Pabuçgaga Bey',         title: 'Protokol Şefi' },
   tilki:    { name: 'Kurye Tilki',           title: 'Posta Genel Müdürü' },
   samur:    { name: 'Reis Samur',            title: 'Liman Başkanı' },
+  // Parti 6 — ikinci dönem (assets/raw/arsiv/sayfa-9/10/12)
+  kumes:    { name: 'Hayri Kümes',           title: 'Tavukçular Birliği' },
+  genc:     { name: 'Can Bekler',            title: 'Yeni Mezun' },
+  arsivci:  { name: 'Rüştü Mürekkep',        title: 'Devlet Arşivi Müdürü' },
+  gozlemevi:{ name: 'Dr. Leyla Açıölçer',    title: 'Ulusal Gözlemevi' },
+  kase:     { name: 'Saniye Kaşe',           title: 'Personel Dairesi Başkanı' },
 };
 
 export const STATS = {

@@ -2,7 +2,7 @@
 // Yeni dosya eklenince ASSETS listesini ve VERSION'u güncelle.
 // Sürüm iki yerde aynı olmalı: burada ve index.html'deki ?v= önbellek kırıcıda (tools/test.mjs denetler)
 const PREFIX = 'oneday-';
-const VERSION = PREFIX + 'v0.8.16';
+const VERSION = PREFIX + 'v0.8.17';
 const ASSETS = [
   './assets/icons/apple-touch-icon-180.png',
   './assets/icons/favicon-32.png',
@@ -70,6 +70,11 @@ const ASSETS = [
   './assets/portraits/pabucgaga.webp',
   './assets/portraits/tilki.webp',
   './assets/portraits/samur.webp',
+  './assets/portraits/kumes.webp',
+  './assets/portraits/genc.webp',
+  './assets/portraits/arsivci.webp',
+  './assets/portraits/gozlemevi.webp',
+  './assets/portraits/kase.webp',
 ];
 
 // ── Aynı köken uyarısı ──

@@ -74,3 +74,16 @@ Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real
 | sayfa-12 r1c1 | `samur` Reis Samur — Liman Başkanı | Şalgam çizimi; kol rozeti jenerik |
 
 **Yedekte:** sayfa-12 r0c0 kitaplı yaşlı adam (arşivci / tarihçi — sayfa-11'deki kil tablet gerçek bir yazı sistemine benzediği için kitaplı versiyon tercih edilmeli), sayfa-12 r1c0 usturlaplı bilim insanı (Dal C "gökyüzü" kartları için), sayfa-11/12 r0c2 ibis (yaka rozeti boyanmalı), sayfa-9 çiftçi ve genç (hazır).
+
+## ✅ Parti 6 — ikinci dönem (2026-12-02)
+> Mevcut arşiv hücrelerinden, yeni üretim yok. Baş-omuz kırpma + `art_pipeline.py` 0.35.
+
+| Hücre | Karakter (`id`) | Not |
+|---|---|---|
+| sayfa-9 r0c2 | `kumes` Hayri Kümes — Tavukçular Birliği | Yumurta sepeti + çapa |
+| sayfa-9 r1c2 | `genc` Can Bekler — Yeni Mezun | Saygılı kullanım: hiciv iş ilanlarına/sisteme, gence değil |
+| sayfa-12 r0c0 | `arsivci` Rüştü Mürekkep — Devlet Arşivi Müdürü | Kitaplı versiyon; yakadaki kitap iğnesinde okunur yazı yok |
+| sayfa-12 r1c0 | `gozlemevi` Dr. Leyla Açıölçer — Ulusal Gözlemevi | Usturlap |
+| sayfa-10 r1c0 (rötuşlu) | `kase` Saniye Kaşe — Personel Dairesi Başkanı | Yaka rozetindeki okunur yazı ("Bronb") düz plakaya boyandı → `cells/sayfa-10-r1c0-temiz.png` |
+
+**Hâlâ yedekte:** boksör, temizlik işçisi (küçük rötuş), sporcu kadın, kilolu adam, evsiz adam (dikkat notları yukarıda).
