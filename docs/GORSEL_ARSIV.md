@@ -87,3 +87,31 @@ Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real
 | sayfa-10 r1c0 (rötuşlu) | `kase` Saniye Kaşe — Personel Dairesi Başkanı | Yaka rozetindeki okunur yazı ("Bronb") düz plakaya boyandı → `cells/sayfa-10-r1c0-temiz.png` |
 
 **Hâlâ yedekte:** boksör, temizlik işçisi (küçük rötuş), sporcu kadın, kilolu adam, evsiz adam (dikkat notları yukarıda).
+
+---
+
+## 🗃 Yedek Sayfa 13 — `assets/raw/arsiv/sayfa-13.jpg` (2026-12-02, Gemini üretti — kesilmeye hazır)
+> 1264×848 px, 3×2 siyah ayraçlı kare ızgara, soldan pirinç lamba, düz koyu kömür zemin (Stil D). AI slop kontrolü yapıldı: yazı/bayrak/marka/parlama yok, eller ve gözler temiz. Claude `tools/crop_sheet.py` + `tools/art_pipeline.py` ile istediklerini kesip oyuna alabilir.
+
+| Hücre | Durum | Önerilen karakter & rol | Hikâye / espri bağı |
+|---|---|---|---|
+| sayfa-13 r0c0 | ✅ Hazır | **Saray Başaşçısı** (pirinç kepçe) | Salı Çorbası Yasası, saray ziyafetleri, yemek bütçesi |
+| sayfa-13 r0c1 | ✅ Hazır | **Meteoroloji Müdürü** (kapalı şemsiye + güneş iğnesi) | Yağmur vergisi, resmî güneşli gün ilanı, lama otlakları kuraklık |
+| sayfa-13 r0c2 | ✅ Hazır | **Demiryolları / İstasyon Şefi** (pirinç cep saati) | Peynir Ekspresi, 2. dönem metro miras projesi, gecikme/grev kartları |
+| sayfa-13 r1c0 | ✅ Hazır | **Kirpi Vergi Müfettişi** (yuvarlak pirinç gözlük) | Vergi denetimi, bütçe açığı, lama vergisi ("dikenli memur") |
+| sayfa-13 r1c1 | ✅ Hazır | **Kaplumbağa Yol & İmar Müdürü** (boş plan rulosu) | Saray önündeki hiç kapanmayan çukur (running gag!), imar/yol kartları |
+| sayfa-13 r1c2 | ✅ Hazır | **Kuğu Kültür & Sanat Bakanı** (pirinç opera dürbünü) | Kültür bütçesi, ulusal marş yarışması, "lama heykeli sanat mı?" |
+
+---
+
+## 🗃 Yedek Sayfa 14 — `assets/raw/arsiv/sayfa-14.jpg` (2026-12-02, Gemini üretti — kesilmeye hazır)
+> 1264×848 px, 3×2 siyah ayraçlı kare ızgara, Stil D. AI slop kontrolü yapıldı: yazı/bayrak/marka/parlama yok.
+
+| Hücre | Durum | Önerilen karakter & rol | Not / Hikâye bağı |
+|---|---|---|---|
+| sayfa-14 r0c0 | ✅ Hazır | **Saray Berberi** (pirinç makas) | "Liderin saç modeli krizi", ulusal bıyık modası |
+| sayfa-14 r0c1 | ✅ Hazır | **Kütüphane Başmemuru** (deri ciltli kitap, zincirli gözlük) | 2. dönem Kütüphane miras projesi *(topuzu hafif Necla'yı andırabilir, yan yana kontrol önerilir)* |
+| sayfa-14 r0c2 | ✅ Hazır | **İtfaiye Şefi** (pirinç kenarlı kask) | Yangın/afet kartları *(saçı hafif Yıldız'ı andırabilir, kask ve ceketle ayrışıyor)* |
+| sayfa-14 r1c0 | ✅ Hazır | **Kunduz Baraj & Enerji Mühendisi** (pirinç pergel) | Elektrik kesintisi, baraj/enerji krizi |
+| sayfa-14 r1c1 | ✅ Hazır | **Porsuk Maden Sendikası Lideri** (sönük pirinç fener) | Maden, yeraltı metrosu, işçi grevi |
+| sayfa-14 r1c2 | ✅ Hazır | **Pelikan Gümrük Müdürü** (damga/kaşe) | Gümrük, lama ithalatı, kaçak peynir *(lamba sağda — keserken yatay çevirip `FLIP_LEFT_RIGHT` ile sola alınabilir)* |

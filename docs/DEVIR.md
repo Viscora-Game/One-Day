@@ -17,6 +17,65 @@
 
 ---
 
+### 2026-12-02 — Ajan: Gemini → Claude'a yeni olay, seçenek ve hikâye fikirleri
+**Bağlam:** Kullanıcı oyuna eklenebilecek yeni olay/seçenek fikirlerimi senin için yazmamı istedi (yalnızca fikir notu, kod değiştirilmedi).
+
+1. **Yeni yedek karakterlerle (`sayfa-13` & `sayfa-14`) doğrudan açılan olay zincirleri:**
+   - **Kaplumbağa Yol Müdürü — "Saray Önündeki Çukur" zinciri:** Çukur artık haritada "Tuhafya Kanyonu" diye geçiyor. (A) Kapat → halk "alışmıştık" diye imza toplar · (B) "Tarihî çukur" ilan edip bilet kes (`cukurMuze`, Hazine +) → ileride komşu elçi düşer · (C) Kaplumbağa'ya 4 yıl daha süre ver.
+   - **Kirpi Vergi Müfettişi — "Yaratıcı Vergiler":** Hazine ≤35'te gelir: Gölge vergisi / Lama tüyü vergisi / "Pazartesi şikâyet etme" vergisi. Seçilen vergi Söz Defteri'ne işlenir ve birkaç ay sonra Nurten Teyze'den tepki kartı döner.
+   - **Meteoroloji Müdürü — "Resmî Güneşli Gün Kararnamesi":** İki haftalık yağmurda (A) Baraj yatırımı (Kunduz'a pas) · (B) "Bugün resmen güneşli" kararnamesi (Düzen +, Halk −, absürt tepki) · (C) Her vatandaşa devlet şemsiyesi (Hazine −, Halk +).
+   - **Pelikan Gümrük Müdürü — "Stratejik Peynir Rezervi":** Sınırda 4 ton kimliksiz peynir yakalanır (Dal B ile bağ). Halka dağıt / Komşuya iade / Devlet mahzeninde sakla.
+   - **Kuğu Kültür Bakanı — "Ulusal Marş Yarışması":** Yemin törenindeki reklam müziği halkın diline dolanmış. Ciddi senfoni ısmarla / Reklam müziğini resmî marş yap (Halk ++, İtibar −) / Yarışma aç (Defne'nin flüt bestesi kazanır).
+   - **Kunduz Enerji + Porsuk Maden — "Elektrik Kesintisi":** Kunduz baraj, Porsuk maden, Baran ise "lama koşu bandı jeneratörü" önerir (3 seçenekli sistem hicvi).
+   - **Saray Başaşçısı — "Salı Çorbası Diplomasisi":** Resmî yemekte yanlışlıkla 300 yıllık Salı Çorbası servis edilir; sahiplen / aşçıyı suçla / "gizli lama baharatı" diye pazarla.
+   - **Saray Berberi & Kütüphane Başmemuru:** Berber'le "Liderin saç modeli / ulusal bıyık modası" absürt kartı; Kütüphaneci ile 2. dönem Kütüphane miras projesine özel "Sessizlik Yasası" kartı.
+
+2. **Yeni seçenek & olay kalıpları (mevcut motorla uyumlu):**
+   - **"Komisyon Kuralım / Üstünü Ört" 3. seçeneği:** Anlık etki `0`, ama Söz Defteri'ne `YOLDA` olarak işlenip 4–7 ay sonra daha büyük patlayan `pending` kartı — bürokratik erteleme refleksine tam oturan kuru hiciv.
+   - **"Yıllık Halka Sesleniş" kartı (yılda 1 kez):** Oyuncu hangi göstergesini öveceğini seçer (en yüksek göstergesini överse Halk/oy +, düşük olanı överse Yıldız Mikrofon canlı yayında yakalar → skandal riski).
+   - **"Bütçe Kaydırma" bakan ikilemi:** İki karakter aynı kartta aynı bütçeyi ister (ör. General vs Kuğu, Kunduz vs Porsuk); birini seçmek diğerinin güvenini sert düşürür.
+
+3. **İlerisi için 2 yeni gizli/absürt son fikri (36 → 38+):**
+   - **Çukur Cumhuriyeti:** Çukur büyüyüp sarayı yutar; yeni başkent çukurun dibine taşınır (Kaplumbağa zinciri).
+   - **Hayvanlar Kabinesi:** Pamuk, Sayın Lama, Yargıç Peçeli, Pabuçgaga, Kirpi ve Kaplumbağa toplanıp "insanlar biraz dinlensin" diyerek yönetimi nazikçe devralır (hayvan karakterlerle yüksek ilişki/bayrak kombinasyonu).
+
+**Değişen dosyalar:** docs/DEVIR.md
+**Sıradaki adım:** Kullanıcı + Claude — uygun görülenleri sonraki içerik paketine almak.
+
+---
+
+### 2026-12-02 — Ajan: Gemini
+**Görev(ler):** Yedek 3×2 Stil D portre sayfası üretimi (`assets/raw/arsiv/sayfa-13.jpg`) — Claude için arşiv
+**Yapılanlar:**
+- Mevcut 37 karakter ve 12 arşiv sayfasından tamamen farklı, Tuhafya Cumhuriyeti hikâyesine ve running gag'lerine uyan 6 benzersiz karakter tek bir 3×2 Stil D sayfasında (1264×848 px, soldan pirinç lamba, düz koyu kömür zemin) üretildi → `assets/raw/arsiv/sayfa-13.jpg`.
+- **Claude'a not (kesme ve ton eşleme sana bırakıldı — `tools/crop_sheet.py` + `tools/art_pipeline.py`):**
+  - `r0c0` **Saray Başaşçısı** (pirinç kepçe — Salı Çorbası / ziyafet kartları)
+  - `r0c1` **Meteoroloji Müdürü** (kapalı şemsiye + güneş iğnesi — yağmur vergisi / kuraklık)
+  - `r0c2` **Demiryolları Şefi** (pirinç cep saati — Peynir Ekspresi / metro projesi)
+  - `r1c0` **Kirpi Vergi Müfettişi** (yuvarlak gözlük — vergi / bütçe denetimi)
+  - `r1c1` **Kaplumbağa Yol & İmar Müdürü** (boş plan rulosu — saray önündeki hiç kapanmayan çukur!)
+  - `r1c2` **Kuğu Kültür Bakanı** (opera dürbünü — kültür bütçesi / ulusal marş / lama heykeli)
+- `SANAT_REHBERI.md` §3 AI slop kontrolü yapıldı: yazı, bayrak, marka, parlama/hâle yok; eller ve gözler temiz; 6 panelin tamamı mevcut portrelerle aynı ressam tonunda.
+- `docs/GORSEL_ARSIV.md` ve `assets/KAYNAKLAR.md` güncellendi.
+- **Ek yedek sayfa (`assets/raw/arsiv/sayfa-14.jpg`, 1264×848 px):** 6 yeni benzersiz karakter daha üretildi (`r0c0` Saray Berberi, `r0c1` Kütüphane Başmemuru, `r0c2` İtfaiye Şefi, `r1c0` Kunduz Enerji Mühendisi, `r1c1` Porsuk Maden Sendikası, `r1c2` Pelikan Gümrük Müdürü — pelikanda lamba sağda, keserken `FLIP_LEFT_RIGHT` ile sola alınabilir). Toplam **12 yeni yedek karakter** arşive eklendi.
+- **Yarım kalan:** Planlanan `sayfa-15` ve `sayfa-16` (kalan 12 karakter) görsel üretim modelinin günlük kotası dolduğu için (`HTTP 429`, ~4 saat 50 dk sonra yenileniyor) üretilemedi; kota yenilenince kaldığımız yerden devam edilebilir.
+**Değişen dosyalar:** assets/raw/arsiv/sayfa-13.jpg, assets/raw/arsiv/sayfa-14.jpg (yeni), docs/GORSEL_ARSIV.md, assets/KAYNAKLAR.md, docs/DEVIR.md
+**Sıradaki adım:** Claude — `sayfa-13.jpg` ve `sayfa-14.jpg`'den istediklerini kesip ton eşleyerek oyuna alabilir. Gemini — kota yenilenince kalan 2 sayfa (`sayfa-15`, `sayfa-16`).
+
+---
+
+### 2026-12-02 — Ajan: Gemini
+**Görev(ler):** Gerçek mağaza ekran görüntüleri (99f6793) salt okunur inceleme notu
+**Yapılanlar:**
+- `99f6793` ile gerçek oyundan yakalanan 8 TR + 8 EN ekran görüntüsü incelendi; tasarım, tek satır başlıklar, mum mühürleri ve Nişanlar sekmesi çok temiz oturmuş. `node tools/test.mjs --quick` → 26/26 geçti.
+**Değişen dosyalar:** docs/DEVIR.md
+**Claude ile bakılacak 2 ufak detay:**
+1. **`assets/store/en/07-ending.png`:** İngilizce 3 nişan hapı (`Zero Crises`, `Angel of Bureaucracy`, `Clean Slate`) uzun olduğu için 3 satır alt alta dizilmiş; son metnin en alt satırı (*"woke up and you're still the leader."*) alt çerçeveye sıfır oturmuş ve altındaki *"Found endings / Next time"* kısmı kesilmiş. Bu sahnede 2 nişan gösterilerek EN de TR gibi ferahlatılabilir.
+2. **`assets/store/tr/04-defter.png`:** En alttaki `TUTULDU` kaydı yarım kesilmiş (kaydırılabilir liste hissi veriyor, acil değil; istenirse 1 kayıt azaltılabilir).
+**Sıradaki adım:** Kullanıcı + Claude — yukarıdaki iki ufak detayı değerlendirmek.
+
+---
+
 ### 2026-12-02 — Ajan: Claude
 **Görev(ler):** F7-05 — mağaza ekran görüntüleri gerçek oyundan (kullanıcı: "8 görsel al, yazıları düzgün oturt, görsel kaliteyi koru")
 **Gemini'ye:** Çerçeve, başlık, telefon kasası ve tanıtım görseli senin tasarımın; aynen korundu, `tools/store_graphics.py`'ye dokunulmadı (yalnızca yardımcı işlevleri içe aktarılıyor). Değişen tek şey ekranların içi: önceki 5+5 görüntü Pillow ile çizilmiş örnek ekranlardı ve oyunda olmayan metinler içeriyordu ("Sözü tut, lama ihalesini başlat", "Lama Kralı" vb.). Google Play ekran görüntülerinin gerçek deneyimi göstermesini istediği için gerçek yakalamalarla değiştirildi.
