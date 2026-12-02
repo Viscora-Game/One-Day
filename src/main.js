@@ -76,8 +76,10 @@ async function showTitle() {
   setAlarm(false);
   const run = save.loadRun();
   const found = Object.keys(save.loadEndings()).length;
-  const canContinue = run && !run.ending;
-  const canSecond = run && run.ending && canStartSecondTerm(run);
+  // Son belirlendi ama son ekranı hiç açılmadıysa (uygulama arada kapandı) "Devam Et" son ekranına götürür
+  const unseenEnd = run && run.ending && !run.endingShown;
+  const canContinue = run && (!run.ending || unseenEnd);
+  const canSecond = run && run.ending && !unseenEnd && canStartSecondTerm(run);
   await paint(`
     <section class="screen title-screen">
       <div class="title-art" style="background-image:url(./assets/art/title.webp)"></div>
@@ -131,6 +133,7 @@ const yearOffset = (s = state) => ((s?.term || 1) - 1) * (TOTAL_MONTHS / 12);
 // Kazanılmış 1. dönemden ikinci döneme geçiş (K-040)
 function beginSecondTerm(run) {
   state = startSecondTerm(migrate(run));
+  delete state.endingShown;
   state.hardAll = !!settings.hard;   // nişan: Zor Mod Gazisi (dönem başında açık olmalı)
   lastMonthShown = null;
   persist();
@@ -312,6 +315,9 @@ function fxChips(c) {
 function nextTurn() {
   if (!state) return showTitle();
   if (state.ending) return showEnding();
+  // Yıl sonu yoklaması atlanmasın (sonuç ekranından menüyle çıkıldı ya da uygulama kapandıysa)
+  const missedPoll = !state.current && POLL_MONTHS.find(m => state.month === m + 1 && !(state.polls || []).some(p => p.m === m));
+  if (missedPoll) return showPoll(missedPoll);
   if (!state.current) drawNext(state);
   persist();
   if (!state.current) return showElection();
@@ -454,7 +460,6 @@ async function choose(i, btn, card) {
   sfx.stamp();
   const choice = visibleChoices(state, card)[i];
   const res = choiceRes(card, choice);
-  const prevMonth = state.month;
   const ledgerBefore = new Set(ledgerEntries(state).map(e => e.id));
   const { deltas, ending } = applyChoice(state, i);
   // Karar Söz Defteri'ne yeni bir kayıt açtıysa sonuç metninin altında küçük bir not
@@ -462,6 +467,8 @@ async function choose(i, btn, card) {
   const ledgerNote = newEntry ? `<p class="ledger-note">${BOOK_ICON}<span>${t('ledgerNew')}</span></p>` : '';
   persist();
   await wait(380);
+  // Bu arada menüden başka bir sayfaya geçildiyse akış oradan "Geri" ile sürer (resumeGame)
+  if (!app.querySelector('.screen.game')) return;
 
   app.querySelector('.hud').outerHTML = header(deltas);
   on('[data-act="menu"]', showMenu);
@@ -475,6 +482,7 @@ async function choose(i, btn, card) {
     await new Promise(r => choicesEl.querySelector('[data-act="cont"]').addEventListener('click', () => { sfx.tap(); r(); }, { once: true }));
   } else {
     await wait(520);
+    if (!app.querySelector('.screen.game')) return;
   }
 
   // Kart masadan kayarak çıkar
@@ -482,13 +490,13 @@ async function choose(i, btn, card) {
   app.querySelector('.choices')?.classList.add('leave');
   await wait(260);
 
-  if (ending) return showEnding();
-  const passedPoll = POLL_MONTHS.find(m => prevMonth === m && state.month > m);
-  if (passedPoll) return showPoll(passedPoll);
+  // Son ekranı, kaçan yıl sonu yoklaması ya da sıradaki kart (nextTurn hepsini sırayla ele alır)
   nextTurn();
 }
 
 // ───────── MENÜ ─────────
+// Menüden oyuna dönüş: kart hâlâ açıksa onu çiz; karar verilmiş (sonuç ekranındayken çıkılmış) ise sıradaki adıma geç
+const resumeGame = () => (state?.current ? renderCard() : nextTurn());
 function sheet(html) {
   const overlay = document.createElement('div');
   overlay.className = 'overlay';
@@ -513,9 +521,9 @@ function showMenu() {
   on('[data-act="resume"]', close, overlay);
   on('[data-act="ledger"]', () => { close(); showLedger(); }, overlay);
   on('[data-act="cabinet"]', () => { close(); showCabinet(); }, overlay);
-  on('[data-act="gallery"]', () => { close(); showGallery(() => renderCard()); }, overlay);
-  on('[data-act="help"]', () => { close(); showHelp(() => renderCard()); }, overlay);
-  on('[data-act="settings"]', () => { close(); showSettings(() => renderCard()); }, overlay);
+  on('[data-act="gallery"]', () => { close(); showGallery(resumeGame); }, overlay);
+  on('[data-act="help"]', () => { close(); showHelp(resumeGame); }, overlay);
+  on('[data-act="settings"]', () => { close(); showSettings(resumeGame); }, overlay);
   on('[data-act="title"]', () => { close(); showTitle(); }, overlay);
 }
 
@@ -697,6 +705,7 @@ async function showEnding() {
   ];
   const teaser = teasers.length ? teasers[Math.floor(Math.random() * teasers.length)] : '';
   // İkinci döneme geçilebiliyorsa kayıt silinmez: oyuncu ana menüden de devam edebilir
+  s.endingShown = true;
   if (canSecond) save.saveRun(s); else save.clearRun();
   await paint(`
     <section class="screen paper ending">

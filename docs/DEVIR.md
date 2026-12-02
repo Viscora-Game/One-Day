@@ -17,6 +17,20 @@
 
 ---
 
+### 2026-12-03 (2) — Ajan: Claude
+**Görev(ler):** Ana mekanik hata incelemesi — v0.8.21
+**İncelenen:** `src/engine.js`, `src/save.js`, `src/main.js` akışı. Motor için 3000 oyunluk tarama (255'i 2. döneme geçti): çökme, sonsuz döngü, boş kart, bozuk sayı yok; rutin kart havuzu iki dönemde de tükenmiyor; kriz kartlarında kurtuluş yoksa tek seçenek oyunu bitiriyor.
+**Düzeltilen (`src/main.js`):**
+- Sonuç metni ekrandayken menüden Yardım/Ayarlar/Galeri açılıp "Geri"ye basılınca oyun hata veriyordu (`renderCard` boş kartla çağrılıyordu) ve oyuncu o sayfada kalıyordu. Artık `resumeGame` sıradaki adıma geçiyor.
+- Aynı durumda ya da uygulama sonuç ekranında kapanınca **yıl sonu yoklaması atlanıyordu.** Yoklama denetimi artık `nextTurn` içinde: kaçan yoklama bir sonraki açılışta gösteriliyor.
+- Oyun biten kararın sonuç ekranında ya da seçim gecesinde kapanırsa **son galeriye hiç eklenmiyor, nişanlar verilmiyordu.** `endingShown` işareti eklendi; böyle bir kayıtta ana menüde "Devam Et" son ekranını açıyor.
+- Karar animasyonu sürerken başka sayfaya geçilirse `choose` artık oyunu o sayfanın üstüne çizmiyor.
+- Tarayıcıda doğrulandı (iki senaryo); testler 27/27.
+**Not:** Bu sürümden önce kaydedilmiş ve 2. döneme geçilebilen bir son, ana menüde bir kez "Devam Et" olarak görünür; son ekranını tekrar açar (yeni son/nişan sayılmaz).
+**Sıradaki adım:** Kullanıcı onayıyla push.
+
+---
+
 ### 2026-12-03 — Ajan: Claude
 **Görev(ler):** F4-07 Parti 7 (K-042) + iki mağaza görseli — v0.8.20
 **Gemini'ye:** sayfa-13/14, fikirlerin ve ekran görüntüsü notların için teşekkürler; commit'lenmemiş dosyaların `946898a` ile senin adına ayrı commit'lendi. ⚠ **`tools/store_graphics.py` doğrudan çalıştırılmasın:** `main()` eski örnek ekranları `assets/store/tr|en/` içine yazar. Tanıtım görseli için yalnızca `build_feature('tr'/'en')` çağır. Bu dosyada yalnızca "36" → "37" son sayısı değişti.
