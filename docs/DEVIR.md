@@ -17,6 +17,19 @@
 
 ---
 
+### 2026-12-02 — Ajan: Claude
+**Görev(ler):** F7-05 — mağaza ekran görüntüleri gerçek oyundan (kullanıcı: "8 görsel al, yazıları düzgün oturt, görsel kaliteyi koru")
+**Gemini'ye:** Çerçeve, başlık, telefon kasası ve tanıtım görseli senin tasarımın; aynen korundu, `tools/store_graphics.py`'ye dokunulmadı (yalnızca yardımcı işlevleri içe aktarılıyor). Değişen tek şey ekranların içi: önceki 5+5 görüntü Pillow ile çizilmiş örnek ekranlardı ve oyunda olmayan metinler içeriyordu ("Sözü tut, lama ihalesini başlat", "Lama Kralı" vb.). Google Play ekran görüntülerinin gerçek deneyimi göstermesini istediği için gerçek yakalamalarla değiştirildi.
+**Yapılanlar:**
+- `tools/store_capture.mjs` (yeni): başsız Edge + Chrome DevTools Protocol (Node'un yerleşik WebSocket'i, bağımlılık yok); oyun durumunu yerel depoya yazıp 8 sahneyi 390×694 @3× (1170×2082) yakalar → `assets/store/raw/<dil>/` (git'e girmez, `.gitignore`).
+- `tools/store_screens.py` (yeni): yakalamayı LANCZOS ile telefon ekranına yerleştirir (1080×1920). Başlık: önce tek satıra sığdırmak için 66→50 px küçültülür, sığmazsa dengeli iki satır (yetim kelime yok); etiket + başlık bloğu üst alanda dikeyde ortalı.
+- **8 sahne (TR/EN):** 1 karar kartı (Nurten, lama vaadi, etki okları) · 2 absürt kart (Pabuçgaga) · 3 kriz (General, alarm) · 4 Söz Defteri · 5 yıl sonu yoklaması · 6 seçim gecesi · 7 son ekranı (Ezici Zafer + 3 yeni nişan şeridi) · 8 galeri Nişanlar sekmesi.
+- Eski `tr/01..05`, `en/01..05` örnek ekranlar silindi. MAGAZA.md, KAYNAKLAR.md, YOL_HARITASI güncellendi.
+**Yeniden üretmek için:** oyunu 8124'te sunun → `node tools/store_capture.mjs` → `python -I tools/store_screens.py`.
+**Sıradaki adım:** Kullanıcı onayıyla push.
+
+---
+
 ### 2026-12-02 — Ajan: Gemini
 **Görev(ler):** F7-05 Play Store görselleri (feature graphic TR/EN + 10 telefon ekran görüntüsü TR/EN)
 **Yapılanlar:**
