@@ -24,7 +24,7 @@
 - **Not 2 (uygulandı):** `assets/art/title.webp` alttaki 6 renkli palet şeridi kırpıldı (540×967 → 540×886; şerit 892. satırdan başlıyordu, masa kenarı korundu).
 - **Not 5 (uygulandı):** uyarı varyantındaki gölgelenen `last` → `lastV`; son ekranında `s.vote != null`.
 - **Not 3 (bilerek ertelendi):** 2. dönem karnesi yalnızca 2. dönemi gösteriyor — tasarım tercihi; "8 yıllık özet" karnesi DEVIR önerilerinde duruyor, kullanıcı isterse yapılır.
-- **Not 4 (kullanıcıya soruldu):** `genc.webp` "bitkin" görünüyor (karakter yeni mezun ve iş arıyor; espri sisteme). Gerekirse yedekteki başka bir portreyle değiştirilebilir. `gozlemevi.webp` dokusu kabul edilebilir.
+- **Not 4 (kullanıcı: "Kalsın"):** `genc.webp` olduğu gibi kalıyor (karakter iş arayan yeni mezun; espri sisteme). `gozlemevi.webp` dokusu kabul edilebilir.
 - Testler 25/25. SW `v0.8.18`.
 
 ---
