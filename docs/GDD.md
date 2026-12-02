@@ -66,6 +66,8 @@ Ana kriz dallarına bağlı özel sonlar (ör. "Halkın kahramanı", "Seçimi ip
 ### 7.4 Gizli/absürt sonlar
 Nadir koşullarla açılır (ör. ülkeyi yanlışlıkla danışmanın kedisine devretmek, zaman döngüsü).
 
+- **G6 Çukur Cumhuriyeti (K-042):** Çukur hiç kapatılmaz (müze ya da süre) → büyür → saray dibe taşınır (`y-cukur`) → yeni başkent ilan edilir.
+
 ### 7.5 Adalet kuralları (tüm erken sonlar için)
 1. **Önce uyarı:** Erken son öncesinde işaretler gelir (danışman uyarısı, yoklama, söylenti kartı).
 2. **Kriz zinciri:** Eşik aşılınca 1–3 kartlık kurtulma şansı verilir; başarısız olunursa son gelir.

@@ -4,7 +4,7 @@
 // Çıktı: assets/store/raw/<dil>/<sahne>.png (390×694 CSS px, 3× → 1170×2082). Çerçeve/başlık: tools/store_screens.py
 // Bağımlılık yok: Edge/Chrome başsız (headless) açılır, Chrome DevTools Protocol'e Node'un yerleşik WebSocket'iyle bağlanılır.
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -22,8 +22,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 const exe = BROWSERS.find(existsSync);
 if (!exe) { console.error('Edge/Chrome bulunamadı'); process.exit(1); }
-const profile = join(tmpdir(), 'oneday-store-capture');
-rmSync(profile, { recursive: true, force: true });
+const profile = mkdtempSync(join(tmpdir(), 'oneday-store-capture-'));
 const browser = spawn(exe, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   '--no-first-run', '--no-default-browser-check', '--mute-audio', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 
@@ -86,8 +85,8 @@ async function setup(lang, build, { cont = true, settings = {}, extra = '' } = {
 // Kartın yazı efektini bitir
 const finishText = () => js(`document.querySelector('#card')?.click();`);
 
-const LEDGER_FLAGS = `s.flags = { llama: 'kept', circle: 'necla', branch: 'A', lamaBorsa: true, peynirYol: 'diplomasi', robotBakan: true, cayKarari: true, balikta: true };
-  s.flagAt = { llama: 2, circle: 3, branch: 13, lamaBorsa: 14, robotBakan: 17, cayKarari: 21 }; s.pending = [{ id: 'y-balik', at: 23 }];`;
+const LEDGER_FLAGS = `s.flags = { llama: 'kept', circle: 'necla', branch: 'A', lamaBorsa: true, balikta: true };
+  s.flagAt = { llama: 2, circle: 3, branch: 13, lamaBorsa: 14 }; s.pending = [{ id: 'y-balik', at: 23 }];`;
 
 const SCENES = [
   ['01', async (lang) => { // Hikâye kartı: lama vaadi (etki okları)
@@ -120,8 +119,10 @@ const SCENES = [
     await setup(lang, `s.month = 49; s.act = 3; s.polls = [{ m: 12, p: 53 }, { m: 24, p: 55 }, { m: 36, p: 57 }]; s.stats = { halk: 70, hazine: 62, duzen: 64, itibar: 66 }; s.flags = { llama: 'kept', branch: 'B', rakip: 'general' }; s.rel.general = 70;`);
     await sleep(2400);
   }],
-  ['07', async (lang) => { // Son ekranı: Ezici Zafer + yeni nişan şeridi
-    await setup(lang, `s.month = 49; s.act = 3; s.polls = [{ m: 12, p: 56 }, { m: 24, p: 59 }, { m: 36, p: 63 }]; s.stats = { halk: 86, hazine: 74, duzen: 72, itibar: 75 }; s.flags = { llama: 'kept', branch: 'B', peynirAnlasma: true, rakip: 'kasirga' }; s.rel.necla = 84;`);
+  ['07', async (lang) => { // Son ekranı: Ezici Zafer + yeni nişanlar (EN'de iki: üçü sığmıyor)
+    await setup(lang, `s.month = 49; s.act = 3; s.polls = [{ m: 12, p: 56 }, { m: 24, p: 59 }, { m: 36, p: 63 }]; s.stats = { halk: 86, hazine: 74, duzen: 72, itibar: 75 }; s.flags = { llama: 'kept', branch: 'B', peynirAnlasma: true, rakip: 'kasirga' }; ${lang === 'tr' ? 's.rel.necla = 84;' : ''}`);
+    // "Bir dahaki sefere" ipucu rastgele; kadraj her üretimde aynı kalsın
+    await js(`Math.random = () => ${lang === 'tr' ? 0 : 0.99};`);
     await js(`document.querySelector('.election').click();`);
     await sleep(1400);
     await js(`document.querySelector('[data-act="cont"]').click();`);
@@ -146,6 +147,10 @@ try {
     }
   }
 } finally {
+  // Tüm tarayıcı süreçleri kapansın (yalnızca üst süreci öldürmek alt süreçleri ve profil kilidini bırakıyor)
+  const gone = new Promise(r => browser.once('exit', r));
+  await send('Browser.close').catch(() => browser.kill());
   ws.close();
-  browser.kill();
+  await Promise.race([gone, sleep(5000)]);
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* geçici klasör; sonra silinir */ }
 }

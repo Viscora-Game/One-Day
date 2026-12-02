@@ -6,6 +6,10 @@
 //              setStat (istatistiği sabitle), res (sonuç metni), end (son id), rescue (krizde tek kurtuluş)
 // Metinde {lider} oyuncunun adıyla değişir.
 
+// Çukur hâlâ açık mı (Parti 7) · bir bayrağın üzerinden geçen ay (2. dönem dahil; motor flagAt'i mutlak ayla yazar)
+const pitOpen = (s) => !s.flags.cukurKapali && !s.flags.cukurTasinma;
+const since = (s, flag) => s.month + ((s.term || 1) - 1) * 48 - (s.flagAt?.[flag] ?? Infinity);
+
 export const CARDS = [
   // ───────────── PERDE 1 — İLK YIL ─────────────
   // Yemin töreni: 'group' aynı olan varyantlardan biri rastgele gelir
@@ -326,7 +330,7 @@ export const CARDS = [
     choices: [{ t: 'Zam ver', fx: { hazine: -7, duzen: 6, halk: 3 } }, { t: 'Herkes kendi çayını yapsın', fx: { duzen: -8, hazine: 2 } }] },
   { id: 'r-fabrika', kind: 'routine', who: 'isinsan', text: 'Şehrin ortasına dev bir fabrika kurmak istiyorum. İş, para, bolluk! Biraz duman, o kadar.',
     choices: [{ t: 'İzin ver', fx: { hazine: 10, halk: -6 }, rel: { isinsan: 10 } }, { t: 'Şehir dışına kur', fx: { hazine: 3, halk: 2 }, rel: { isinsan: -5 } }] },
-  { id: 'r-ihale', kind: 'routine', who: 'isinsan', text: 'Saray çukurunu kapatma ihalesini bana verin, ihaleye katılan tek kişi zaten benim.',
+  { id: 'r-ihale', kind: 'routine', when: s => pitOpen(s), who: 'isinsan', text: 'Saray çukurunu kapatma ihalesini bana verin, ihaleye katılan tek kişi zaten benim.',
     choices: [{ t: 'Ver gitsin', fx: { hazine: -4, duzen: 3 }, add: { scandal: 1 }, rel: { isinsan: 15 }, res: 'Yıldız Mikrofon bu ihaleyi not aldı. Çukur hâlâ açık.' }, { t: 'Açık ihale yap', fx: { hazine: -6, itibar: 3 }, rel: { isinsan: -10 } }] },
   { id: 'r-okul', kind: 'routine', who: 'necla', text: 'Okullarda ders kitapları 30 yıllık. Haritalarda hâlâ "burada ejderhalar var" yazıyor.',
     choices: [{ t: 'Yeni kitap bastır', fx: { hazine: -8, halk: 6, itibar: 2 } }, { t: 'Ejderhalar da kültürdür', fx: { halk: -4 } }] },
@@ -376,8 +380,8 @@ export const CARDS = [
   // ───────────── ABSÜRT OLAYLAR ─────────────
   { id: 'x-guvercin', kind: 'absurd', who: 'spiker', text: 'Meclise bir güvercin girdi ve oylamada "evet" düğmesine bastı. Yasa kabul edildi. Konusu: güvercin hakları.',
     choices: [{ t: 'Yasa geçerlidir', fx: { halk: 6, duzen: -5 } }, { t: 'Oylamayı tekrarlayın', fx: { duzen: 4, halk: -3 } }] },
-  { id: 'x-cukur', kind: 'absurd', who: 'koruma', text: 'Saray önündeki çukur büyüdü. Turistler fotoğraf çekiyor. Birisi içine kafe açtı.',
-    choices: [{ t: 'Çukuru turistik alan ilan et', fx: { itibar: 4, hazine: 5, duzen: -3 } }, { t: 'Nihayet kapatın şunu', fx: { hazine: -6, duzen: 4 } }] },
+  { id: 'x-cukur', kind: 'absurd', when: s => pitOpen(s) && !s.flags.cukurMuze, who: 'koruma', text: 'Saray önündeki çukur büyüdü. Turistler fotoğraf çekiyor. Birisi içine kafe açtı.',
+    choices: [{ t: 'Çukuru turistik alan ilan et', fx: { itibar: 4, hazine: 5, duzen: -3 }, set: { cukurMuze: true } }, { t: 'Nihayet kapatın şunu', fx: { hazine: -6, duzen: 4 }, set: { cukurKapali: true, cukurMuze: false, cukurSure: false } }] },
   { id: 'x-mars', kind: 'absurd', who: 'spiker', text: 'Deterjan reklamı müziği, yemin töreninden sonra listelerde 1 numara oldu. Şirket telif istiyor.',
     choices: [{ t: 'Resmî marş yapalım', fx: { halk: 7, itibar: -6 } }, { t: 'Telifi öde, unut', fx: { hazine: -5 } }] },
   { id: 'x-tost', kind: 'absurd', who: 'isinsan', text: 'Dünyanın en büyük tostunu yapıp rekor kırmak istiyoruz. Ülkenin tüm kaşarına ihtiyacımız var.',
@@ -626,10 +630,10 @@ export const CARDS = [
       { t: 'Zorunlu ders olsun', fx: { halk: 3, itibar: -3, duzen: -2 }, res: 'İlk sınavın tek sorusu: "Lama nedir?" Sınıf ortalaması %100. Lama sınava girmedi.' },
       { t: 'Seçmeli olsun', fx: { duzen: 2 } },
     ] },
-  { id: 'p5-mahkeme', kind: 'routine', from: 10, who: 'baykus',
+  { id: 'p5-mahkeme', kind: 'routine', from: 10, when: s => pitOpen(s), who: 'baykus',
     text: 'Yüksek Mahkeme saray çukuru davasında kararını verdi: çukur anayasaya aykırı. Karara uyacak mısınız {lider}?',
     choices: [
-      { t: 'Karara uy, çukuru kapat', fx: { hazine: -6, itibar: 6, duzen: 2 }, res: 'Çukur kapandı. Yıllardır içine düşen bakanlar bir tören düzenledi.' },
+      { t: 'Karara uy, çukuru kapat', fx: { hazine: -6, itibar: 6, duzen: 2 }, set: { cukurKapali: true, cukurMuze: false, cukurSure: false }, res: 'Çukur kapandı. Yıllardır içine düşen bakanlar bir tören düzenledi.' },
       { t: 'Kararı "yorumla"', fx: { itibar: -6, duzen: 2 }, add: { authority: 1 }, key: true, res: 'Yorumunuza göre çukur "anayasal bir girinti". Yargıç Peçeli başını 270 derece çevirip size baktı.' },
     ] },
   { id: 'p5-gece', kind: 'absurd', who: 'baykus',
@@ -668,6 +672,86 @@ export const CARDS = [
       { t: 'Ulusal yüzme kursu aç', fx: { hazine: -4, halk: 4 } },
       { t: 'Gemilere can simidi dağıt', fx: { hazine: -1, itibar: -2 }, res: 'Donanma artık denize can simidiyle iniyor. Uzaktan bakınca bir havuz partisine benziyor.' },
     ] },
+  // ───────────── PARTİ 7 — çukur, vergi, hava, marş (Gemini'nin fikirlerinden) ─────────────
+  // Çukur zinciri: cukurMuze / cukurSure → çukur büyür → y-cukur (son yolu, G6). cukurKapali zinciri bitirir.
+  { id: 'p7-cukur1', kind: 'routine', from: 5, weight: 2, when: s => pitOpen(s) && !s.flags.cukurMuze, who: 'kaplumbaga',
+    text: 'Saray önündeki çukur haritalara "Tuhafya Kanyonu" diye girdi {lider}. Kapatma planım hazır. Acele etmezsek dört yılda biter.',
+    choices: [
+      { t: 'Hemen kapatın', fx: { hazine: -7, duzen: 4, halk: -2 }, set: { cukurKapali: true, cukurMuze: false, cukurSure: false }, key: true, res: 'Çukur kapandı. Halk imza topladı: "Alışmıştık."' },
+      { t: 'Tarihî çukur ilan et, bilet kes', fx: { hazine: 6, duzen: -3 }, set: { cukurMuze: true }, key: true, res: 'Çukur Müzesi açıldı. Rehberli tur üç dakika sürüyor: "Burası çukur."' },
+      { t: 'Müdüre dört yıl daha ver', fx: { halk: 1, duzen: -2 }, set: { cukurSure: true }, key: true, res: 'Müdür teşekkür etmek için ayağa kalktı. Öğleden sonra kalkmış olur.' },
+    ] },
+  { id: 'p7-cukur2', kind: 'routine', weight: 5, when: s => pitOpen(s) && s.flags.cukurMuze && since(s, 'cukurMuze') >= 3, who: 'elci',
+    text: 'Çukur Müzenizi gezerken çukura düştüm. Manzara güzel, akustik harika. Yalnız çıkış tabelası göremedim.',
+    choices: [
+      { t: 'Törenle merdiven indir', fx: { hazine: -4, itibar: 4 }, res: 'Merdiven bandoyla indirildi. Kont çıkarken sertifikasını da aldı: "Çukur Dostu".' },
+      { t: '"Düşmek bilete dahil."', fx: { hazine: 4, itibar: -6 }, res: 'Kont bileti çerçeveletti. Komşu Krallık ise bir protesto notası çerçeveletti.' },
+    ] },
+  { id: 'p7-cukur3', kind: 'absurd', from: 18, weight: 4, when: s => pitOpen(s) && ((s.flags.cukurMuze && since(s, 'cukurMuze') >= 5) || (s.flags.cukurSure && since(s, 'cukurSure') >= 5)), who: 'kaplumbaga',
+    text: 'Çukur büyüdü {lider}. Sarayın doğu kanadı içeri eğildi. İki seçeneğimiz var: çukuru kapatmak ya da sarayı aşağı taşımak. İkincisi yokuş aşağı, daha kolay.',
+    choices: [
+      { t: 'Sarayı çukurun dibine taşı', fx: { duzen: -2 }, set: { cukurTasinma: true }, next: { id: 'y-cukur', in: 2 }, key: true, res: 'Nakliyeciler saraydan eşya bırakmaya başladı. Bırakmak derken, gerçekten bırakıyorlar.' },
+      { t: 'Bu sefer gerçekten kapatın', fx: { hazine: -10, duzen: 5 }, set: { cukurKapali: true, cukurMuze: false, cukurSure: false }, key: true, res: 'Çukur kapandı. Müdür "Vaktinden önce bitti" dedi. Gözleri doldu; yavaş yavaş.' },
+    ] },
+  // Yaratıcı vergiler: seçilen vergi deftere yazılır, birkaç ay sonra Nurten'den tepki gelir
+  { id: 'p7-vergi', kind: 'routine', from: 4, weight: 5, when: s => s.stats.hazine <= 35 && !s.flags.vergi, who: 'kirpi',
+    text: 'Kasa boş {lider}. Üç yeni vergi hazırladım. Üçü de yasal; ikisini dün gece yasallaştırdım. Hangisi?',
+    choices: [
+      { t: 'Gölge vergisi', fx: { hazine: 12, halk: -6 }, set: { vergi: 'golge' }, key: true, res: 'Gölgesi uzun olanlar akşamüstü daha çok ödüyor. Kısa boylular ilk kez memnun.' },
+      { t: 'Lama tüyü vergisi', fx: { hazine: 9, halk: -3, duzen: -2 }, set: { vergi: 'tuy' }, key: true, res: 'Müfettişler tüyleri tek tek sayıyor. Bir lama sayımın ortasında hapşırdı; baştan başladılar.' },
+      { t: 'Pazartesi şikâyet vergisi', fx: { hazine: 10, halk: -5, duzen: 2 }, set: { vergi: 'sikayet' }, key: true, res: 'Pazartesileri ülke sessiz. Salı günleri dayanılacak gibi değil.' },
+    ] },
+  { id: 'p7-vergi-golge', kind: 'routine', weight: 6, when: s => s.flags.vergi === 'golge' && since(s, 'vergi') >= 3, who: 'nurten',
+    text: 'Evladım, herkes pazara öğlen tam on ikide geliyor; o saatte gölge yokmuş. Tezgâhların önü kıyamet. Kaldırsan şu vergiyi?',
+    choices: [
+      { t: 'Gölge vergisini kaldır', fx: { hazine: -5, halk: 7 }, rel: { nurten: 8 }, set: { vergi: false }, res: 'Halk gölgesine kavuştu. Ağaçların altında yer kalmadı.' },
+      { t: 'Vergi kalsın', fx: { hazine: 4, halk: -4 }, rel: { nurten: -8 }, res: 'Nurten Teyze şemsiyesini kapattı. Protesto değil; gölgesi küçülsün diye.' },
+    ] },
+  { id: 'p7-vergi-tuy', kind: 'routine', weight: 6, when: s => s.flags.vergi === 'tuy' && since(s, 'vergi') >= 3, who: 'nurten',
+    text: 'Evladım, millet vergiden kaçmak için lamaları tıraş ediyor. Bütün lamalar üşüyor. Benimki battaniyeyle geziyor.',
+    choices: [
+      { t: 'Tüy vergisini kaldır', fx: { hazine: -4, halk: 6 }, rel: { nurten: 8 }, set: { vergi: false }, res: 'Lamalar tüylenmeye başladı. Sayın Lama teşekkür için saraya kadar geldi; tükürmeden döndü.' },
+      { t: 'Battaniyeyi de vergile', fx: { hazine: 5, halk: -5 }, rel: { nurten: -10 }, res: 'Müfettiş Dikenli battaniye ipliklerini saymaya başladı.' },
+    ] },
+  { id: 'p7-vergi-sikayet', kind: 'routine', weight: 6, when: s => s.flags.vergi === 'sikayet' && since(s, 'vergi') >= 3, who: 'nurten',
+    text: 'Evladım, pazartesileri kimse şikâyet edemediği için bütün dertler salıya kaldı. Salı sırası üç mahalleyi dolanıyor.',
+    choices: [
+      { t: 'Şikâyet vergisini kaldır', fx: { hazine: -5, halk: 7 }, rel: { nurten: 8 }, set: { vergi: false }, res: 'Pazartesi günü herkes şikâyet etti. En çok da verginin kalktığından.' },
+      { t: 'Salıyı da vergiye ekle', fx: { hazine: 5, halk: -6 }, rel: { nurten: -10 }, res: 'Çarşamba günü ülkenin en kalabalık günü oldu.' },
+    ] },
+  { id: 'p7-kirpi', kind: 'routine', from: 8, who: 'kirpi',
+    text: 'Denetim sırası size geldi {lider}. Çekmecenizde kayıtsız on dört ataş tespit ettim. Bir de bisküvi. Açıklama bekliyorum.',
+    choices: [
+      { t: 'Çekmeceyi aç, hepsini beyan et', fx: { hazine: -2, itibar: 4, duzen: 2 }, res: 'Ataşlar kayda geçti. Bisküvi delil olarak yendi.' },
+      { t: '"Devlet sırrı."', fx: { hazine: 3 }, add: { scandal: 1 }, res: 'Müfettiş Dikenli başını salladı ve deftere tek kelime yazdı: "Kırıntı".' },
+    ] },
+  { id: 'p7-yagmur', kind: 'routine', from: 3, when: s => !s.flags.gunesli, who: 'meteoroloji',
+    text: 'İki haftadır yağmur yağıyor {lider}. Ben "açık" demiştim. Halk bana, ben de size bakıyorum.',
+    choices: [
+      { t: 'Herkese devlet şemsiyesi', fx: { hazine: -7, halk: 6 }, res: 'Şemsiyeler dağıtıldı. Hepsi aynı renk; sokaklar yürüyen bir çatıya benziyor.' },
+      { t: '"Bugün resmen güneşli" kararnamesi', fx: { duzen: 5, halk: -5 }, set: { gunesli: true }, key: true, res: 'Kararname yayımlandı. Memurlar yağmurda güneş gözlüğüyle işe geldi.' },
+      { t: 'Baraj ve kanal yatırımı', fx: { hazine: -9, duzen: 4, itibar: 3 } },
+    ] },
+  { id: 'p7-gunesli', kind: 'absurd', weight: 14, when: s => s.flags.gunesli && since(s, 'gunesli') >= 2, who: 'meteoroloji',
+    text: 'Kararnameye göre hâlâ güneşli {lider}. Halk yağmurda güneş kremi sürüyor; köpürüyor. Bulutlar ise karara uymuyor.',
+    choices: [
+      { t: 'Kararnameyi kaldır', fx: { duzen: -3, halk: 4, itibar: 2 }, set: { gunesli: false }, res: 'Yağmur yeniden yasal. Dakikalar sonra güneş açtı.' },
+      { t: 'Bulutlara tebligat gönder', fx: { halk: 2, itibar: -4 }, set: { gunesli: false }, res: 'Tebligat uçurtmayla iletildi. Bulut imzalamadı ama dağıldı; hukukçular bunu kabul saydı.' },
+    ] },
+  { id: 'p7-mars', kind: 'routine', from: 3, who: 'kugu',
+    text: 'Ulusal marşımızın sözlerini kimse bilmiyor {lider}. Törenlerde herkes bir deterjan reklamının müziğini mırıldanıyor. Kültür adına bir karar şart.',
+    choices: [
+      { t: 'Ciddi bir senfoni ısmarla', fx: { hazine: -7, itibar: 6 }, res: 'Senfoni dört saat sürüyor. Halk ilk üç notada ayağa kalkıyor, son üç notada da uyanıyor.' },
+      { t: 'Reklam müziğini marş yap', fx: { halk: 7, itibar: -5 }, res: 'Marş değişti. Artık törenlerden sonra herkesin canı çamaşır yıkamak istiyor.' },
+      { t: 'Halka açık beste yarışması', fx: { hazine: -2, halk: 4 }, res: 'Mahalleden bir çocuğun flüt bestesi kazandı. İki nota, ama ikisi de doğru.' },
+    ] },
+  { id: 'p7-opera', kind: 'absurd', from: 7, who: 'kugu',
+    text: 'Ulusal Opera\'nın yeni tenoru bir lama {lider}. Biletler tükendi. Eleştirmenler "cesur" diyor; ön sıra "ıslak" diyor.',
+    choices: [
+      { t: 'Operayı destekle', fx: { hazine: -4, itibar: 5 }, res: 'Lama üçüncü perdede sahneyi terk etti. Seyirci bunu eserin doruğu sandı.' },
+      { t: 'İnsan tenor bulun', fx: { halk: -3, duzen: 2 }, res: 'Yeni tenor sahneye çıktı. Salon beş dakika boyunca lamayı alkışladı.' },
+    ] },
+
   // ───────────── İKİNCİ DÖNEM (K-040) ─────────────
   // term: 2 → yalnızca ikinci dönemde gelir. Ay numaraları dönemin içindedir (1–48).
   // Perde I: Balayı bitti · Perde II: Miras Meselesi (Ay 12'de proje seçilir) · Perde III: Son Düzlük (Ay 30 dönem sınırı)
@@ -984,6 +1068,12 @@ export const CARDS = [
     choices: [
       { t: 'Devam, tek yön', end: 'E11', key: true },
       { t: 'İn, saraya dön', fx: { itibar: -4, halk: -3 }, add: { scandal: 1 }, set: { ekspreste: false }, res: 'Sabah sarayda kahvaltı ediyordunuz. Ama Yıldız Mikrofon bir fotoğraf buldu: peynir vagonunda siz.' },
+    ] },
+  { id: 'y-cukur', kind: 'absurd', followup: true, who: 'kaplumbaga',
+    text: 'Taşınma bitti {lider}. Makam odanız çukurun dibinde. Halk da tezgâhlarıyla arkanızdan indi. Manzara yalnızca gökyüzü. Burayı başkent yapalım mı?',
+    choices: [
+      { t: 'Yeni başkenti ilan et', end: 'G6', key: true },
+      { t: 'Merdiven getirin, çıkıyoruz', fx: { hazine: -8, halk: -3, duzen: 3 }, set: { cukurTasinma: false, cukurKapali: true, cukurMuze: false, cukurSure: false }, key: true, res: 'Herkes yukarı çıktı. Merdiven sırası iki hafta sürdü; yarısında biri çay ocağı açtı. Çukur da arkanızdan kapatıldı.' },
     ] },
   { id: 'y-atas', kind: 'absurd', followup: true, who: 'karga',
     text: 'Müze dünya turizminin merkezi oldu. Yönetim kurulu bir teklif sunuyor: liderliği bırakın, baş küratör olun. Sayıştay olarak söyleyeyim; maaşı daha iyi.',

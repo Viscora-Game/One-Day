@@ -214,9 +214,9 @@ def build_feature(lang):
 
     # Alt özellik hapları
     pills = (
-        ["36 SON", "2 DÖNEM", "ÇEVRİMDIŞI"]
+        ["37 SON", "2 DÖNEM", "ÇEVRİMDIŞI"]
         if tr else
-        ["36 ENDINGS", "2 TERMS", "OFFLINE"]
+        ["37 ENDINGS", "2 TERMS", "OFFLINE"]
     )
     px_cur = tx
     f_pill = font_mono(15)

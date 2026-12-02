@@ -21,7 +21,7 @@ Her ay bir kişi kapını çalar: kıdemli bürokrat Necla Hanım, geçit tören
 ■ 4 GÖSTERGE, TEK DENGE
 Halk, Hazine, Düzen ve İtibar. Birini kurtarırken diğerini kaybedebilirsin. Bir gösterge sıfıra inerse ülke krize girer ve kurtulmak için tek bir şansın olur.
 
-■ 36 FARKLI SON
+■ 37 FARKLI SON
 Seçim gecesi zafer ya da yenilgi… ya da çok daha önce: darbe, iflas, uzaylılar tarafından kaçırılmak, robot bakan tarafından "güncellenmek" ya da ülkeyi yanlışlıkla kedinin yönetmesi. Sonlar galerisini doldurabilecek misin?
 
 ■ DÖRT BÜYÜK KRİZ
@@ -57,7 +57,7 @@ Every month someone knocks on your door: a veteran bureaucrat, a parade-obsessed
 ■ FOUR GAUGES, ONE BALANCE
 People, Treasury, Order and Prestige. Save one and you may lose another. If a gauge hits zero the nation falls into crisis — and you get one chance to recover.
 
-■ 36 DIFFERENT ENDINGS
+■ 37 DIFFERENT ENDINGS
 Victory or defeat on election night… or something much earlier: a coup, bankruptcy, alien abduction, being "updated" by a robot minister, or the cat accidentally taking over. Can you fill the endings gallery?
 
 ■ FOUR GREAT CRISES

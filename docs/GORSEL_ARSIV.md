@@ -115,3 +115,14 @@ Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real
 | sayfa-14 r1c0 | ✅ Hazır | **Kunduz Baraj & Enerji Mühendisi** (pirinç pergel) | Elektrik kesintisi, baraj/enerji krizi |
 | sayfa-14 r1c1 | ✅ Hazır | **Porsuk Maden Sendikası Lideri** (sönük pirinç fener) | Maden, yeraltı metrosu, işçi grevi |
 | sayfa-14 r1c2 | ✅ Hazır | **Pelikan Gümrük Müdürü** (damga/kaşe) | Gümrük, lama ithalatı, kaçak peynir *(lamba sağda — keserken yatay çevirip `FLIP_LEFT_RIGHT` ile sola alınabilir)* |
+
+## ✅ Parti 7 — oyuna eklenenler (2026-12-03)
+
+| Hücre | Karakter (`id`) | Not |
+|---|---|---|
+| sayfa-13 r1c1 | `kaplumbaga` Müdür Ağırkabuk — Yol ve İmar Müdürü | Çukur zinciri, G6 sonu |
+| sayfa-13 r1c0 | `kirpi` Müfettiş Dikenli — Vergi Müfettişi | Yaratıcı vergiler |
+| sayfa-13 r0c1 | `meteoroloji` Nimet Parçalıbulut — Meteoroloji Müdürü | Güneşli gün kararnamesi |
+| sayfa-13 r1c2 | `kugu` Bakan Kuğu — Kültür Bakanı | Marş, opera |
+
+**Yedekte:** sayfa-13 r0c0 (aşçı), r0c2 (demiryolu); sayfa-14'ün tamamı.

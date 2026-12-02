@@ -43,6 +43,11 @@ export const CHARACTERS = {
   arsivci:  { name: 'Rüştü Mürekkep',        title: 'Devlet Arşivi Müdürü' },
   gozlemevi:{ name: 'Dr. Leyla Açıölçer',    title: 'Ulusal Gözlemevi' },
   kase:     { name: 'Saniye Kaşe',           title: 'Personel Dairesi Başkanı' },
+  // Parti 7 — Gemini'nin yedek sayfası (assets/raw/arsiv/sayfa-13)
+  kaplumbaga: { name: 'Müdür Ağırkabuk',     title: 'Yol ve İmar Müdürü' },
+  kirpi:    { name: 'Müfettiş Dikenli',      title: 'Vergi Müfettişi' },
+  meteoroloji: { name: 'Nimet Parçalıbulut', title: 'Meteoroloji Müdürü' },
+  kugu:     { name: 'Bakan Kuğu',            title: 'Kültür Bakanı' },
 };
 
 export const STATS = {

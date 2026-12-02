@@ -27,7 +27,7 @@ export const UI = {
       'Bir gösterge sıfıra inerse ülke krize girer. Kurtulmak için <b>tek bir şansınız</b> olur.',
       'Kararlarınız unutulmaz: aylar sonra karşınıza geri dönebilir. Menüdeki <b>Söz Defteri</b> verdiğiniz sözleri ve açık dosyaları, <b>Kabine Dosyası</b> kimin size ne kadar güvendiğini gösterir.',
       '48 ay sonunda seçim gecesi gelir. Ya da… daha önce bambaşka bir son.',
-      '36 farklı son ve 9 nişan var (galeride). Seçimi kazanırsanız ikinci döneme devam edebilirsiniz. Hepsini bulabilir misiniz?',
+      '37 farklı son ve 9 nişan var (galeride). Seçimi kazanırsanız ikinci döneme devam edebilirsiniz. Hepsini bulabilir misiniz?',
     ],
     introPages: [
       'Sıradan bir vatandaştınız. Arkadaşlarınızla şaka olsun diye bir parti kurdunuz: <b>Lama Partisi</b>.',
@@ -193,7 +193,7 @@ export const UI = {
       'If a gauge hits zero the country falls into crisis. You get <b>one chance</b> to recover.',
       'Your decisions are not forgotten: they may come back months later. In the menu, the <b>Promise Book</b> lists your promises and open files, and the <b>Cabinet File</b> shows who trusts you and how much.',
       'After 48 months comes election night. Or… a very different ending before that.',
-      'There are 36 endings and 9 badges (see the gallery). Win the election and you can carry on into a second term. Can you find them all?',
+      'There are 37 endings and 9 badges (see the gallery). Win the election and you can carry on into a second term. Can you find them all?',
     ],
     introPages: [
       'You were an ordinary citizen. As a joke, you and your friends founded a party: <b>the Llama Party</b>.',

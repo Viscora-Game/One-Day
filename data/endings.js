@@ -125,6 +125,10 @@ export const ENDINGS = {
     text: 'Ulusal Ataş Müzesi açıldı ve dünya turizminin merkezi oldu. Görevi bırakıp müzenin baş küratörü oldunuz. Her sabah 4 milyar ataşı tek tek sayıyorsunuz; Necla Hanım arada bir uğrayıp form dolduruyor. Hiç bu kadar düzenli olmamıştınız.',
     hint: 'Ataşların kültür olduğunu savunun ve sonuna kadar arkasında durun.' },
 
+  G6: { cat: 'gizli', title: 'Çukur Cumhuriyeti', img: 'kaplumbaga', stamp: 'AŞAĞI İNDİ',
+    text: 'Başkent artık çukurun dibinde. Herkes yukarı baktığı için ülke ilk kez aynı görüşte. Müdür Ağırkabuk çukuru kapatma planı üzerinde hâlâ çalışıyor; plan biterse bu ciddi bir sorun olacak. Neyse ki daha dört yıl var.',
+    hint: 'Saray önündeki çukuru hiç kapatmayın. Büyüyünce de peşinden gidin.' },
+
   // ── İkinci dönem sonları (K-040): yalnızca ikinci dönemin seçiminde ──
   T1: { cat: 'donem', title: 'Üçüncü Dönem', img: 'baykus', stamp: 'YİNE SİZ',
     text: 'Seçimi kazandınız. Üçüncü dönem başladı; dördüncüsü de konuşulmaya başlandı. Anayasadaki "iki ve fazlası" maddesine bir de "ve dahası" eklendi. Bir gün uyandınız ve hâlâ lider sizsiniz. Ertesi gün de. Ondan sonraki gün de. Pamuk bile artık şaşırmıyor.',
@@ -140,5 +144,5 @@ export const ENDINGS = {
     hint: 'Dönem sınırına uyun ama veliahtınız seçimi kaybetsin.' },
 };
 
-export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'T1', 'T2', 'T3', 'T4', 'K1', 'N1', 'H10', 'H1', 'H2', 'H3', 'H8', 'H5', 'H6', 'H7', 'H9', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10', 'E11', 'G1', 'G2', 'G3', 'G4', 'G5'];
+export const ENDING_ORDER = ['S1', 'S2', 'S3', 'S4', 'T1', 'T2', 'T3', 'T4', 'K1', 'N1', 'H10', 'H1', 'H2', 'H3', 'H8', 'H5', 'H6', 'H7', 'H9', 'H4', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10', 'E11', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6'];
 export const CATEGORY_NAMES = { secim: 'Seçim', hikaye: 'Hikâye', erken: 'Erken Son', gizli: 'Gizli', donem: 'İkinci Dönem' };

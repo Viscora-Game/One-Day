@@ -85,7 +85,7 @@ SCREENS = {
         ("04", "04-defter", "SÖZ DEFTERİ", "Verdiğin sözler geri döner."),
         ("05", "05-yoklama", "KAMUOYU YOKLAMASI", "Halk her yıl sonunda not verir."),
         ("06", "06-secim", "48 AYIN HESABI", "Her şey seçim gecesi belli olur."),
-        ("07", "07-son", "36 FARKLI SON", "Kazan, kaybet ya da balığa çık."),
+        ("07", "07-son", "37 FARKLI SON", "Kazan, kaybet ya da balığa çık."),
         ("08", "08-nisanlar", "2 DÖNEM · 9 NİŞAN", "İkinci dönem seni bekliyor."),
     ],
     "en": [
@@ -95,7 +95,7 @@ SCREENS = {
         ("04", "04-promise-book", "THE PROMISE BOOK", "Your promises always come back."),
         ("05", "05-poll", "OPINION POLL", "The people grade you every year."),
         ("06", "06-election", "48 MONTHS LATER", "It all comes down to election night."),
-        ("07", "07-ending", "36 ENDINGS", "Win, lose or go fishing."),
+        ("07", "07-ending", "37 ENDINGS", "Win, lose or go fishing."),
         ("08", "08-badges", "2 TERMS · 9 BADGES", "Win, and a second term awaits."),
     ],
 }

@@ -26,6 +26,22 @@ export const LEDGER = [
     text: 'Peynir Ekspresi\'ndesiniz. Sonraki durak: bilinmiyor.' },
   { id: 'atasmuze', who: 'karga', tag: 'path', pending: 'y-atas', flag: 'atasMuze',
     text: 'Ulusal Ataş Müzesi açıldı. Müdürlük koltuğu hâlâ boş.' },
+  { id: 'cukur', who: 'kaplumbaga', tag: 'path', pending: 'y-cukur', flag: 'cukurTasinma',
+    text: 'Saray çukurun dibine taşınıyor. Kutular kolay iniyor.' },
+
+  // ── Çukur, vergi, hava (Parti 7) ──
+  { id: 'cukur-muze', who: 'kaplumbaga', tag: 'open', flag: 'cukurMuze', when: s => s.flags.cukurMuze && !s.flags.cukurTasinma,
+    text: 'Çukur tarihî ilan edildi. Biletler satılıyor; yara bandı da.' },
+  { id: 'cukur-sure', who: 'kaplumbaga', tag: 'open', flag: 'cukurSure', when: s => s.flags.cukurSure && !s.flags.cukurTasinma,
+    text: 'Çukur için müdüre dört yıl daha verildi. Çukur daha hızlı.' },
+  { id: 'vergi-golge', who: 'kirpi', tag: 'open', flag: 'vergi', when: s => s.flags.vergi === 'golge',
+    text: 'Gölge vergisi yürürlükte. Ülke öğlen sokağa çıkıyor.' },
+  { id: 'vergi-tuy', who: 'kirpi', tag: 'open', flag: 'vergi', when: s => s.flags.vergi === 'tuy',
+    text: 'Lama tüyü vergisi yürürlükte. Lamalar üşüyor.' },
+  { id: 'vergi-sikayet', who: 'kirpi', tag: 'open', flag: 'vergi', when: s => s.flags.vergi === 'sikayet',
+    text: 'Pazartesi şikâyet vergisi yürürlükte. Herkes salıyı bekliyor.' },
+  { id: 'gunesli', who: 'meteoroloji', tag: 'open', flag: 'gunesli', when: s => s.flags.gunesli,
+    text: 'Bugün resmen güneşli. Yağmurun haberi yok.' },
 
   // ── Lama sözü ──
   { id: 'lama-kept', who: 'nurten', tag: 'kept', flag: 'llama', when: s => s.flags.llama === 'kept',
