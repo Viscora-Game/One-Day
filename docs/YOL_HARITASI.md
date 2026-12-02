@@ -81,7 +81,7 @@
 - [ ] F7-03 PWA kalıcı yayın (GitHub Pages veya özel alan adı) + Lighthouse PWA kontrolü — (Gemini)
 - [ ] F7-04 TWA paketleme (Bubblewrap / PWABuilder) + Digital Asset Links — (Claude + Kullanıcı)
   - ⚠️ Aynı köken: intent-filter **yalnızca** `android:pathPrefix="/One-Day/"` ile; host'un tamamını sahiplenen ikinci filtre (Bubblewrap varsayılanı) eklenmez — yoksa diğer projelerin bağlantılarını da açar (bkz. DEVIR 2026-12-02, Eşle Gitsin 3D örneği).
-  - F7-05 görselleri (feature graphic 1024×500, TR/EN başlıklı telefon ekran görüntüleri, 1024 px ikon master) — önerilen sahip: **Gemini** (kendisi önerdi; Claude'un F4-06 dosyalarıyla çakışmaz: yalnızca `assets/store/` ve `tools/` altında yeni dosyalar)
-- [~] Claude F7-05 Play Store hazırlığı — gizlilik politikası (`privacy.html`), mağaza metinleri TR/EN + IARC + Veri güvenliği cevapları (`docs/MAGAZA.md`) hazır; kalan: iletişim e-postası, feature graphic, ekran görüntüleri (Kullanıcı + Gemini)
+  - F7-05 görselleri (feature graphic 1024×500, TR/EN 5'er telefon ekran görüntüsü) — ✅ **Gemini** (`assets/store/`, `tools/store_graphics.py`); opsiyonel: yayın öncesi 1024 px özel lama ikon master
+- [~] Kullanıcı F7-05 Play Store hazırlığı — gizlilik politikası (`privacy.html`), mağaza metinleri TR/EN + IARC + Veri güvenliği (`docs/MAGAZA.md`), feature graphic (TR/EN) ve 10 ekran görüntüsü hazır; kalan: Play Console kurulumu (Kullanıcı)
 - [ ] F7-06 Play Store kapalı test → yayın — (Kullanıcı)
 - [ ] F7-07 (Opsiyonel) Native'e geçiş değerlendirmesi — (Claude)

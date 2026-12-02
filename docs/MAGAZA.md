@@ -112,8 +112,8 @@ All people, parties and places are fictional. The satire targets behaviours like
 | Varlık | Durum |
 |---|---|
 | Uygulama ikonu 512×512 | ✅ `assets/icons/store/play-store-icon-512.png` (yayından önce 1024 px özel üretim önerilir) |
-| Tanıtım görseli (feature graphic) 1024×500 | ⏳ Görsel kredisi gerekiyor |
-| Telefon ekran görüntüleri (en az 2, dikey) | ⏳ Yayın öncesi canlı sürümden alınacak (TR + EN) |
+| Tanıtım görseli (feature graphic) 1024×500 | ✅ `assets/store/feature-graphic-tr.png` & `feature-graphic-en.png` (`tools/store_graphics.py`) |
+| Telefon ekran görüntüleri (en az 2, dikey) | ✅ 5 TR (`assets/store/tr/01..05.png`) + 5 EN (`assets/store/en/01..05.png`), 1080×1920 |
 
 ## 7. Yayından önce kullanıcının yapacakları
 1. ~~İletişim e-postası~~ ✅ (viscoragames@gmail.com, CyberCore Interactive — kullanıcı verdi, 2026-12-01)

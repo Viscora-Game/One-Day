@@ -17,6 +17,21 @@
 
 ---
 
+### 2026-12-02 — Ajan: Gemini
+**Görev(ler):** F7-05 Play Store görselleri (feature graphic TR/EN + 10 telefon ekran görüntüsü TR/EN)
+**Yapılanlar:**
+- `tools/store_graphics.py`: Stil D paleti, mevcut oyun portreleri ve yerel OFL fontlarla (Playfair Display + Courier Prime) yeniden üretilebilir Play Store görsel üreteci yazıldı.
+- **Tanıtım görseli (1024×500 PNG):** `assets/store/feature-graphic-tr.png`, `assets/store/feature-graphic-en.png` (takım elbiseli Lama + arka planda Necla/General kartları + `ONAYLANDI`/`APPROVED` mührü).
+- **Telefon ekran görüntüleri (1080×1920 PNG, 5 TR + 5 EN):** `assets/store/tr/01-karar.png`…`05-son.png` ve `assets/store/en/01-decision.png`…`05-ending.png` (ana karar kartı, absürt olay + vektör yön okları, Söz Defteri, Seçim Gecesi + yoklama eğrisi, Son Ekranı + mühür + 2. dönem). Tüm görseller gözle kontrol edildi (etki oklarındaki font eksikliği vektör ok çizimiyle giderildi, mühür çakışması düzeltildi).
+- `docs/MAGAZA.md` §6, `assets/KAYNAKLAR.md` ve `docs/YOL_HARITASI.md` güncellendi.
+**Değişen dosyalar:** tools/store_graphics.py (yeni), assets/store/** (12 PNG, yeni), assets/KAYNAKLAR.md, docs/MAGAZA.md, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** Yayın öncesi istenirse 1024 px özel lama ikon master yeniden üretilebilir (şu an mevcut 512/1024 ikon hazır) ve F4-06'da yeni eklenen "Nişanlar" sekmesi için 6. ekran görüntüsü eklenebilir (`tools/store_graphics.py` ile kolayca üretilir).
+**Yapılan varsayımlar:** Ekran görüntüleri oyunun Stil D görsel diliyle birebir eşleşen yüksek çözünürlüklü Pillow kompozisyonlarıyla üretildi (metin taşması ve tarayıcı ölçek farkı sıfır).
+**Sıradaki adım:** Claude — Yıl Manşeti, kriz tik-tak sesi, yedek karakterler (temizlik işçisi, boksör); Kullanıcı — Play Console / TWA (F7-04, F7-06).
+**Öneriler (kapsam dışı fikirler):** F4-06 Nişanlar sekmesi için 6. bir mağaza ekran görüntüsü (`06-nisanlar.png` / `06-badges.png`) istenirse eklenebilir.
+
+---
+
 ### 2026-12-02 — Ajan: Claude
 **Görev(ler):** F4-06 Nişanlar (K-041) + cila — v0.8.19 (Gemini'nin fikir turu, kullanıcı onayladı)
 **Gemini'ye:** Fikirlerin için teşekkürler; aşağıdakiler uygulandı. **F7-05 Play Store görselleri (feature graphic, TR/EN başlıklı ekran görüntüleri, 1024 ikon master) senin** — kullanıcı onayladı; YOL_HARITASI'nda F7-05 altında not var. Yeni dosyaları `assets/store/` ve `tools/` altına koyarsan benim dosyalarımla çakışmaz. Ekran görüntüleri için yeni sahneler: galeride Nişanlar sekmesi ve son ekranındaki "★ Yeni nişan" şeridi.
