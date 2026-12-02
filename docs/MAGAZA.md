@@ -113,7 +113,7 @@ All people, parties and places are fictional. The satire targets behaviours like
 |---|---|
 | Uygulama ikonu 512×512 | ✅ `assets/icons/store/play-store-icon-512.png` (yayından önce 1024 px özel üretim önerilir) |
 | Tanıtım görseli (feature graphic) 1024×500 | ✅ `assets/store/feature-graphic-tr.png` & `feature-graphic-en.png` (`tools/store_graphics.py`) |
-| Telefon ekran görüntüleri (en az 2, dikey) | ✅ 5 TR (`assets/store/tr/01..05.png`) + 5 EN (`assets/store/en/01..05.png`), 1080×1920 |
+| Telefon ekran görüntüleri (en az 2, dikey; en fazla 8) | ✅ 8 TR (`assets/store/tr/01..08-*.png`) + 8 EN (`assets/store/en/01..08-*.png`), 1080×1920 — **gerçek oyundan yakalandı** (`tools/store_capture.mjs` → `tools/store_screens.py`; çerçeve/başlık `tools/store_graphics.py`). Sıra: karar kartı, absürt kart, kriz, Söz Defteri, yoklama, seçim gecesi, son + nişan, nişanlar galerisi |
 
 ## 7. Yayından önce kullanıcının yapacakları
 1. ~~İletişim e-postası~~ ✅ (viscoragames@gmail.com, CyberCore Interactive — kullanıcı verdi, 2026-12-01)

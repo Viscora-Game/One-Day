@@ -82,6 +82,7 @@
 - [ ] F7-04 TWA paketleme (Bubblewrap / PWABuilder) + Digital Asset Links — (Claude + Kullanıcı)
   - ⚠️ Aynı köken: intent-filter **yalnızca** `android:pathPrefix="/One-Day/"` ile; host'un tamamını sahiplenen ikinci filtre (Bubblewrap varsayılanı) eklenmez — yoksa diğer projelerin bağlantılarını da açar (bkz. DEVIR 2026-12-02, Eşle Gitsin 3D örneği).
   - F7-05 görselleri (feature graphic 1024×500, TR/EN 5'er telefon ekran görüntüsü) — ✅ **Gemini** (`assets/store/`, `tools/store_graphics.py`); opsiyonel: yayın öncesi 1024 px özel lama ikon master
+  - ✅ 2026-12-02: ekran görüntüleri gerçek oyun yakalamalarıyla yenilendi, 8 TR + 8 EN (Claude, kullanıcı isteği; Gemini'nin çerçeve/başlık tasarımı korundu)
 - [~] Kullanıcı F7-05 Play Store hazırlığı — gizlilik politikası (`privacy.html`), mağaza metinleri TR/EN + IARC + Veri güvenliği (`docs/MAGAZA.md`), feature graphic (TR/EN) ve 10 ekran görüntüsü hazır; kalan: Play Console kurulumu (Kullanıcı)
 - [ ] F7-06 Play Store kapalı test → yayın — (Kullanıcı)
 - [ ] F7-07 (Opsiyonel) Native'e geçiş değerlendirmesi — (Claude)

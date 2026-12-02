@@ -25,6 +25,9 @@ node_modules/
 *.log
 tmp/
 
+# Mağaza ekran görüntüsü ham yakalamaları (tools/store_capture.mjs ile yeniden üretilir)
+assets/store/raw/
+
 # Python önbelleği
 __pycache__/
 *.pyc
