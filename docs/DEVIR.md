@@ -24,7 +24,7 @@
 - **4 karakter:** `kaplumbaga`, `kirpi`, `meteoroloji`, `kugu` (sayfa-13; yakından kontrol edildi, rötuş gerekmedi).
 - **13 kart (TR/EN, iki dönemde de gelir) + G6 Çukur Cumhuriyeti (37 son):** çukur zinciri (müze/süre → büyür → taşınma → son ya da geri dönüş), 3 vergi + Nurten'in 3 tepkisi, çekmece denetimi, yağmur/güneşli gün kararnamesi, marş, opera. Defterde 7 yeni kayıt.
 - **Çukur tutarlılığı:** `r-ihale`, `x-cukur`, `p5-mahkeme` artık çukur açıkken gelir; kapatan seçenekler `cukurKapali` koyar. Simülasyon: kapandıktan sonra çıkan çukur kartı 0. `since(s, bayrak)` yardımcısı gecikmeli tepkiler için (`data/cards.js`).
-- **Ölçüm (3000 rastgele oyun):** p7-vergi %48, p7-cukur1 %38, diğer ana kartlar %14–25, devam kartları %4–8; G6 %0,6. Diğer sonların oranı değişmedi.
+- **Ölçüm (3000 rastgele oyun):** p7-vergi %48, p7-cukur1 %38, diğer ana kartlar %14–25, devam kartları %4–8; G6 %0,6. Test simülasyonunda 2. dönem sonları (T3 %66,6 → %67,4) ve nişan oranları önceki ölçümle yakın; 1. dönem sonlarının tam dağılımı karşılaştırılmadı.
 - **Mağaza görselleri:** Gemini'nin iki notu düzeltildi (`07-ending` EN'de iki nişan; defterde kesik kayıt yok). 16 görüntü yeni sürümden alındı, tanıtım görseli 37 son. `store_capture.mjs`: "Bir dahaki sefere" ipucu sabit; tarayıcı `Browser.close` ile kapanıyor (önceden arkada Edge süreci bırakıyordu) ve her çalıştırma kendi geçici profilini kullanıyor.
 - Testler 27/27; tarayıcıda TR kart + defter, EN G6 sonu doğrulandı.
 **Bilinen:** Çukur kapatılmış olsa da S3 ve bazı metinler çukurdan söz edebilir (önceden de öyleydi).
