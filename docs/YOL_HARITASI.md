@@ -57,6 +57,7 @@
 - [ ] F4-03 Karakterler: ilişki sistemi & karakter kartları — (Claude)
 - [ ] F4-04 Tüm son metinleri + sonlar galerisi içeriği — (Claude)
 - [x] F4-05 İkinci dönem modu (K-040): 27 kart + 4 son, TR/EN — Claude
+- [x] F4-06 Meydan okumalar (nişanlar) + cila: seçim gecesini atlama, ☰ yeni kayıt noktası, HUD "II. Dönem" rozeti, son ekranında ipucu — Gemini fikir turu (DEVIR 2026-12-02)
 - [x] F4-05b İkinci dönem içerik paketi (Parti 6): 5 yeni karakter + 15 kart TR/EN, 2. döneme özel kart payı %31 → %49 — Claude
 
 ## Faz 5 — Görsel & UI Cilası
@@ -80,6 +81,7 @@
 - [ ] F7-03 PWA kalıcı yayın (GitHub Pages veya özel alan adı) + Lighthouse PWA kontrolü — (Gemini)
 - [ ] F7-04 TWA paketleme (Bubblewrap / PWABuilder) + Digital Asset Links — (Claude + Kullanıcı)
   - ⚠️ Aynı köken: intent-filter **yalnızca** `android:pathPrefix="/One-Day/"` ile; host'un tamamını sahiplenen ikinci filtre (Bubblewrap varsayılanı) eklenmez — yoksa diğer projelerin bağlantılarını da açar (bkz. DEVIR 2026-12-02, Eşle Gitsin 3D örneği).
+  - F7-05 görselleri (feature graphic 1024×500, TR/EN başlıklı telefon ekran görüntüleri, 1024 px ikon master) — önerilen sahip: **Gemini** (kendisi önerdi; Claude'un F4-06 dosyalarıyla çakışmaz: yalnızca `assets/store/` ve `tools/` altında yeni dosyalar)
 - [~] Claude F7-05 Play Store hazırlığı — gizlilik politikası (`privacy.html`), mağaza metinleri TR/EN + IARC + Veri güvenliği cevapları (`docs/MAGAZA.md`) hazır; kalan: iletişim e-postası, feature graphic, ekran görüntüleri (Kullanıcı + Gemini)
 - [ ] F7-06 Play Store kapalı test → yayın — (Kullanıcı)
 - [ ] F7-07 (Opsiyonel) Native'e geçiş değerlendirmesi — (Claude)

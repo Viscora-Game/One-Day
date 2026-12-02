@@ -2,14 +2,15 @@
 import {
   newState, drawNext, applyChoice, resolveCard, visibleChoices, pollShare,
   electionEnding, blameDecisions, rivalOf, scaledFx, TOTAL_MONTHS, STAT_KEYS, POLL_MONTHS,
-  canStartSecondTerm, startSecondTerm, absMonth,
+  canStartSecondTerm, startSecondTerm, absMonth, isWin,
 } from './engine.js';
+import { CHALLENGES, earnedChallenges } from '../data/challenges.js';
 import { save } from './save.js';
 import { ENDING_ORDER } from '../data/endings.js';
 import { pickPollLine, pickElectionLine, electionResult } from '../data/dialogue.js';
 import { CHARACTERS as CHAR_DATA } from '../data/characters.js';
 import {
-  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText, electionText, ledgerText,
+  t, setLang, getLang, detectLang, LANGUAGES, character, stat, cardText, choiceLabel, choiceRes, logLabel, ending, pollText, electionText, ledgerText, challengeText,
 } from './i18n.js';
 import { ledgerEntries } from '../data/ledger.js';
 import { sfx, configure as configureAudio } from './audio.js';
@@ -130,6 +131,7 @@ const yearOffset = (s = state) => ((s?.term || 1) - 1) * (TOTAL_MONTHS / 12);
 // Kazanılmış 1. dönemden ikinci döneme geçiş (K-040)
 function beginSecondTerm(run) {
   state = startSecondTerm(migrate(run));
+  state.hardAll = !!settings.hard;   // nişan: Zor Mod Gazisi (dönem başında açık olmalı)
   lastMonthShown = null;
   persist();
   nextTurn();
@@ -166,7 +168,10 @@ async function showSettings(back) {
   app.querySelectorAll('[data-motion]').forEach(b => b.addEventListener('click', () => { settings.motion = b.dataset.motion; saveSettings(); sfx.tap(); showSettings(back); }));
   app.querySelectorAll('[data-textsize]').forEach(b => b.addEventListener('click', () => { settings.textSize = b.dataset.textsize; saveSettings(); sfx.tap(); showSettings(back); }));
   app.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
-    settings[b.dataset.toggle] = !settings[b.dataset.toggle]; saveSettings(); sfx.tap(); showSettings(back);
+    settings[b.dataset.toggle] = !settings[b.dataset.toggle];
+    // Zor mod oyun ortasında kapatılırsa bu dönem "tamamı zor modda" sayılmaz
+    if (b.dataset.toggle === 'hard' && !settings.hard && state) { state.hardAll = false; persist(); }
+    saveSettings(); sfx.tap(); showSettings(back);
   }));
   on('[data-act="reset"]', () => {
     if (confirm(t('resetConfirm'))) { save.resetEndings(); app.querySelector('#msg').textContent = t('resetDone'); }
@@ -222,6 +227,7 @@ async function showIntro() {
       settings.name = name === t('defaultName') ? null : name;
       saveSettings();
       state = newState(name, Math.random, save.loadRecent());
+      state.hardAll = !!settings.hard;
       state.act = 0; state.polls = [];
       sfx.stamp();
       persist();
@@ -272,9 +278,9 @@ function header(deltas = {}) {
   return `<header class="hud">
       <div class="stats">${STAT_KEYS.map(k => statBar(k, state.stats[k], deltas[k])).join('')}</div>
       <div class="hud-row">
-        <span class="month ${flip ? 'flip' : ''}">${monthLabel(state.month)}</span>
+        ${state.term === 2 ? `<span class="term-badge" title="${t('termTag')}">II</span>` : ''}<span class="month ${flip ? 'flip' : ''}">${monthLabel(state.month)}</span>
         <div class="progress" title="${state.month}/${TOTAL_MONTHS}"><i style="width:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></i><b style="left:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></b></div>
-        <button class="icon-btn" data-act="menu" aria-label="Menu">☰</button>
+        <button class="icon-btn${unreadLedger() ? ' has-dot' : ''}" data-act="menu" aria-label="Menu">☰</button>
       </div>
     </header>`;
 }
@@ -498,7 +504,7 @@ function showMenu() {
       <h3>${t('menuTitle')}</h3>
       <p class="muted">${t('autosave')}</p>
       <button class="btn primary" data-act="resume">${t('resume')}</button>
-      <button class="btn" data-act="ledger">${t('ledger')}</button>
+      <button class="btn${unreadLedger() ? ' has-dot' : ''}" data-act="ledger">${t('ledger')}</button>
       <button class="btn" data-act="cabinet">${t('cabinet')}</button>
       <button class="btn" data-act="gallery">${t('gallery')}</button>
       <button class="btn" data-act="help">${t('help')}</button>
@@ -543,8 +549,17 @@ function showCabinet() {
 // ───────── SÖZ DEFTERİ ─────────
 // Verilen sözler, açık dosyalar ve yolda olan kararlar (data/ledger.js). Durumdan türetilir.
 const BOOK_ICON = '<svg class="ic book" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2V3Zm2 2v12.2c.3-.1.6-.2 1-.2h9V6a1 1 0 0 0-1-1H7Zm1 14h9v-1H8a.5.5 0 0 0 0 1Zm2-11h5v1.5h-5V8Zm0 3h5v1.5h-5V11Z"/></svg>';
+// Okunmamış kayıt: deftere en son bakıldığından beri yeni bir kayıt açıldıysa ☰ düğmesinde pirinç nokta
+function unreadLedger() {
+  if (!state) return false;
+  const read = state.ledgerRead || [];
+  return ledgerEntries(state).some(e => !read.includes(e.id));
+}
 function showLedger() {
   const entries = ledgerEntries(state);
+  state.ledgerRead = entries.map(e => e.id);
+  persist();
+  app.querySelector('[data-act="menu"]')?.classList.remove('has-dot');
   const text = (e) => fill(ledgerText(e)
     .replaceAll('{who}', character(e.who).name)
     .replaceAll('{b}', t('branches')[state.flags.branch] || ''));
@@ -610,8 +625,12 @@ async function showElection() {
         <div class="cand"><span>${esc(character(rival).name)}</span><div class="bar big rival"><i id="v-rival" style="width:0%"></i></div><b id="n-rival">%0</b></div>
       </div>
       <p class="muted" id="opened">${t('opened', { p: 0 })}</p>
+      <p class="skip-hint" id="skip-hint">${t('skipCount')}</p>
       <button class="btn primary hidden" data-act="cont">${t('seeResult')}</button>
     </section>`);
+  // Ekrana dokununca sayım hızlanır (tekrar oynayanlar için); yorum satırları yine gösterilir
+  let fast = false;
+  app.querySelector('.election').addEventListener('click', () => { fast = true; app.querySelector('#skip-hint')?.remove(); }, { once: true });
   // TV yorumu: açılış → ilk sandıklar → son sandıklar → sonuç (o anki ekrana göre)
   const say = (ctx) => {
     const l = pickElectionLine({ ...ctx, rival }, used);
@@ -639,8 +658,9 @@ async function showElection() {
     app.querySelector('#n-you').textContent = `%${you.toFixed(1)}`;
     app.querySelector('#n-rival').textContent = `%${(100 - you).toFixed(1)}`;
     app.querySelector('#opened').textContent = t('opened', { p: Math.round(k * 100) });
-    await wait(110);
+    await wait(fast ? 12 : 110);
   }
+  app.querySelector('#skip-hint')?.remove();
   say({ phase: 'end', result: electionResult(vote, endId) });
   state.ending = endId;
   state.vote = vote;
@@ -662,6 +682,20 @@ async function showEnding() {
   const s = state;
   const canSecond = canStartSecondTerm(s);
   save.pushRecent(s.seen);
+  // Nişanlar (K-041): yenilen rakip oyunlar arası kaydedilir, sonra bu oyunda kazanılan yeni nişanlar
+  const meta = save.loadMeta();
+  if (isWin(id) && s.vote != null) {
+    const r = rivalOf(s);
+    if (!meta.rivalsBeaten.includes(r)) { meta.rivalsBeaten.push(r); save.saveMeta(meta); }
+  }
+  const newBadges = earnedChallenges(s, meta).filter(c => save.unlockChallenge(c.id));
+  // Bir dahaki sefere: bulunmamış bir sonun ya da kazanılmamış bir nişanın ipucu
+  const gotEnds = save.loadEndings(), gotBadges = save.loadChallenges();
+  const teasers = [
+    ...ENDING_ORDER.filter(k => !gotEnds[k]).map(k => ending(k).hint),
+    ...CHALLENGES.filter(c => !gotBadges[c.id]).map(c => challengeText(c).text),
+  ];
+  const teaser = teasers.length ? teasers[Math.floor(Math.random() * teasers.length)] : '';
   // İkinci döneme geçilebiliyorsa kayıt silinmez: oyuncu ana menüden de devam edebilir
   if (canSecond) save.saveRun(s); else save.clearRun();
   await paint(`
@@ -672,6 +706,7 @@ async function showEnding() {
         <span class="stamp">${esc(e.stamp)}</span>
       </div>
       <h2>${esc(e.title)}</h2>
+      ${newBadges.length ? `<div class="badge-strips">${newBadges.map(c => `<div class="badge-strip">${medal(c.icon, true)}<span><small>★ ${t('badgeNew')}</small><b>${esc(challengeText(c).title)}</b></span></div>`).join('')}</div>` : ''}
       ${s.vote != null ? `<p class="muted">${s.flags.veliaht ? t('yourHeir', { h: esc(character(s.flags.veliaht).name) }) + ' · %' + s.vote.toFixed(1) : t('yourVote', { v: s.vote.toFixed(1) })}</p>` : ''}
       <p class="ending-text">${esc(fill(e.text))}</p>
       ${blame.length ? `
@@ -680,6 +715,7 @@ async function showEnding() {
           <ol>${blame.map(b => `<li><span>${monthLabel(b.m, s.term || 1)} · ${esc(character(b.who).name)}</span>"${esc(fill(logLabel(b), s))}"</li>`).join('')}</ol>
         </div>` : ''}
       <p class="muted">${t('foundServed', { f: found, t: ENDING_ORDER.length, m: absMonth(s) })}</p>
+      ${teaser ? `<p class="next-hint"><b>${t('nextTime')}:</b> ${esc(teaser)}</p>` : ''}
       ${canSecond ? `<p class="second-note">${t('secondTermNote')}</p>` : ''}
       <div class="menu">
         ${canSecond ? `<button class="btn primary" data-act="second">${t('secondTerm')}</button>` : ''}
@@ -761,12 +797,62 @@ async function showReport(s, e, found) {
   overlay.querySelector('[data-act="close"]').addEventListener('click', remove);
 }
 
-// ───────── SONLAR GALERİSİ ─────────
-async function showGallery(back) {
+// ───────── NİŞAN MADALYASI (K-041) ─────────
+// Eskitilmiş pirinç devlet nişanı: bordo kurdele + pirinç madalyon + ortada koyu kabartma simge (inline SVG, ek dosya yok).
+// Kilitliyken kurşuni boş yuva.
+const MEDAL_ICONS = {
+  star: '<path d="M12 6.4l1.7 3.4 3.7.5-2.7 2.6.6 3.7L12 14.9l-3.3 1.7.6-3.7-2.7-2.6 3.7-.5z"/>',
+  scales: '<path d="M11.4 6h1.2v1.3l3.2.9-.1.7h-.5l1.7 3.6c0 1-.9 1.7-2 1.7s-2-.7-2-1.7l1.6-3.6h-1.9V15h2.2v.9H9.2V15h2.2V9.1H9.5l1.6 3.6c0 1-.9 1.7-2 1.7s-2-.7-2-1.7l1.7-3.6h-.5l-.1-.7 3.2-.9zM8 9.9l-1 2.6h2zm8 0-1 2.6h2z"/>',
+  llama: '<path d="M14.2 6.2l.5-.9.4 1 .9.2.1 1.1-.9.4v4.9c0 .5-.3.9-.7 1.1l.4 2.6h-1l-.5-2.3h-3.2l-.5 2.3h-1l.4-2.7c-.6-.3-1-.9-1-1.6 0-1.1.9-1.8 2-1.8h3V7.4z"/>',
+  seal: '<path d="M12 6.6a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm0 1.5 1.1 2.2-1.1-.5-1.1.5z"/>',
+  book: '<path d="M6.6 7.6c1.9-.7 3.7-.5 5.4.6 1.7-1.1 3.5-1.3 5.4-.6v8.2c-1.9-.6-3.7-.4-5.4.7-1.7-1.1-3.5-1.3-5.4-.7zm5 1.3c-1.2-.7-2.5-.9-3.9-.6v6.1c1.4-.3 2.7-.1 3.9.5z"/>',
+  laurel: '<path d="M8.3 15.9c-1.8-1.9-2.2-4.8-.9-7.1l.8.4c-1.1 2-.8 4.5.7 6.1zm7.4 0-.6-.6c1.5-1.6 1.8-4.1.7-6.1l.8-.4c1.3 2.3.9 5.2-.9 7.1zM6.9 12.4c-.9-.4-1.4-1.3-1.2-2.2 1 .3 1.5 1.2 1.2 2.2zm10.2 0c-.3-1 .2-1.9 1.2-2.2.2.9-.3 1.8-1.2 2.2zm-9.4 2.6c-1 .1-1.8-.5-2-1.4 1-.1 1.8.5 2 1.4zm8.6 0c.2-.9 1-1.5 2-1.4-.2.9-1 1.5-2 1.4zM12 8.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/>',
+};
+function medal(icon, open) {
+  return `<svg class="medal ${open ? 'open' : 'locked'}" viewBox="0 0 24 30" aria-hidden="true">
+    <path class="ribbon" d="M7 0h4.2l1.6 9.5-2.9 1.7zM17 0h-4.2l-1.6 9.5 2.9 1.7z"/>
+    <circle class="disc" cx="12" cy="19" r="9"/><circle class="rim" cx="12" cy="19" r="7.4"/>
+    <g class="glyph" transform="translate(0 7.4)">${MEDAL_ICONS[icon] || MEDAL_ICONS.star}</g>
+  </svg>`;
+}
+
+// ───────── SONLAR GALERİSİ (sekmeler: Sonlar / Nişanlar) ─────────
+async function showGallery(back, tab = 'endings') {
   const got = save.loadEndings();
+  const gotBadges = save.loadChallenges();
+  const meta = save.loadMeta();
+  const tabs = `<div class="lang-pill big g-tabs" role="tablist">
+      <button data-tab="endings" class="${tab === 'endings' ? 'on' : ''}" role="tab">${t('tabEndings')}</button>
+      <button data-tab="badges" class="${tab === 'badges' ? 'on' : ''}" role="tab">${t('tabBadges')}</button>
+    </div>`;
+  if (tab === 'badges') {
+    await paint(`
+      <section class="screen paper gallery">
+        <h2>${t('gallery')}</h2>
+        ${tabs}
+        <p class="muted">${t('badgesFound', { f: CHALLENGES.filter(c => gotBadges[c.id]).length, t: CHALLENGES.length })}</p>
+        <ul class="badges">
+          ${CHALLENGES.map(c => {
+            const open = !!gotBadges[c.id];
+            const { title, text } = challengeText(c);
+            const goal = !open && c.goal ? ` · ${c.goal(meta).join('/')}` : '';
+            return `<li class="badge-item ${open ? 'open' : 'locked'}">
+                ${medal(c.icon, open)}
+                <div><b>${esc(title)}</b><p>${esc(text)}</p>
+                <small>${open ? t('badgeEarnedOn', { d: gotBadges[c.id] }) : t('badgeLocked') + goal}</small></div>
+              </li>`;
+          }).join('')}
+        </ul>
+        <button class="btn primary" data-act="back">${t('back')}</button>
+      </section>`);
+    app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { sfx.tap(); showGallery(back, b.dataset.tab); }));
+    on('[data-act="back"]', back);
+    return;
+  }
   await paint(`
     <section class="screen paper gallery">
       <h2>${t('gallery')}</h2>
+      ${tabs}
       <p class="muted">${t('galleryFound', { f: Object.keys(got).length, t: ENDING_ORDER.length })}</p>
       <div class="grid">
         ${ENDING_ORDER.map(id => {
@@ -790,6 +876,7 @@ async function showGallery(back) {
       ? `<b>${esc(e.title)}</b> — ${esc(fill(e.text))}`
       : `<b>${t('hint')}:</b> ${esc(e.hint)}`;
   }));
+  app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { sfx.tap(); showGallery(back, b.dataset.tab); }));
   on('[data-act="back"]', back);
 }
 

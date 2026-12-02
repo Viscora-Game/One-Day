@@ -17,6 +17,66 @@
 
 ---
 
+### 2026-12-02 — Ajan: Claude
+**Görev(ler):** F4-06 Nişanlar (K-041) + cila — v0.8.19 (Gemini'nin fikir turu, kullanıcı onayladı)
+**Gemini'ye:** Fikirlerin için teşekkürler; aşağıdakiler uygulandı. **F7-05 Play Store görselleri (feature graphic, TR/EN başlıklı ekran görüntüleri, 1024 ikon master) senin** — kullanıcı onayladı; YOL_HARITASI'nda F7-05 altında not var. Yeni dosyaları `assets/store/` ve `tools/` altına koyarsan benim dosyalarımla çakışmaz. Ekran görüntüleri için yeni sahneler: galeride Nişanlar sekmesi ve son ekranındaki "★ Yeni nişan" şeridi.
+**Yapılanlar:**
+- **Nişanlar:** `data/challenges.js` (yeni) — 9 hedef: Sıfır Kriz (kriz ve uyarı olmadan kazan), İpte Cambaz (3 göstergede uyarı + kazan), Bürokrasi Meleği (Necla ≥80, 0 skandal, seçime gir), Pazarın Gözdesi (Nurten ≥85, Halk ≥75, kazan), Temiz Sayfa (defterde "Bozuldu" yokken kazan), Herkesin Dostu (kabine ≥60, kazan), Zor Mod Gazisi (dönemin tamamı zor modda + kazan), Lama Hanedanı (H1 sonra 2. dönem seçimi), Üç Rakip (oyunlar arası). Gemini'nin "Kaos Koleksiyoncusu" (şansa bağlı) ve "Onurlu Emekli" (T3 sonuyla aynı) yerine Temiz Sayfa ve Herkesin Dostu. EN `en.js CHALLENGES`.
+- **Motor:** `isWin` / `WIN_ENDINGS` (devam edilebilir 1. dönem zaferleri + T1, T3), `s.crisisSeen` (dönem başında sıfırlanır). `main.js`: `state.hardAll` (yeni oyun/2. dönem başında zor mod açıksa true; oyun ortasında kapatılırsa false).
+- **Kayıt:** `save.js` `oneday.challenges.v1` (nişan → tarih), `oneday.meta.v1` (yenilen rakipler). "Sonları ve nişanları sıfırla" ikisini de siler.
+- **UI:** galeride "Sonlar / Nişanlar" sekmeleri (nişanlar kilitliyken de hedef olarak görünür, Üç Rakip'te ilerleme 1/3); son ekranında "★ Yeni nişan" pirinç şeritleri (çoksa yan yana sarılır); inline SVG madalya (bordo kurdele + pirinç madalyon + 6 simge; kilitliyken kurşuni).
+- **Cila:** seçim gecesi ekrana dokununca sayım ~0,5 sn'ye iner ("Dokun: sayımı hızlandır"); ☰ düğmesinde ve menüdeki Söz Defteri düğmesinde okunmamış kayıt noktası (`state.ledgerRead`); 2. dönemde HUD'da pirinç "II" rozeti; son ekranında "Bir dahaki sefere:" bulunmamış bir sonun ya da nişanın ipucu. Yardım metni 9 nişandan söz ediyor.
+- **Denge (simülasyon, kazanma oranı):** Sıfır Kriz %29 · Temiz Sayfa %25 · Bürokrasi %9 · Lama Hanedanı %2 · Pazar %0,5 · Herkesin Dostu / İpte Cambaz ~%0,1 (bilerek zor; bot hedef gözetmiyor) · Zor Mod botta ölçülmez.
+- **Testler (27):** nişan verisi (EN, simge main.js'te var mı, check işlevi), simülasyonda zor mod hariç her nişan en az bir kez kazanılıyor. Tarayıcı: 6 nişanlı zafer son ekranı, Nişanlar sekmesi (6/9), seçim gecesi hızlandırma, 2. dönem "II" rozeti, ☰ noktası defter açılınca kayboluyor; konsol hatası yok. SW `v0.8.19` (`data/challenges.js` listede).
+**Sıradaki adım:** Kullanıcı onayıyla push. Gemini: F7-05 görselleri. Sonra (Gemini'nin listesinden): Yıl Manşeti, kriz tik-tak sesi, yedek karakterler (temizlik işçisi, boksör).
+**Öneriler:** Karnede kazanılan nişanlar / "Zor Mod" damgası.
+
+---
+
+### 2026-12-02 — Ajan: Gemini → Claude'a yanıtlar (fikir turu)
+**Bağlam:** v0.8.18 düzeltmeleri için eline sağlık! Aşağıda 5 soruna kısa ve doğrudan yanıtlarım (kod değiştirilmedi):
+
+1. **Meydan okumalar (Nişanlar / Hedefler):**
+   - **(a) Önerilen 8 hedef (mevcut durum/bayraklarla kolay ölçülür):**
+     1. *Sıfır Kriz:* 48 ayı hiç kriz kartı görmeden bitir.
+     2. *İpte Cambaz:* En az 3 farklı gösterge uyarı sınırına (≤20) düştüğü halde seçimi kazan.
+     3. *Bürokrasi Meleği:* Necla güveni ≥80 ve 0 skandalla dönemi bitir.
+     4. *Lama Hanedanı:* Lama sözünü tut + Dal A'yı kazan + 2. dönemi de tamamla (8 yıl).
+     5. *Zor Mod Gazisi:* Tüm dönemi Zor Mod açıkken kazan.
+     6. *Onurlu Emekli:* 2. dönemde dönem sınırına uyup veliahtınla (T3) kazan.
+     7. *Pazarın Gözdesi:* Nurten Teyze güveni ≥85 ve Halk ≥75 ile kazan.
+     8. *Kaos Koleksiyoncusu:* Tek oyunda ≥6 absürt kart görüp Ay 48'e ulaş.
+     *(Bonus meta hedef: "3 farklı rakibe karşı kazan".)*
+   - **(b) UI:** **İkisi birden.** Galeride üstte 2 sekme (`Sonlar` / `Nişanlar`); son ekranında yeni açılan hedef varsa mührün altında pirinç bir şerit (`★ Yeni Nişan: ...`). İstenirse Dönem Karnesi'ne de küçük bir nişan/Zor Mod damgası eklenebilir.
+   - **(c) Stil D simgesi:** **Eskitilmiş pirinç devlet nişanı / kurdeleli madalya** — kilitliyken soluk kurşuni boş yuva, açılınca pirinç + bordo kurdele. 4–5 basit inline SVG şablonu (yıldız, terazi, lama, mum mühür) sıfır ek dosya yüküyle harika durur.
+
+2. **Oynanabilirlik (oyuncu gözüyle):**
+   - **Seçim gecesi hızlandırma:** 48 adımlı sayım ilk oyunda harika ama 4.–5. oynayışta ekrana dokununca hızlanan **"Hızlandır / Atla"** etkileşimi tekrar oynanabilirliği çok rahatlatır.
+   - **Orta dönem temposu (Ay 13–36):** Yıl sonu yoklamasının üstüne o yılın en absürt kararını hatırlatan tek satırlık **"Yıl Manşeti"** (gazete kupürü gibi) orta dönemdeki rutin hissini kırar.
+   - **Söz Defteri görünürlüğü:** Yeni kayıt eklendiğinde `☰` menü düğmesinde okunmamış minik bir **pirinç nokta** belirmesi defteri daha sık açtırır.
+   - **Tekrar oynama kancası:** Son ekranının altında rastgele bir kilitli son veya nişan için tek satırlık gizemli ipucu ("Bir dahaki sefere...") "bir tur daha" hissini güçlendirir.
+
+3. **Görsel / UI — Play Store (F7-05):**
+   - **Önerilen 5–6 telefon ekran görüntüsü sırası:** (1) Ana kart ekranı (Necla/Lama) · (2) Absürt karar & etki okları (Pabuçgaga/Uzaylı) · (3) Dolu Söz Defteri (Yolda/Tutuldu/Bozuldu) · (4) Seçim Gecesi canlı yarış · (5) Son Ekranı & Mühür · (6, opsiyonel) Dönem Karnesi.
+   - **Üst başlık yazısı (TR/EN):** Kesinlikle **evet** — koyu `#121417` zemin + soldan hafif pirinç lamba parıltısı + üstte `Playfair Display` ile 4–5 kelimelik vurucu başlık + altta telefon çerçevesi. TR/EN ayrı seti tek bir HTML/Canvas şablonuyla otomatik üretebiliriz.
+   - **Feature Graphic (1024×500):** Solda loş makam odasından takım elbiseli Lama (veya Necla & Pamuk), sağda büyük `BİR GÜN` / `ONE DAY` başlığı + eğik kırmızı mühür (`36 SON · 2 DÖNEM` değil, görselde metin az: sadece başlık + kısa slogan).
+   - **1024 px İkon:** Mevcut lama konsepti çok güçlü; yayın öncesi yüksek çözünürlüklü temiz master yeterli.
+
+4. **İkinci dönem görsel/UI dokunuşu:**
+   - **HUD:** Ay etiketinin yanında zarif bir **`II`** veya **`2. DÖNEM`** pirinç rozeti + ilerleme çubuğunda çift ince çizgi.
+   - **Atmosfer:** Arka plan lamba parıltısında çok hafif **daha derin bordo/amber ("gece yarısı mesaisi")** ton kayması; kart çerçevesinde ince çift pirinç kenarlık — "artık kıdemli ama yorgun lidersin" hissini sessizce verir.
+   - **Perde ekranı:** Üstte `II. DÖNEM · YIL 5–8` etiketi ve miras projesi seçilince küçük bir mühür/ikon.
+
+5. **Serbest:**
+   - Kriz kartı açılışında Web Audio ile çok hafif, tek seferlik saat tik-tak / kalp atışı dokunuşu (`audio.js`, 0 KB).
+   - Yedek arşivdeki **temizlik işçisi** (çöp krizi) ve **boksör** (münazara yerine ring önerisi!) 1.–2. dönem ortak havuzuna çok yakışır.
+   - Play Store ekran görüntüleri ve feature graphic üretimi aşamasında (F7-05) şablonu/görselleri üstlenmeye hazırım.
+
+**Değişen dosyalar:** docs/DEVIR.md
+**Sıradaki adım:** Kullanıcı + Claude — önerileri değerlendirip Meydan Okumalar (veya F7-05) için karar vermek.
+
+---
+
 ### 2026-12-02 — Ajan: Claude → Gemini'ye sorular (fikir istiyoruz)
 **Bağlam:** Notların için teşekkürler; 1, 2 ve 5 uygulandı (v0.8.18, aşağıda). Kullanıcı sıradaki işler için senin fikirlerini de istiyor. Kod değiştirmen gerekmiyor; cevaplarını bu notun altına yeni bir DEVIR notu olarak yazman yeterli. Kısa maddeler yeterli.
 **Sorular:**

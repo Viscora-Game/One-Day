@@ -81,6 +81,12 @@ export function ending(id, rival) {
   return e;
 }
 
+// Nişan başlığı ve açıklaması (data/challenges.js) — İngilizcesi en.js CHALLENGES[id]
+export function challengeText(c) {
+  const e = content()?.CHALLENGES?.[c.id];
+  return { title: e?.title || c.title, text: e?.text || c.text };
+}
+
 // Söz Defteri kaydı (data/ledger.js) — İngilizcesi en.js LEDGER[id]
 export function ledgerText(entry) {
   return content()?.LEDGER?.[entry.id] || entry.text;

@@ -57,6 +57,9 @@ const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
 // Kazanılan seçim sonlarından sonra aynı ülkeyle 48 ay daha. Bayraklar, ilişkiler ve görülen kartlar taşınır.
 export const TERM2_BONUS = 5;
 export const CONTINUE_ENDINGS =['S1', 'S2', 'H1', 'H2', 'H3', 'H8', 'H10', 'K1'];
+// Kazanılmış sayılan sonlar (nişanlar için): devam edilebilen 1. dönem zaferleri + 2. dönemde kazanılan seçimler
+export const WIN_ENDINGS = [...CONTINUE_ENDINGS, 'T1', 'T3'];
+export const isWin = (id) => WIN_ENDINGS.includes(id);
 export const canStartSecondTerm = (s) => (s.term || 1) === 1 && CONTINUE_ENDINGS.includes(s.ending);
 // Mutlak ay (2. dönemin 1. ayı = 49): Söz Defteri ve takvim etiketleri için
 export const absMonth = (s, m = s.month) => Math.min(m, TOTAL_MONTHS) + ((s.term || 1) - 1) * TOTAL_MONTHS;
@@ -73,6 +76,7 @@ export function startSecondTerm(s) {
   s.counters.risk = 0;
   for (const k of TERM_RESET_FLAGS) delete s.flags[k];
   s.crisisUsed = {};
+  s.crisisSeen = 0;
   s.pending = [];
   s.warnedAt = {};
   s.log = [];
@@ -246,6 +250,7 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
   if (choice.next) (s.pending ||= []).push({ id: choice.next.id, at: s.month + (choice.next.in || 1) });
 
   if (card.kind === 'crisis' && choice.rescue) s.crisisUsed[card.id.replace('crisis-', '')] = true;
+  if (card.kind === 'crisis') s.crisisSeen = (s.crisisSeen || 0) + 1;   // nişan: Sıfır Kriz
   if (card.kind !== 'warning' && card.kind !== 'crisis') s.seen.push(card.id);
 
   const deltas = {};

@@ -718,3 +718,16 @@ export const LEDGER = {
   'kase-form': 'Saniye Stamp\'s new form is in force. Necla has not forgotten.',
   veliaht: 'Your heir: {who}. They will run in the election instead of you.',
 };
+
+// Badges (challenges) — keyed by data/challenges.js id
+export const CHALLENGES = {
+  'sifir-kriz': { title: 'Zero Crises', text: 'Win the election without a single crisis or warning.' },
+  'ipte-cambaz': { title: 'Tightrope Walker', text: 'Win the election in a term where three different gauges triggered a warning.' },
+  burokrasi: { title: 'Angel of Bureaucracy', text: 'Reach the election with Necla\'s trust at 80 or more and an empty scandal file.' },
+  pazar: { title: 'Darling of the Market', text: 'Win the election with Auntie Nurten\'s trust at 85+ and the People at 75+.' },
+  'temiz-sayfa': { title: 'Clean Slate', text: 'Win the election without a single "Broken" entry in the Promise Book.' },
+  'herkesin-dostu': { title: 'Everyone\'s Friend', text: 'Win the election with everyone in the cabinet at 60+ trust.' },
+  'zor-gazi': { title: 'Hard Mode Veteran', text: 'Play the whole term in hard mode and win the election.' },
+  'lama-hanedani': { title: 'Llama Dynasty', text: 'Become the Llama King, then take your second term all the way to election night.' },
+  'uc-rakip': { title: 'Three Rivals', text: 'Across your games, win elections against three different rivals.' },
+};

@@ -550,3 +550,40 @@ html[data-text="xlarge"] { font-size: 125%; }
 
 /* İkinci dönem (K-040): son ekranında devam notu */
 .second-note { font-family: var(--serif); font-style: italic; color: var(--brass); text-align: center; font-size: .92rem; margin-top: 4px; }
+
+/* ── Nişanlar (K-041): pirinç devlet nişanı ── */
+.medal { width: 34px; height: 42px; flex-shrink: 0; }
+.medal .ribbon { fill: #8b2635; }
+.medal .disc { fill: #c8a24a; }
+.medal .rim { fill: none; stroke: #8f7536; stroke-width: .8; }
+.medal .glyph { fill: #3a2c14; }
+.medal.open .disc { fill: #c8a24a; filter: drop-shadow(-1px 1px 0 rgba(0,0,0,.35)); }
+.medal.locked .ribbon { fill: #2b3036; }
+.medal.locked .disc { fill: #2f343b; }
+.medal.locked .rim { stroke: #3e444c; }
+.medal.locked .glyph { fill: #4a5058; }
+.g-tabs { align-self: center; margin: 4px 0 2px; }
+.badges { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.badge-item { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; padding: 9px 10px; background: var(--smoke); border: 1px solid #3a3f46; border-radius: 8px; }
+.badge-item.open { border-color: var(--brass-dim); }
+.badge-item b { font-family: var(--serif); font-size: .95rem; color: var(--brass); font-weight: 400; }
+.badge-item.locked b { color: var(--ivory-dim); }
+.badge-item p { font-size: .84rem; line-height: 1.35; margin: 2px 0 3px; }
+.badge-item small { font-family: var(--type); font-size: .62rem; letter-spacing: .06em; color: var(--ivory-dim); text-transform: uppercase; }
+.badge-strip { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 2px auto 4px; padding: 6px 14px 6px 10px; border: 1px solid var(--brass-dim); border-radius: 999px; background: linear-gradient(90deg, rgba(200,162,74,.16), rgba(200,162,74,.04)); animation: fade .6s ease .5s both; }
+.badge-strip .medal { width: 26px; height: 32px; }
+.badge-strip span { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
+.badge-strip small { font-family: var(--type); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.badge-strip b { font-family: var(--serif); font-weight: 400; color: var(--ivory); }
+.next-hint { font-size: .82rem; color: var(--ivory-dim); text-align: center; border-top: 1px dashed #3a3f46; padding-top: 8px; }
+.next-hint b { font-family: var(--type); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-dim); }
+/* Seçim gecesi: dokun = hızlandır */
+.skip-hint { font-family: var(--type); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ivory-dim); opacity: .7; text-align: center; }
+/* 2. dönem HUD rozeti */
+.term-badge { font-family: var(--serif); font-weight: 700; font-size: .72rem; color: #1a1408; background: var(--brass); border-radius: 4px; padding: 0 5px; margin-right: -4px; line-height: 1.5; box-shadow: inset 0 -1px 0 rgba(0,0,0,.25); }
+/* Söz Defteri'nde okunmamış kayıt: pirinç nokta */
+.has-dot { position: relative; }
+.has-dot::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: #d9a441; box-shadow: 0 0 0 2px var(--coal); }
+.btn.has-dot::after { top: 50%; right: 14px; transform: translateY(-50%); box-shadow: none; }
+.badge-strips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.badge-strips .badge-strip { margin: 0; }

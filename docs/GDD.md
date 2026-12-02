@@ -77,6 +77,9 @@ Nadir koşullarla açılır (ör. ülkeyi yanlışlıkla danışmanın kedisine 
 Darbe, ölüm, devrilme **ekran dışında, grafik olmayan, mizahi/ironik** anlatılır; kan, yaralanma görseli, gerçekçi silah detayı yok. Gerçek tarihî darbe/suikastlere gönderme yok.
 Ör. *"Generaller tanklarla saraya geldi ama park yeri bulamadılar. Yine de devrildin."*
 
+### 7.8 Nişanlar (K-041)
+Sonlardan ayrı 9 hedef (`data/challenges.js`), son ekranında denetlenir; yeni kazanılan nişan "★ Yeni nişan" pirinç şeridiyle gösterilir. Galeride "Sonlar / Nişanlar" sekmeleri; nişanlar kilitliyken de açıklamasıyla görünür (hedef olarak). Simge: inline SVG pirinç madalya + bordo kurdele. Nişanlar: Sıfır Kriz, İpte Cambaz, Bürokrasi Meleği, Pazarın Gözdesi, Temiz Sayfa, Herkesin Dostu, Zor Mod Gazisi, Lama Hanedanı, Üç Rakip (oyunlar arası; `oneday.meta.v1`). Son ekranında ayrıca bulunmamış bir sonun ya da nişanın ipucu ("Bir dahaki sefere").
+
 ### 7.7 İkinci dönem (K-040)
 Kazanılan seçim sonlarından (S1, S2, H1, H2, H3, H8, H10, K1) sonra son ekranında **İkinci Döneme Başla** / **Yeniden Başla** seçeneği çıkar (oyuncu ana menüye dönerse başlık ekranında "İkinci Dönem" düğmesi kalır).
 - **Taşınanlar:** bayraklar (Söz Defteri dahil), ilişkiler, görülen kartlar (tekrar yok), otoriter eğilim. **Sıfırlananlar:** rakip, münazara, kampanya vaadi, dal sonucu, kriz kurtuluş hakları, yoklamalar, karar kaydı; göstergeler yarı yarıya 50'ye döner, skandal −1, güvenlik endişesi 0.

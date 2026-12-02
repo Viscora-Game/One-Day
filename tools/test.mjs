@@ -9,7 +9,8 @@ import * as EN from '../data/i18n/en.js';
 import { UI } from '../data/i18n/ui.js';
 import { POLL_LINES, ELECTION_LINES, pickElectionLine } from '../data/dialogue.js';
 import { LEDGER, ledgerEntries } from '../data/ledger.js';
-import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS, RIVALS, RIVAL_MONTH, canStartSecondTerm, startSecondTerm, absMonth, CONTINUE_ENDINGS } from '../src/engine.js';
+import { CHALLENGES, earnedChallenges } from '../data/challenges.js';
+import { newState, drawNext, applyChoice, resolveCard, visibleChoices, electionEnding, STAT_KEYS, RIVALS, RIVAL_MONTH, canStartSecondTerm, startSecondTerm, absMonth, CONTINUE_ENDINGS, isWin } from '../src/engine.js';
 
 const quick = process.argv.includes('--quick');
 let failed = 0, warned = 0, passed = 0;
@@ -179,6 +180,21 @@ check('tüm kod dosyalarının sözdizimi geçerli (DOM gerektirenler dahil)', (
   }
 });
 
+console.log('\nNişanlar');
+check('nişanlar geçerli: benzersiz id, EN çeviri, simge, denetim işlevi', () => {
+  const ids = CHALLENGES.map(c => c.id);
+  const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+  if (dup.length) fail('tekrar eden nişan: ' + dup.join(', '));
+  const main = readFileSync('src/main.js', 'utf8');
+  for (const c of CHALLENGES) {
+    if (!EN.CHALLENGES?.[c.id]?.title || !EN.CHALLENGES[c.id].text) fail(`${c.id}: EN başlık/metin yok`);
+    if (!c.title || !c.text) fail(`${c.id}: TR başlık/metin yok`);
+    if (typeof c.check !== 'function') fail(`${c.id}: check yok`);
+    if (!new RegExp(`\\n  ${c.icon}: '`).test(main)) fail(`${c.id}: main.js MEDAL_ICONS içinde simge yok: ${c.icon}`);
+  }
+  for (const id of Object.keys(EN.CHALLENGES || {})) if (!ids.includes(id)) warn(`en.js CHALLENGES'ta sahipsiz: ${id}`);
+});
+
 console.log('\nSöz Defteri');
 check('kayıtlar geçerli: çeviri, portre, etiket, bayrak, bekleyen kart', () => {
   const ids = LEDGER.map(e => e.id);
@@ -209,7 +225,7 @@ check('service worker listesindeki tüm dosyalar mevcut', () => {
 });
 check('kod ve veri dosyaları service worker listesinde', () => {
   const sw = readFileSync('service-worker.js', 'utf8');
-  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './src/report.js', './data/dialogue.js', './data/cards.js', './data/endings.js', './data/ledger.js', './data/i18n/en.js', './data/i18n/ui.js']) {
+  for (const f of ['./src/main.js', './src/engine.js', './src/i18n.js', './src/audio.js', './src/save.js', './src/effects.js', './src/report.js', './data/dialogue.js', './data/cards.js', './data/endings.js', './data/ledger.js', './data/challenges.js', './data/i18n/en.js', './data/i18n/ui.js']) {
     if (!sw.includes(`'${f}'`)) fail(`listede yok: ${f}`);
   }
 });
@@ -255,13 +271,15 @@ const rivalCounts = {};
 const seenCards = new Set();
 const ledgerSeen = new Set();
 const term2Counts = {};
+const badgeCounts = {};
+const simMeta = { rivalsBeaten: [] };
 let term2Runs = 0;
 // Bir dönemi sonuna kadar oynatır. Dönem dışı hikâye kartı gelirse hata verir.
 function playTerm(s, i) {
     let steps = 0;
     while (!s.ending) {
       if (++steps > 250) throw new Error('oyun bitmedi (sonsuz döngü?)');
-      if (!drawNext(s)) { s.ending = electionEnding(s).ending; break; }
+      if (!drawNext(s)) { const r = electionEnding(s); s.ending = r.ending; s.vote = r.vote; break; }
       const card = resolveCard(s.current);
       if (card) seenCards.add(card.id);
       if (!card) throw new Error('kart çözülemedi: ' + JSON.stringify(s.current));
@@ -278,6 +296,8 @@ function playTerm(s, i) {
     }
     if (!ENDINGS[s.ending]) throw new Error('tanımsız son: ' + s.ending);
     counts[s.ending]++;
+    for (const c of earnedChallenges(s, simMeta)) badgeCounts[c.id] = (badgeCounts[c.id] || 0) + 1;
+    if (isWin(s.ending) && s.vote != null && !simMeta.rivalsBeaten.includes(s.flags.rakip || 'kasirga')) simMeta.rivalsBeaten.push(s.flags.rakip || 'kasirga');
     if (s.flags.rakip) rivalCounts[s.flags.rakip] = (rivalCounts[s.flags.rakip] || 0) + 1;
 }
 check(`${N} oyun (yarı rastgele, yarı dikkatli) hatasız biter; kazananların çoğu 2. döneme devam eder`, () => {
@@ -310,6 +330,12 @@ check('seçime kalan oyunlarda rakip çeşitli (Kasırga ≤ %70, her rakip gör
   if ((rivalCounts.kasirga || 0) / total > 0.7) fail('Kasırga çok baskın');
   if (!quick) for (const k of RIVALS) if (!rivalCounts[k]) fail(`rakip hiç görülmedi: ${k}`);
 });
+check('nişanlar simülasyonda kazanılabiliyor (zor mod hariç; botta bayrak yok)', () => {
+  const games = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+  console.log('    nişan oranları: ' + CHALLENGES.map(c => `${c.id} %${(100 * (badgeCounts[c.id] || 0) / games).toFixed(1)}`).join(' · '));
+  for (const c of CHALLENGES) if (c.id !== 'zor-gazi' && !badgeCounts[c.id]) (quick ? warn : fail)(`nişan hiç kazanılmadı: ${c.id}`);
+});
+
 check('Söz Defteri kayıtları oyunda görünüyor', () => {
   const missing = LEDGER.filter(e => !ledgerSeen.has(e.id)).map(e => e.id);
   console.log(`    görülen kayıt: ${ledgerSeen.size}/${LEDGER.length}`);

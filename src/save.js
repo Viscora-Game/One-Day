@@ -3,6 +3,8 @@ const RUN_KEY = 'oneday.run.v1';
 const ENDINGS_KEY = 'oneday.endings.v1';
 const SETTINGS_KEY = 'oneday.settings.v1';
 const RECENT_KEY = 'oneday.recent.v1';
+const CHALLENGES_KEY = 'oneday.challenges.v1';
+const META_KEY = 'oneday.meta.v1';
 const RECENT_RUNS = 2;
 
 function read(key, fallback) {
@@ -37,5 +39,15 @@ export const save = {
 
   loadSettings: () => ({ name: null, lang: null, sound: true, vibration: true, ...read(SETTINGS_KEY, {}) }),
   saveSettings: (s) => write(SETTINGS_KEY, s),
-  resetEndings: () => { try { localStorage.removeItem(ENDINGS_KEY); } catch {} },
+  // Nişanlar: { [nişanId]: ilk kazanıldığı tarih } · meta: oyunlar arası bilgi (yenilen rakipler)
+  loadChallenges: () => read(CHALLENGES_KEY, {}),
+  unlockChallenge: (id) => {
+    const c = read(CHALLENGES_KEY, {});
+    const isNew = !c[id];
+    if (isNew) { c[id] = new Date().toISOString().slice(0, 10); write(CHALLENGES_KEY, c); }
+    return isNew;
+  },
+  loadMeta: () => ({ rivalsBeaten: [], ...read(META_KEY, {}) }),
+  saveMeta: (m) => write(META_KEY, m),
+  resetEndings: () => { try { localStorage.removeItem(ENDINGS_KEY); localStorage.removeItem(CHALLENGES_KEY); localStorage.removeItem(META_KEY); } catch {} },
 };
