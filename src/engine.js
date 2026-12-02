@@ -191,9 +191,9 @@ export function drawNext(s, rng = Math.random) {
       s.warnedAt[k] = s.month;
       // Arka arkaya aynı uyarı versiyonu gelmesin
       s.warnVariant ??= {};
-      const n = WARNINGS[k].length, last = s.warnVariant[k] ?? -1;
+      const n = WARNINGS[k].length, lastV = s.warnVariant[k] ?? -1;
       let v = Math.floor(rng() * n);
-      if (n > 1 && v === last) v = (v + 1) % n;
+      if (n > 1 && v === lastV) v = (v + 1) % n;
       s.warnVariant[k] = v;
       s.current = { kind: 'warning', key: k, v };
       return s.current;
@@ -257,7 +257,8 @@ export function applyChoice(s, choiceIndex, rng = Math.random) {
 
   // Uyarı ve kriz kartları zaman harcamaz; diğerleri bir ay ilerletir.
   // Zamanın yıpratması: her ay rastgele bir istatistik 1 puan düşer.
-  if (card.kind !== 'warning' && card.kind !== 'crisis') {
+  // Oyunu bitiren seçimde ay ilerlemez (son ekranındaki görev süresi doğru kalsın).
+  if (!choice.end && card.kind !== 'warning' && card.kind !== 'crisis') {
     s.month += 1;
     const k = WEAR_POOL[Math.floor(rng() * WEAR_POOL.length)];
     s.stats[k] = clamp(s.stats[k] - MONTHLY_WEAR);

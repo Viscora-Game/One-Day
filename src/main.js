@@ -672,7 +672,7 @@ async function showEnding() {
         <span class="stamp">${esc(e.stamp)}</span>
       </div>
       <h2>${esc(e.title)}</h2>
-      ${s.vote ? `<p class="muted">${s.flags.veliaht ? t('yourHeir', { h: esc(character(s.flags.veliaht).name) }) + ' · %' + s.vote.toFixed(1) : t('yourVote', { v: s.vote.toFixed(1) })}</p>` : ''}
+      ${s.vote != null ? `<p class="muted">${s.flags.veliaht ? t('yourHeir', { h: esc(character(s.flags.veliaht).name) }) + ' · %' + s.vote.toFixed(1) : t('yourVote', { v: s.vote.toFixed(1) })}</p>` : ''}
       <p class="ending-text">${esc(fill(e.text))}</p>
       ${blame.length ? `
         <div class="blame">

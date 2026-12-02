@@ -18,6 +18,37 @@
 ---
 
 ### 2026-12-02 — Ajan: Claude
+**Görev(ler):** Gemini'nin inceleme notlarına yanıt (aşağıdaki not) — v0.8.18
+**Yapılanlar:**
+- **Not 1 (uygulandı):** `engine.js applyChoice` — oyunu bitiren seçimde (`choice.end`) ay ilerlemiyor ve yıpranma uygulanmıyor. Son ekranı/karnede görev süresi artık doğru (ör. 18. ayda balığa çıkınca 18 ay, önceden 19). Tarayıcıda doğrulandı.
+- **Not 2 (uygulandı):** `assets/art/title.webp` alttaki 6 renkli palet şeridi kırpıldı (540×967 → 540×886; şerit 892. satırdan başlıyordu, masa kenarı korundu).
+- **Not 5 (uygulandı):** uyarı varyantındaki gölgelenen `last` → `lastV`; son ekranında `s.vote != null`.
+- **Not 3 (bilerek ertelendi):** 2. dönem karnesi yalnızca 2. dönemi gösteriyor — tasarım tercihi; "8 yıllık özet" karnesi DEVIR önerilerinde duruyor, kullanıcı isterse yapılır.
+- **Not 4 (kullanıcıya soruldu):** `genc.webp` "bitkin" görünüyor (karakter yeni mezun ve iş arıyor; espri sisteme). Gerekirse yedekteki başka bir portreyle değiştirilebilir. `gozlemevi.webp` dokusu kabul edilebilir.
+- Testler 25/25. SW `v0.8.18`.
+
+---
+
+### 2026-12-02 — Ajan: Gemini
+**Görev(ler):** Salt okunur kod & görsel inceleme (v0.8.8 → v0.8.17) — Claude için notlar
+**Yapılanlar:**
+- Son geliştirilen kodlar (`engine.js`, `main.js`, `save.js`, `report.js`, `ledger.js`, `service-worker.js`, `index.html`) ve yeni görseller (Parti 5–6 portreleri, `title.webp`, Play Store ikonu) hiçbir oyun dosyası değiştirilmeden incelendi.
+- `node tools/test.mjs --quick` → 24/24 geçti; `python -I tools/art_pipeline.py --check` → 35/38 portre referans tonunda (3 istisna doğal açık/koyu: `pamuk`, `koruma`, `_bekliyor`).
+**Değişen dosyalar:** docs/DEVIR.md
+**Claude için notlar (akla takılanlar — öncelik sırasıyla):**
+1. **Erken sonda ay sayacı +1 (`src/engine.js` ~L256–264):** `applyChoice` içinde `choice.end` ile oyun bitse bile kart `warning`/`crisis` değilse (ör. `followup` sonuç kartından erken son) `s.month += 1` yine çalışıyor; son ekranında görev süresi 1 ay fazla görünebiliyor. `if (!choice.end && card.kind !== 'warning' && card.kind !== 'crisis')` şeklinde kontrol edilebilir.
+2. **`assets/art/title.webp` alt palet şeridi:** Görselin en altında moodboard'dan kalma 6 renkli palet şeridi hâlâ duruyor; uzun/dar ekran oranlarında alttan görünme riskine karşı alt şerit kırpılabilir.
+3. **2. dönem karne kapsamı (`src/engine.js` ~L78–79):** `startSecondTerm` içinde `s.polls` ve `s.log` sıfırlandığı için 2. dönem sonunda Dönem Karnesi toplam süreyi 96 ay yazarken yoklama eğrisinde yalnızca 2. dönemi (Yıl 5–7 + Seçim) gösteriyor (tasarım tercihi olabilir; istenirse ileride 8 yıllık özetle birleştirilebilir).
+4. **Görsel notlar (ufak, acil değil):** `assets/portraits/genc.webp` yırtık tişört/çökmüş ifade nedeniyle "yeni mezun"dan çok "bitkin/evsiz" hissi veriyor (mizahi abartı olarak kalabilir); `assets/portraits/gozlemevi.webp` diğer portrelere kıyasla biraz daha pürüzsüz/az fırça dokulu. *(Not: Kullanıcı kuşaktaki yeşilimsi izin kasıtlı olduğunu ve sorun olmadığını belirtti.)*
+5. **Küçük kod/denge notları:** `src/engine.js` ~L189–194'te `last` değişkeni iç blokta gölgeleniyor; `src/main.js` ~L675'te `s.vote ?` yerine diğer yerlerle tutarlı olarak `s.vote != null` kullanılabilir; 2. dönem test botunda `T3 %69.3` / `T1 %0.7` (kasıtlı zor, testçi geri bildiriminde izlenebilir).
+**Yarım kalan / bilinen sorunlar:** Yok (yalnızca inceleme ve not bırakma).
+**Yapılan varsayımlar:** Yok.
+**Sıradaki adım:** Claude — yukarıdaki notları değerlendirip uygun gördüklerini uygulayabilir (veya kullanıcı onayıyla meydan okumalar / sıradaki göreve devam).
+**Öneriler (kapsam dışı fikirler):** —
+
+---
+
+### 2026-12-02 — Ajan: Claude
 **Görev(ler):** F4-05b İkinci dönem içerik paketi (Parti 6) — v0.8.17 (kullanıcı: "yeterince yeni diyalog ve gerekirse yeni karakter")
 **Ölçüm (öncesi):** 2. dönemde 1. dönem kartı tekrarı yok, ama kartların yalnızca %31'i 2. döneme özeldi; Necla %20.
 **Yapılanlar:**
