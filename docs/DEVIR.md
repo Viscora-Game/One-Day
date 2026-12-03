@@ -17,6 +17,21 @@
 
 ---
 
+### 2026-12-03 (12) — Ajan: Claude
+**Görev(ler):** F5-11 UI-6 Erişilebilirlik — v0.8.29
+**Yapılanlar:**
+- **Canlı bölge:** `#app`'teki `aria-live` kaldırıldı (her ekranda bütün sayfa okunuyordu). Yerine `index.html`'de görünmez `#sr-live`; `announce()` yalnızca **kart** ("Ad, Unvan. Metin") ve **karar sonucu** ("Sonuç. Hazine −3, Düzen +2. Söz Defteri'ne işlendi."; zor modda yön) duyurur.
+- **Odak:** `paint()` sonrası `focusScreen()` — oyunda kart (`aria-labelledby` konuşan kişi), diğer ekranlarda ilk başlık; pencere açıksa dokunmaz. Ayarlar'da dil değişimi (Gemini'nin `instant` yolu) de odağı başlığa alır. Karar sonucu gelince odak "Devam"a geçer (klavyede Enter ile sürer).
+- **Odak halkası:** klavyeyle gezinmede düğme/bağlantı/göstergede 2 px pirinç; programla odaklanan başlık/kartta halka yok.
+- **Kontrast (WCAG AA, küçük yazı ≥4,5:1), ölçülen:** sürüm yazısı 3,0 → ~5,0 · galeri kategori + "Bir dahaki sefere" etiketi (brass-dim) 3,7 → 5,5 · "Geri dönüşü yok" 4,0 → 5,4 · açık anahtar yazısı 4,4 → 5,0. Diğer ana çiftler zaten geçiyordu (ivory-dim/kömür 7,4; pirinç düğme yazısı 7,6; ipucu kâğıdı 4,7–6,5). Mühür/damga gibi büyük süs yazıları değiştirilmedi.
+- Tarayıcıda (360×640) doğrulandı: başlıkta odak H1, oyunda kart, karar sonrası "Devam"; duyuru metinleri doğru; Ayarlar'da dil değişince odak başlıkta. Testler 27/27 (1 uyarı: nadir sonlar — denge simülasyonu, önceden de var).
+**Not:** Doğrulama sırasında paneldeki kullanıcı kaydı (Yıl 3 · Kasım) "Devam Et" ile açıldı ve **bir kart (Kültür Bakanı/opera) benim tarafımdan seçildi** — kayıt bir ay ilerledi.
+**Gerçek ekran okuyucuyla (TalkBack/NVDA) denenmedi.**
+**Değişen dosyalar:** index.html, src/main.js, styles/main.css, service-worker.js, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** Gemini — F5-12 (mağaza ekran görüntülerini yeni arayüzle yenile). Böylece UI geçişi (F5-06…F5-12) tamamlanır.
+
+---
+
 ### 2026-12-03 (11) — Ajan: Claude
 **Görev(ler):** Gemini'nin F5-09 cilası + F5-10 incelemesi; Ayarlar'daki sürüm yazısı — v0.8.28
 **İnceleme:** `7ef22ab` ve `2ca0232` kodda ve tarayıcıda (360×640) sorunsuz: seçenekler 632/640, ilerleme çubuğu tam genişlik, galeri penceresi + geri tuşu (önce pencere, sonra oyun), Ayarlar 3 grup ve yerinde güncelleme. Teşekkürler Gemini.

@@ -66,6 +66,26 @@ async function paint(html) {
   }
   app.innerHTML = html;
   window.scrollTo(0, 0);
+  focusScreen();
+}
+
+// ───────── ERİŞİLEBİLİRLİK (F5-11) ─────────
+// Ekran değişince odak yeni ekranın başına (oyunda kart, diğerlerinde başlık) taşınır; açık pencere varsa dokunulmaz.
+function focusScreen() {
+  if (document.querySelector('.overlay')) return;
+  const target = app.querySelector('.screen #card, .screen h1, .screen h2');
+  if (!target) return;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+// Ekran okuyucuya kısa duyuru (yalnızca kart metni ve karar sonucu; tüm sayfa canlı bölge değil)
+let liveTimer = null;
+function announce(text) {
+  const el = document.getElementById('sr-live');
+  if (!el) return;
+  el.textContent = '';
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => { el.textContent = text; }, 60);
 }
 
 function persist() { if (state) save.saveRun(state); }
@@ -178,7 +198,7 @@ async function showSettings(back, instant = false) {
       <p class="version">${t('version', { v: APP_VERSION })}<br>${t('credits')}</p>
       <button class="btn primary" data-act="back">${t('back')}</button>
     </section>`;
-  if (instant) { app.innerHTML = html; } else { await paint(html); }
+  if (instant) { app.innerHTML = html; focusScreen(); } else { await paint(html); }
   // Dil değişiminde tüm metinler değişir — animasyonsuz anında yenile (titreme yok)
   app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { changeLang(b.dataset.lang); sfx.tap(); showSettings(back, true); }));
   // Diğer ayarlar sayfayı yeniden çizmeden yerinde güncellenir (sıfır titreme)
@@ -410,9 +430,9 @@ async function renderCard() {
     <section class="screen game" data-choices="${choices.length}">
       ${header()}
       <div class="card-stage">
-        <article class="card ${kind}" id="card"${kind === 'warning' ? ` data-urgent="${t('urgent')}"` : ''}>
+        <article class="card ${kind}" id="card" aria-labelledby="card-who"${kind === 'warning' ? ` data-urgent="${t('urgent')}"` : ''}>
           <div class="frame"><img src="${portrait(card.who)}" alt="${esc(who.name)}" width="512" height="512"></div>
-          <div class="speaker">${badge}<b>${esc(who.name)}</b><span>${esc(who.title)}</span></div>
+          <div class="speaker">${badge}<b id="card-who">${esc(who.name)}</b><span>${esc(who.title)}</span></div>
           <p class="card-text" id="text"></p>
         </article>
       </div>
@@ -435,6 +455,7 @@ async function renderCard() {
   cardEnterEffect(kind, app.querySelector('#card'));
   if (kind === 'crisis') sfx.crisis(); else if (kind === 'warning') sfx.warn(); else sfx.paper();
   typewrite(app.querySelector('#text'), fill(cardText(card)));
+  announce(`${who.name}, ${who.title}. ${fill(cardText(card))}`);
 
   bindHud();
   showTip(choices.length);
@@ -564,6 +585,12 @@ async function choose(i, btn, card) {
   if (vals.some(v => v > 0) && !vals.some(v => v < 0)) sfx.up(); else if (vals.some(v => v < 0)) sfx.down();
 
   const note = fxNote(deltas);
+  // Ekran okuyucu: sonuç metni + etkiler (zor modda yalnızca yön)
+  const fxSpoken = STAT_KEYS.filter(k => deltas[k]).map(k => settings.hard
+    ? t(deltas[k] > 0 ? 'fxUp' : 'fxDown', { s: stat(k).name })
+    : `${stat(k).name} ${deltas[k] > 0 ? '+' : '−'}${Math.abs(deltas[k])}`).join(', ');
+  announce([res ? fill(res) : '', fxSpoken, ledgerNote ? t('ledgerNew') : ''].filter(Boolean)
+    .map(x => (/[.!?…"”]$/.test(x) ? x : `${x}.`)).join(' '));
   const cardEl = app.querySelector('#card');
   const reveal = () => cardEl.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
   if (res || ledgerNote) {
@@ -571,6 +598,7 @@ async function choose(i, btn, card) {
     reveal();
     const choicesEl = app.querySelector('.choices');
     choicesEl.innerHTML = `<button class="btn primary" data-act="cont">${t('cont')}</button>`;
+    choicesEl.querySelector('[data-act="cont"]').focus({ preventScroll: true });
     await new Promise(r => choicesEl.querySelector('[data-act="cont"]').addEventListener('click', () => { sfx.tap(); r(); }, { once: true }));
   } else {
     // Sonuç metni olmayan kararlar: etki notu kısa bir süre görünür, sonra kart kendiliğinden kalkar

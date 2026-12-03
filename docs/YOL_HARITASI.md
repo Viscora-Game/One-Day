@@ -77,7 +77,7 @@
 - [x] F5-08 **UI-3 Geri bildirim:** karar sonrası etki notu ("Halk +4 · Düzen −6"), ay etiketi "Devam"da çevrilir, gösterge sayısı dokununca (K-044), telefonda uzun basınca etki önizlemesi — Claude
 - [x] F5-09 **UI-4 Bilgiye erişim:** üst barda Defter · Kabine · Menü ikonları ≥44 px (K-045), sadeleşmiş menü, Kabine'de tanışılan tüm kadro — Claude (mantık, v0.8.25) + Gemini (görünüm cilası, v0.8.26)
 - [x] F5-10 **UI-5 Ekranlar:** galeri açıklaması pencerede, gruplu ve titremesiz Ayarlar, başlıktaki "Prototip" yazısı Ayarlar'a — Gemini (v0.8.27)
-- [ ] F5-11 **UI-6 Erişilebilirlik:** `aria-live` yalnızca kart metni/sonuç, ekran değişince odak, kontrast ölçümü — (Claude)
+- [x] F5-11 **UI-6 Erişilebilirlik:** `aria-live` yalnızca kart metni/sonuç, ekran değişince odak, kontrast ölçümü — Claude (v0.8.29)
 - [ ] F5-12 Mağaza ekran görüntülerini yeni arayüzle yenile (F5-09'dan sonra) — (Gemini)
 
 ## Faz 6 — Denge & Test
