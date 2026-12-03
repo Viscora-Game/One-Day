@@ -719,3 +719,18 @@ html[data-text="xlarge"] { font-size: 125%; }
 /* Basılı tutma önizlemesi: seçenek hafifçe öne çıkar, uzun basışta metin seçimi / sistem menüsü açılmaz */
 .choice { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .choice.peek { transform: scale(.985); box-shadow: 0 0 0 1px var(--brass-dim); }
+
+/* ───────── F5-09 (UI-4 Bilgiye erişim): üst bar araçları — işaretleme Claude, görsel cila Gemini ───────── */
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; padding: 0; }
+.hud-row { gap: 8px; }
+.hud-tools { display: flex; gap: 4px; flex: none; }
+.hud-tools .icon-btn { width: 44px; height: 40px; border-color: transparent; border-radius: 8px; }
+.hud-tools .icon-btn:hover, .hud-tools .icon-btn:focus-visible { border-color: #3a3f46; background: var(--smoke); }
+.hud-tools .icon-btn .ic { width: 22px; height: 22px; fill: var(--brass); }
+.hud-tools .icon-btn.has-dot::after { top: 6px; right: 7px; }
+@media (max-height: 700px) { .hud-tools .icon-btn { height: 36px; } }
+/* Kabine: tanışılan diğer kişiler */
+.met-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.met-list figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+.met-list img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; border: 1px solid var(--brass-dim); }
+.met-list figcaption { font-size: .62rem; line-height: 1.2; color: var(--ivory-dim); }

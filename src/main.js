@@ -279,6 +279,15 @@ function statBar(k, value, delta) {
     </div>`;
 }
 
+// Üst bar araçları (K-045): Söz Defteri · Kabine Dosyası · Menü — simgeler Gemini'nin önerisi (DEVIR 2026-12-03 (5))
+const CABINET_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Zm9 4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Zm-4 7.5c0-1.9 1.8-3 4-3s4 1.1 4 3H8Z"/></svg>';
+const MENU_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"/></svg>';
+function bindHud() {
+  on('[data-act="menu"]', showMenu);
+  on('[data-act="ledger"]', showLedger);
+  on('[data-act="cabinet"]', showCabinet);
+}
+
 let lastMonthShown = null;
 // shown: HUD'da gösterilecek ay. Karar sonucu ekrandayken önceki ay gösterilir; ay sıradaki kartta çevrilir.
 function header(deltas = {}, shown = state.month) {
@@ -291,7 +300,11 @@ function header(deltas = {}, shown = state.month) {
       <div class="hud-row">
         ${state.term === 2 ? `<span class="term-badge" title="${t('termTag')}">II</span>` : ''}<span class="month ${flip ? 'flip' : ''}">${monthLabel(shown)}</span>
         <div class="progress" title="${shown}/${TOTAL_MONTHS}"><i style="width:${done}%"></i><b style="left:${done}%"></b></div>
-        <button class="icon-btn${unreadLedger() ? ' has-dot' : ''}" data-act="menu" aria-label="Menu">☰</button>
+        <div class="hud-tools">
+          <button class="icon-btn${unreadLedger() ? ' has-dot' : ''}" data-act="ledger" aria-label="${t('ledger')}" title="${t('ledger')}">${BOOK_ICON}</button>
+          <button class="icon-btn" data-act="cabinet" aria-label="${t('cabinet')}" title="${t('cabinet')}">${CABINET_ICON}</button>
+          <button class="icon-btn" data-act="menu" aria-label="${t('menu')}" title="${t('menu')}">${MENU_ICON}</button>
+        </div>
       </div>
     </header>`;
 }
@@ -399,7 +412,7 @@ async function renderCard() {
   if (kind === 'crisis') sfx.crisis(); else if (kind === 'warning') sfx.warn(); else sfx.paper();
   typewrite(app.querySelector('#text'), fill(cardText(card)));
 
-  on('[data-act="menu"]', showMenu);
+  bindHud();
   showTip(choices.length);
   if (choices.length === 2) enableSwipe(app.querySelector('#card'), card);
   app.querySelectorAll('.choice').forEach(btn => {
@@ -522,7 +535,7 @@ async function choose(i, btn, card) {
   if (!app.querySelector('.screen.game')) return;
 
   app.querySelector('.hud').outerHTML = header(deltas, monthBefore);
-  on('[data-act="menu"]', showMenu);
+  bindHud();
   const vals = Object.values(deltas);
   if (vals.some(v => v > 0) && !vals.some(v => v < 0)) sfx.up(); else if (vals.some(v => v < 0)) sfx.down();
 
@@ -677,15 +690,11 @@ function showMenu() {
       <h3>${t('menuTitle')}</h3>
       <p class="muted">${t('autosave')}</p>
       <button class="btn primary" data-act="resume">${t('resume')}</button>
-      <button class="btn${unreadLedger() ? ' has-dot' : ''}" data-act="ledger">${t('ledger')}</button>
-      <button class="btn" data-act="cabinet">${t('cabinet')}</button>
       <button class="btn" data-act="gallery">${t('gallery')}</button>
       <button class="btn" data-act="help">${t('help')}</button>
       <button class="btn" data-act="settings">${t('settings')}</button>
       <button class="btn ghost" data-act="title">${t('mainMenu')}</button>`);
   on('[data-act="resume"]', close, overlay);
-  on('[data-act="ledger"]', () => { close(); showLedger(); }, overlay);
-  on('[data-act="cabinet"]', () => { close(); showCabinet(); }, overlay);
   on('[data-act="gallery"]', () => { close(); showGallery(resumeGame); }, overlay);
   on('[data-act="help"]', () => { close(); showHelp(resumeGame); }, overlay);
   on('[data-act="settings"]', () => { close(); showSettings(resumeGame); }, overlay);
@@ -694,9 +703,12 @@ function showMenu() {
 
 // ───────── KABİNE DOSYASI ─────────
 function showCabinet() {
+  // Güven değeri olan kişiler: ana kadro her zaman; diğerleri (ör. rakip) tanışıldıysa. Güvene göre sıralı.
+  const met = metCharacters(state);
   const people = ['necla', 'general', 'baran', 'nurten', 'yildiz', 'prof', 'kasirga'];
-  const rv = state.flags.rakip;
-  if (rv && !people.includes(rv) && rv in state.rel) people.push(rv);
+  for (const id of Object.keys(state.rel)) if (!people.includes(id) && (met.has(id) || id === state.flags.rakip)) people.push(id);
+  people.sort((a, b) => (state.rel[b] ?? 50) - (state.rel[a] ?? 50));
+  const others = [...met].filter(id => !people.includes(id) && CHAR_DATA[id]);
   const dots = (n, max) => Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
   const { overlay, close } = sheet(`
       <h3>${t('cabinet')}</h3>
@@ -707,6 +719,9 @@ function showCabinet() {
           return `<div class="trust"><img src="${portrait(id)}" alt=""><div><b>${esc(c.name)}</b><div class="bar"><i class="${v <= 25 ? 'bad' : v >= 70 ? 'good' : ''}" style="width:${v}%"></i></div></div></div>`;
         }).join('')}
       </div>
+      ${others.length ? `
+        <h4 class="sub">${t('cabinetMet', { n: others.length })}</h4>
+        <div class="met-list">${others.map(id => `<figure><img src="${portrait(id)}" alt=""><figcaption>${esc(character(id).name)}</figcaption></figure>`).join('')}</div>` : ''}
       <h4 class="sub">${t('cabinetFiles')}</h4>
       <div class="files">
         <div><span>${t('scandal')}</span><span class="dots">${dots(state.counters.scandal, 4)}</span></div>
@@ -717,6 +732,12 @@ function showCabinet() {
       <button class="btn primary" data-act="close">${t('resume')}</button>`);
   on('[data-act="ledger"]', () => { close(); showLedger(); }, overlay);
   on('[data-act="close"]', close, overlay);
+}
+
+// Karşılaşılan karakterler: görülen kartlar (dönemler arası) + bu dönemin karar kaydı, karşılaşma sırasıyla
+function metCharacters(s) {
+  const ids = [...(s.seen || []).map(id => resolveCard({ kind: 'card', id })?.who), ...(s.log || []).map(x => x.who)];
+  return new Set(ids.filter(Boolean));
 }
 
 // ───────── SÖZ DEFTERİ ─────────
@@ -732,7 +753,7 @@ function showLedger() {
   const entries = ledgerEntries(state);
   state.ledgerRead = entries.map(e => e.id);
   persist();
-  app.querySelector('[data-act="menu"]')?.classList.remove('has-dot');
+  app.querySelector('.hud [data-act="ledger"]')?.classList.remove('has-dot');
   const text = (e) => fill(ledgerText(e)
     .replaceAll('{who}', character(e.who).name)
     .replaceAll('{b}', t('branches')[state.flags.branch] || ''));

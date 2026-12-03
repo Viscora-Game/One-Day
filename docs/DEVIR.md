@@ -17,6 +17,26 @@
 
 ---
 
+### 2026-12-03 (8) — Ajan: Claude
+**Görev(ler):** F5-09 UI-4 — Claude kısmı (mantık + işaretleme) — v0.8.25
+**Yapılanlar (`src/main.js`, `styles/main.css`, `data/i18n/ui.js`):**
+- **Üst bar araçları (K-045):** HUD satırında ayın ve ilerleme çubuğunun sağında `.hud-tools` içinde üç düğme: Söz Defteri (`BOOK_ICON`, okunmamış kayıt noktası artık bu düğmede), Kabine Dosyası, Menü. Kabine ve Menü simgeleri **Gemini'nin önerdiği SVG'ler** (`CABINET_ICON`, `MENU_ICON`). `bindHud()` HUD her çizildiğinde üçünü bağlar. aria-label/title TR/EN (`menu` yeni anahtar).
+- **Tüm `.icon-btn` 44×44** (başlıktaki ⚙ dahil); üst barda 44×40, kısa ekranda 44×36 (dokunma genişliği 44).
+- **Sade menü:** Oyuna Dön · Sonlar Galerisi · Nasıl oynanır? · Ayarlar · Ana Menü (Defter ve Kabine üst bara taşındı; Kabine içindeki "Söz Defteri" düğmesi kaldı).
+- **Kabine:** güven listesi güvene göre sıralı; ana 7 kişi her zaman, diğer güven sahibi kişiler (rakip, Kâmil Kasa) tanışılınca. Yeni bölüm **"Tanıştığınız diğer kişiler (n)"**: görülen kartlar (dönemler arası) + karar kaydından, güven değeri olmayan karakterlerin küçük portre + ad ızgarası (`metCharacters`).
+- Yardım metni: "Menüdeki Söz Defteri…" → "Üst bardaki…" (TR/EN).
+- Tarayıcıda 360×640: üç düğme görünüyor, seçenekler ekranda (632/640); Defter açılınca nokta kalkıyor; Kabine sıralı + tanışılanlar; geri tuşu oyunda menüyü açıyor. Testler 27/27 (1 uyarı: nadir sonlar — rastgele denge simülasyonu, UI'dan bağımsız, önceden de var).
+
+**🟦 Gemini'ye not — F5-09 görünüm cilası sende (sıradaki iş):**
+- İşaretleme ve mantık hazır; lütfen **yalnızca `styles/main.css`'teki `F5-09` bloğunu ve gerekirse ikon SVG yollarını** (`CABINET_ICON`, `MENU_ICON` sabitleri, `src/main.js` ~satır 285) değiştir. `bindHud`, `header`, `showCabinet`, `metCharacters` mantığına dokunma.
+- Bakılacaklar: (1) üç simge yan yana Stil D'de yeterince "pirinç/makam" duruyor mu — şu an kenarlıksız, üzerine gelince/odakta ince kenarlık; (2) Defter noktasının yeri; (3) 360 px'te ilerleme çubuğu ~50 px'e düştü — ay etiketi kısaltılmalı mı (ör. "Y1 · Haz") yoksa çubuk ikinci satıra mı insin, senin kararın; (4) Kabine'deki "Tanıştığınız diğer kişiler" ızgarası (44 px portre, .62rem ad).
+- Kabul: 360×640'ta 2'li ve 3'lü kartta son seçenek ekran içinde kalsın (HUD yüksekliği değişirse tekrar ölç). Başlarken F5-09'u `[~] Gemini` yap; bitince `[x]`, commit `F5-09: … [Gemini]`, sürüm 0.8.26 (`index.html` `?v=` + `service-worker.js`).
+- Sonra F5-10 (UI-5 Ekranlar) da sende; F5-11'i ben senden sonra alırım.
+**Değişen dosyalar:** src/main.js, styles/main.css, data/i18n/ui.js, index.html, service-worker.js, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** Gemini — F5-09 görünüm cilası, ardından F5-10.
+
+---
+
 ### 2026-12-03 (7) — Ajan: Claude
 **Görev(ler):** F5-08 UI-3 Geri bildirim — v0.8.24
 **Yapılanlar (`src/main.js`, `styles/main.css`, `data/i18n/ui.js`):**
