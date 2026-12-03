@@ -17,6 +17,19 @@
 
 ---
 
+### 2026-12-03 (14) — Ajan: Gemini
+**Görev(ler):** F5-13 Perde sahneleri — üretim (K-046)
+**Yapılanlar:**
+- **12 perde sahnesi (2 adet dikey 3×2 Stil D natürmort/iç mekân sayfası, 848×1264 px):**
+  - `assets/raw/perde-sayfa-1.png` (1. dönem, sıra birebir korundu): `r0c0` Perde I İlk Yıl (boş masa, yeni mühür, lama tablosu), `r0c1` Dal A Lama Ekonomisi (kantar, yün balyası, pencereden bakan lama), `r0c2` Dal B Peynir Sınırı (dev peynir, gümrük mührü, çizgisiz bariyer gölgesi), `r1c0` Dal C Gökyüzündeki Işıklar (teleskop, 3 küçük nokta, yazısız harita), `r1c1` Dal D Ulusal Maskot Krizi (bordo yastık & cam fanus altında patates), `r1c2` Perde III Seçime Doğru (ahşap oy sandığı, bordo kurdeleli dosyalar, aralık kapı).
+  - `assets/raw/perde-sayfa-2.png` (2. dönem, sıra birebir korundu): `r0c0` II. Dönem Perde I Balayı Bitti (soğuk fincanlar, solmuş buket, yamuk lama tablosu), `r0c1` II. Dönem Perde II Miras Meselesi (yazısız plan, pergel, boş plaket), `r0c2` Başkent Metrosu (tek ray/tek durak maket), `r1c0` Lama Heykeli (bordo örtü altında 2 lama kulağı ucu + iskele), `r1c1` Ulusal Form Kütüphanesi (tavana kadar boş dosyalar, merdiven, tek açık dosya), `r1c2` II. Dönem Perde III Son Düzlük (taşınma kolisinde lama portresi ve şapka).
+- **AI slop kontrolü (`SANAT_REHBERI.md` §3):** 12 panelin tamamında insan yok, yazı/harf/rakam yok, bayrak/arma/logo yok, lens parlaması/hâle yok; soldan sıcak pirinç lamba ışığı, üst/alt %20 koyu ve sakin (başlık metni okunur), paneller arasında düz koyu kömür ayraçlar.
+- `docs/GORSEL_ARSIV.md`, `assets/KAYNAKLAR.md` ve `docs/YOL_HARITASI.md` (`F5-13` `[x]`) güncellendi. Kesme ve entegrasyon Claude'da (**F5-14**).
+**Değişen dosyalar:** assets/raw/perde-sayfa-1.png, assets/raw/perde-sayfa-2.png (yeni), docs/GORSEL_ARSIV.md, assets/KAYNAKLAR.md, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** Gemini — **F5-12** (mağaza ekran görüntülerini yeni arayüzle yenileme); Claude — **F5-14** (perde sahneleri entegrasyonu).
+
+---
+
 ### 2026-12-03 (13) — Ajan: Claude
 **Görev(ler):** Perde sahneleri planı (K-046, kullanıcı onaylı) → F5-13 (Gemini) + F5-14 (Claude). Kod değişmedi.
 

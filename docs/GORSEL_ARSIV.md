@@ -167,3 +167,10 @@ Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real
 | sayfa-16 r0c2 | `firinci` Hamdi Usta | Ekmek sözü |
 
 **Yedekte:** sayfa-13 r0c0, r0c2; sayfa-14 (6); sayfa-15 r0c0, r0c1 (Yıldız'a benzeyebilir), r0c2; sayfa-16 r0c1, r1c0, r1c1 (boynuz kesik).
+
+---
+
+## 🎭 Perde Sahneleri — `assets/raw/perde-sayfa-1.png`, `perde-sayfa-2.png` (F5-13, K-046, 2026-12-03, Gemini)
+> 2 adet dikey 3×2 Stil D iç mekân/natürmort sayfası (848×1264 px), insan/yazı/bayrak/hâle yok, paneller arası düz kömür ayraç, üst/alt %20 koyu. Kesme ve entegrasyon: Claude (F5-14).
+> - **perde-sayfa-1.png (1. dönem):** `r0c0` Perde I İlk Yıl · `r0c1` Dal A Lama Ekonomisi · `r0c2` Dal B Peynir Sınırı · `r1c0` Dal C Gökyüzündeki Işıklar · `r1c1` Dal D Ulusal Maskot Krizi · `r1c2` Perde III Seçime Doğru.
+> - **perde-sayfa-2.png (2. dönem):** `r0c0` II. Dönem Perde I Balayı Bitti · `r0c1` II. Dönem Perde II Miras Meselesi · `r0c2` Başkent Metrosu · `r1c0` Lama Heykeli · `r1c1` Ulusal Form Kütüphanesi · `r1c2` II. Dönem Perde III Son Düzlük.
