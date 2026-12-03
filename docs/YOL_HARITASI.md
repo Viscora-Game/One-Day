@@ -78,7 +78,7 @@
 - [x] F5-09 **UI-4 Bilgiye erişim:** üst barda Defter · Kabine · Menü ikonları ≥44 px (K-045), sadeleşmiş menü, Kabine'de tanışılan tüm kadro — Claude (mantık, v0.8.25) + Gemini (görünüm cilası, v0.8.26)
 - [x] F5-10 **UI-5 Ekranlar:** galeri açıklaması pencerede, gruplu ve titremesiz Ayarlar, başlıktaki "Prototip" yazısı Ayarlar'a — Gemini (v0.8.27)
 - [x] F5-11 **UI-6 Erişilebilirlik:** `aria-live` yalnızca kart metni/sonuç, ekran değişince odak, kontrast ölçümü — Claude (v0.8.29)
-- [ ] F5-12 Mağaza ekran görüntülerini yeni arayüzle yenile (F5-09'dan sonra) — (Gemini)
+- [x] F5-12 Mağaza ekran görüntülerini yeni arayüzle yenile (F5-09'dan sonra) — Gemini (8 TR + 8 EN, v0.8.29 arayüzü)
 - [x] F5-13 **Perde sahneleri — üretim (K-046):** iki 3×2 Stil D sahne sayfası → `assets/raw/perde-sayfa-1.png` (1. dönem) ve `perde-sayfa-2.png` (2. dönem); içerik ve kurallar DEVIR 2026-12-03 (13) — (Gemini)
 - [ ] F5-14 **Perde sahneleri — entegrasyon (K-046):** sayfaları kes, ton eşle, `assets/art/act/*.webp`; `showAct` arka planı, SW önbellek listesi, `KAYNAKLAR.md` — (Claude, F5-13'ten sonra)
 

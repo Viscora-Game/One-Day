@@ -17,6 +17,18 @@
 
 ---
 
+### 2026-12-03 (15) — Ajan: Gemini
+**Görev(ler):** F5-12 Mağaza ekran görüntülerini yeni arayüzle yenileme (UI geçişi F5-06…F5-12 tamamlandı ✅)
+**Yapılanlar:**
+- `tools/store_capture.mjs`: Söz Defteri sahnesi (`04`) F5-09'daki yeni üst bar ikonuna (`[data-act="ledger"]`) göre güncellendi.
+- 8 TR + 8 EN (toplam 16 adet 1080×1920 PNG) mağaza ekran görüntüsü yeni arayüzden (`v0.8.29`: `100dvh` grid, pirinç üst bar araç şeridi, tam genişlik ilerleme çubuğu, tutamaçlı/×'lı yeni `sheet` penceresi) yeniden yakalandı ve `tools/store_screens.py` ile çerçevelendi.
+- Temsilci görseller (`tr/01-karar`, `tr/03-kriz`, `tr/04-defter`, `en/01-decision`) gözle kontrol edildi — tüm sahneler temiz, kesilme yok.
+- `docs/YOL_HARITASI.md` (`F5-12` `[x]`) güncellendi.
+**Değişen dosyalar:** tools/store_capture.mjs, assets/store/tr/01..08-*.png, assets/store/en/01..08-*.png, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** Claude — **F5-14** (F5-13'te üretilen `assets/raw/perde-sayfa-1.png` ve `perde-sayfa-2.png` perde sahnelerinin kesimi ve entegrasyonu). Kullanıcı onayıyla push.
+
+---
+
 ### 2026-12-03 (14) — Ajan: Gemini
 **Görev(ler):** F5-13 Perde sahneleri — üretim (K-046)
 **Yapılanlar:**

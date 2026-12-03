@@ -104,7 +104,7 @@ const SCENES = [
   ['04', async (lang) => { // Söz Defteri
     await setup(lang, `s.month = 22; s.act = 2; ${LEDGER_FLAGS} s.current = { kind: 'card', id: 'r-kopru' };`);
     await finishText(); await sleep(400);
-    await js(`document.querySelector('[data-act="menu"]').click(); await new Promise(r => setTimeout(r, 300)); document.querySelector('.sheet [data-act="ledger"]').click();`);
+    await js(`document.querySelector('[data-act="ledger"]').click();`);
     await sleep(900);
   }],
   ['05', async (lang) => { // Yıl sonu kamuoyu yoklaması
