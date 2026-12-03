@@ -101,7 +101,6 @@ async function showTitle() {
           <button class="btn" data-act="gallery">${t('gallery')} <small>${found}/${ENDING_ORDER.length}</small></button>
           <button class="btn ghost" data-act="help">${t('help')}</button>
         </div>
-        <p class="version">${t('version')}<br>${t('credits')}</p>
       </div>
     </section>`);
   app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { sfx.tap(); changeLang(b.dataset.lang); showTitle(); }));
@@ -140,41 +139,64 @@ function beginSecondTerm(run) {
   nextTurn();
 }
 
-// ───────── AYARLAR ─────────
-async function showSettings(back) {
+// ───────── AYARLAR (F5-10: gruplu, titremesiz yerinde güncelleme, sürüm burada) ─────────
+async function showSettings(back, instant = false) {
   const toggle = (key, label) => `
     <div class="setting-row"><span>${label}</span>
       <button class="switch ${settings[key] ? 'on' : ''}" data-toggle="${key}" aria-pressed="${settings[key]}">${settings[key] ? t('on') : t('off')}</button>
     </div>`;
-  await paint(`
-    <section class="screen paper settings">
+  const html = `
+    <section class="screen paper settings${instant ? ' no-anim' : ''}">
       <h2>${t('settingsTitle')}</h2>
-      <div class="setting-row"><span>${t('language')}</span>
-        <div class="lang-pill big">${LANGUAGES.map(l => `<button data-lang="${l.code}" class="${getLang() === l.code ? 'on' : ''}">${l.label}</button>`).join('')}</div>
+      <div class="setting-group">
+        <h3>${t('settingsGroupGame')}</h3>
+        <div class="setting-row"><span>${t('language')}</span>
+          <div class="lang-pill big">${LANGUAGES.map(l => `<button data-lang="${l.code}" class="${getLang() === l.code ? 'on' : ''}">${l.label}</button>`).join('')}</div>
+        </div>
+        ${toggle('hard', t('hardMode'))}
+        <p class="setting-note">${t('hardModeSub')}</p>
       </div>
-      ${toggle('sound', t('sound'))}
-      ${toggle('vibration', t('vibration'))}
-      ${toggle('hard', t('hardMode'))}
-      <p class="setting-note">${t('hardModeSub')}</p>
-      <div class="setting-row"><span>${t('textSize')}</span>
-        <div class="lang-pill big">${['normal', 'large', 'xlarge'].map(z => `<button data-textsize="${z}" class="${(settings.textSize || 'normal') === z ? 'on' : ''}">${t('textSizeOpts')[z]}</button>`).join('')}</div>
+      <div class="setting-group">
+        <h3>${t('settingsGroupDisplay')}</h3>
+        ${toggle('sound', t('sound'))}
+        ${toggle('vibration', t('vibration'))}
+        <div class="setting-row"><span>${t('textSize')}</span>
+          <div class="lang-pill big">${['normal', 'large', 'xlarge'].map(z => `<button data-textsize="${z}" class="${(settings.textSize || 'normal') === z ? 'on' : ''}">${t('textSizeOpts')[z]}</button>`).join('')}</div>
+        </div>
+        <div class="setting-row"><span>${t('motion')}</span>
+          <div class="lang-pill big">${['auto', 'on', 'reduce'].map(m => `<button data-motion="${m}" class="${(settings.motion || 'auto') === m ? 'on' : ''}">${t('motionOpts')[m]}</button>`).join('')}</div>
+        </div>
       </div>
-      <div class="setting-row"><span>${t('motion')}</span>
-        <div class="lang-pill big">${['auto', 'on', 'reduce'].map(m => `<button data-motion="${m}" class="${(settings.motion || 'auto') === m ? 'on' : ''}">${t('motionOpts')[m]}</button>`).join('')}</div>
+      <div class="setting-group">
+        <h3>${t('settingsGroupData')}</h3>
+        <a class="btn ghost" href="./privacy.html#${getLang()}">${t('privacy')}</a>
+        <button class="btn danger" data-act="reset">${t('resetProgress')}</button>
+        <p class="muted" id="msg"></p>
       </div>
-      <a class="btn ghost" href="./privacy.html#${getLang()}">${t('privacy')}</a>
-      <button class="btn danger" data-act="reset">${t('resetProgress')}</button>
-      <p class="muted" id="msg"></p>
+      <p class="version">${t('version')}<br>${t('credits')}</p>
       <button class="btn primary" data-act="back">${t('back')}</button>
-    </section>`);
-  app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { changeLang(b.dataset.lang); sfx.tap(); showSettings(back); }));
-  app.querySelectorAll('[data-motion]').forEach(b => b.addEventListener('click', () => { settings.motion = b.dataset.motion; saveSettings(); sfx.tap(); showSettings(back); }));
-  app.querySelectorAll('[data-textsize]').forEach(b => b.addEventListener('click', () => { settings.textSize = b.dataset.textsize; saveSettings(); sfx.tap(); showSettings(back); }));
+    </section>`;
+  if (instant) { app.innerHTML = html; } else { await paint(html); }
+  // Dil değişiminde tüm metinler değişir — animasyonsuz anında yenile (titreme yok)
+  app.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { changeLang(b.dataset.lang); sfx.tap(); showSettings(back, true); }));
+  // Diğer ayarlar sayfayı yeniden çizmeden yerinde güncellenir (sıfır titreme)
+  app.querySelectorAll('[data-motion]').forEach(b => b.addEventListener('click', () => {
+    settings.motion = b.dataset.motion; saveSettings(); sfx.tap();
+    app.querySelectorAll('[data-motion]').forEach(x => x.classList.toggle('on', x === b));
+  }));
+  app.querySelectorAll('[data-textsize]').forEach(b => b.addEventListener('click', () => {
+    settings.textSize = b.dataset.textsize; saveSettings(); sfx.tap();
+    app.querySelectorAll('[data-textsize]').forEach(x => x.classList.toggle('on', x === b));
+  }));
   app.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
-    settings[b.dataset.toggle] = !settings[b.dataset.toggle];
+    const key = b.dataset.toggle;
+    settings[key] = !settings[key];
     // Zor mod oyun ortasında kapatılırsa bu dönem "tamamı zor modda" sayılmaz
-    if (b.dataset.toggle === 'hard' && !settings.hard && state) { state.hardAll = false; persist(); }
-    saveSettings(); sfx.tap(); showSettings(back);
+    if (key === 'hard' && !settings.hard && state) { state.hardAll = false; persist(); }
+    saveSettings(); sfx.tap();
+    b.classList.toggle('on', settings[key]);
+    b.setAttribute('aria-pressed', String(settings[key]));
+    b.textContent = settings[key] ? t('on') : t('off');
   }));
   on('[data-act="reset"]', async () => {
     if (!await confirmDialog({ title: t('resetProgress'), text: t('resetConfirm'), ok: t('resetOk') })) return;
@@ -1062,16 +1084,26 @@ async function showGallery(back, tab = 'endings') {
             </button>`;
         }).join('')}
       </div>
-      <p class="g-detail muted" id="detail">${t('tapEnding')}</p>
       <button class="btn primary" data-act="back">${t('back')}</button>
     </section>`);
   app.querySelectorAll('.g-item').forEach(b => b.addEventListener('click', () => {
     sfx.tap();
-    const e = ending(b.dataset.id);
-    const open = !!got[b.dataset.id];
-    app.querySelector('#detail').innerHTML = open
-      ? `<b>${esc(e.title)}</b> — ${esc(fill(e.text))}`
-      : `<b>${t('hint')}:</b> ${esc(e.hint)}`;
+    const id = b.dataset.id;
+    const e = ending(id);
+    const open = !!got[id];
+    const cat = t('categories')[e.cat];
+    const { overlay, close } = sheet(`
+      <h3>${open ? esc(e.title) : '???'}</h3>
+      <div class="g-sheet-head ${open ? 'open' : 'locked'}">
+        <img src="${portrait(e.img)}" alt="">
+        <div>
+          <span class="g-cat">${esc(cat)}</span>
+          <p class="g-sheet-date">${open ? esc(t('endingFoundOn', { d: got[id] })) : esc(t('endingLocked'))}</p>
+        </div>
+      </div>
+      <p class="g-sheet-text">${open ? esc(fill(e.text)) : `<b>${t('hint')}:</b> ${esc(e.hint)}`}</p>
+      <button class="btn primary" data-act="close">${t('close')}</button>`);
+    on('[data-act="close"]', close, overlay);
   }));
   app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { sfx.tap(); showGallery(back, b.dataset.tab); }));
   on('[data-act="back"]', back);

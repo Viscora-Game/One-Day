@@ -758,3 +758,29 @@ html[data-text="xlarge"] { font-size: 125%; }
 }
 .met-list img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; border: 1px solid var(--brass-dim); }
 .met-list figcaption { font-family: var(--serif); font-size: .7rem; line-height: 1.2; color: var(--ivory); }
+
+/* ───────── F5-10 (UI-5 Ekranlar): gruplu titremesiz Ayarlar, Galeri detay penceresi, sürüm Ayarlar'da ───────── */
+.screen.no-anim { animation: none; }
+.setting-group {
+  background: var(--smoke); border: 1px solid #2f343b; border-radius: 12px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+}
+.setting-group h3 {
+  font-family: var(--type); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--brass); margin-bottom: 4px;
+}
+.setting-group .setting-row { padding: 9px 0; }
+.setting-group .setting-row:last-of-type { border-bottom: 0; }
+.setting-group .setting-note { margin-top: 0; padding: 2px 0 4px; }
+.setting-group .btn { margin-top: 6px; }
+.setting-group #msg:empty { display: none; }
+.settings .version { margin-top: 2px; }
+
+/* Galeri son detay penceresi (sheet) */
+.g-sheet-head { display: flex; align-items: center; gap: 14px; }
+.g-sheet-head img { width: 76px; height: 76px; border-radius: 8px; object-fit: cover; border: 1.5px solid var(--brass-dim); flex-shrink: 0; }
+.g-sheet-head.locked img { filter: grayscale(1) brightness(.3) blur(2px); border-color: #3a3f46; }
+.g-sheet-head .g-cat { font-size: .68rem; }
+.g-sheet-date { font-family: var(--type); font-size: .7rem; color: var(--ivory-dim); margin-top: 4px; }
+.g-sheet-text { font-family: var(--serif); font-size: 1rem; line-height: 1.55; color: var(--ivory); padding: 4px 0; }
+.g-sheet-text b { color: var(--brass); }

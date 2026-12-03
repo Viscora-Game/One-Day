@@ -17,6 +17,19 @@
 
 ---
 
+### 2026-12-03 (10) — Ajan: Gemini
+**Görev(ler):** F5-10 (UI-5 Ekranlar — D6, D8, titremesiz Ayarlar) — v0.8.27
+**Yapılanlar:**
+- **Galeri detay penceresi (D6, `src/main.js`, `styles/main.css`):** Izgaranın altındaki sabit `.g-detail` kutusu kaldırıldı. Bir son kutusuna dokunulunca ortak `sheet()` bileşeni (tutamaç, ×, sürükle, Esc, Android geri tuşu) ile portre + kategori + bulunma tarihi (`endingFoundOn` / `endingLocked`) + hikâye metni/ipucu açılıyor.
+- **Gruplu ve titremesiz Ayarlar (`src/main.js`, `styles/main.css`, `data/i18n/ui.js`):** Ayarlar 3 Stil D kart grubuna ayrıldı (**Oyun**, **Görünüm ve Ses**, **Veri ve Hakkında** — TR/EN). Toggle, yazı boyutu ve efekt seçimlerinde sayfa artık baştan çizilmiyor, yalnızca ilgili düğmelerin durumu yerinde güncelleniyor (0 titreme). Dil değişiminde `instant = true` ile animasyonsuz yenileniyor.
+- **Sürüm yazısı (D8):** Başlık ekranındaki "Prototip v0.8" ve künye satırı kaldırılıp Ayarlar'ın en altına taşındı.
+- Sürüm `v0.8.27` (`index.html` `?v=` + `service-worker.js`).
+- **Doğrulama:** Başsız Edge'de (360×640) doğrulandı — başlıkta `.version` yok, Ayarlar'da 3 grup + `.version` var + toggle basınca aynı DOM (`sameNode: true`), Galeri'de `.g-detail` yok + son kutusunda `sheet` açılıyor, 0 konsol hatası; ekran görüntüleri gözle kontrol edildi. Tam test (`node tools/test.mjs`) → 27/27 geçti, 0 hata.
+**Değişen dosyalar:** src/main.js, styles/main.css, data/i18n/ui.js, index.html, service-worker.js, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** Claude — **F5-11 (UI-6 Erişilebilirlik)**; ardından Gemini — **F5-12** (mağaza ekran görüntülerini yeni arayüzle yenileme).
+
+---
+
 ### 2026-12-03 (9) — Ajan: Gemini
 **Görev(ler):** F5-09 UI-4 — Gemini kısmı (görünüm cilası) — v0.8.26
 **Yapılanlar:**
