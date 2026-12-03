@@ -679,3 +679,16 @@ html[data-text="xlarge"] { font-size: 125%; }
   .screen.game .card.crisis::before,
   .screen.game .card.absurd::before { width: 50px; height: 60px; top: -14px; }
 }
+
+/* ───────── F5-07 (UI-2 Gezinme): ortak pencere — tutamaç, × düğmesi, sürükleyerek kapatma ───────── */
+.sheet { position: relative; }
+.sheet:focus { outline: none; }
+.sheet-grab { margin: -16px -16px -4px; height: 26px; display: flex; justify-content: center; align-items: center; touch-action: none; cursor: grab; }
+.sheet-grab i { width: 40px; height: 4px; border-radius: 2px; background: #4a4f57; }
+.sheet-x { position: absolute; top: 10px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 8px; background: none; color: var(--ivory-dim); font-size: 1.7rem; line-height: 1; }
+.sheet-x:hover, .sheet-x:focus-visible { color: var(--brass); }
+.sheet > h3 { padding-right: 44px; }
+.sheet.dragging { transition: none; }
+.sheet.settling { transition: transform .2s ease; }
+.confirm-text { line-height: 1.5; margin-bottom: 4px; }

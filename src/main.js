@@ -176,8 +176,11 @@ async function showSettings(back) {
     if (b.dataset.toggle === 'hard' && !settings.hard && state) { state.hardAll = false; persist(); }
     saveSettings(); sfx.tap(); showSettings(back);
   }));
-  on('[data-act="reset"]', () => {
-    if (confirm(t('resetConfirm'))) { save.resetEndings(); app.querySelector('#msg').textContent = t('resetDone'); }
+  on('[data-act="reset"]', async () => {
+    if (!await confirmDialog({ title: t('resetProgress'), text: t('resetConfirm'), ok: t('resetOk') })) return;
+    save.resetEndings();
+    const msg = app.querySelector('#msg');
+    if (msg) msg.textContent = t('resetDone');
   });
   on('[data-act="back"]', back);
 }
@@ -500,15 +503,123 @@ async function choose(i, btn, card) {
 // ───────── MENÜ ─────────
 // Menüden oyuna dönüş: kart hâlâ açıksa onu çiz; karar verilmiş (sonuç ekranındayken çıkılmış) ise sıradaki adıma geç
 const resumeGame = () => (state?.current ? renderCard() : nextTurn());
-function sheet(html) {
+
+// ───────── PENCERELER (F5-07) ─────────
+// Ortak alt pencere: × düğmesi, tutamaçtan aşağı sürükleyerek kapatma, Esc / Android geri tuşu (backAction),
+// odak pencerenin içinde kalır, kapanınca önceki öğeye döner. onClose: pencere nasıl kapanırsa kapansın bir kez çağrılır.
+let sheetSeq = 0;
+function sheet(html, { onClose } = {}) {
+  const prevFocus = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'overlay';
-  overlay.innerHTML = `<div class="sheet">${html}</div>`;
+  overlay.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" tabindex="-1">
+      <div class="sheet-grab" aria-hidden="true"><i></i></div>
+      <button class="sheet-x" data-sheet-close aria-label="${t('close')}" title="${t('close')}">×</button>
+      ${html}</div>`;
   document.body.appendChild(overlay);
-  const close = () => overlay.remove();
+  const box = overlay.querySelector('.sheet');
+  const head = box.querySelector('h3');
+  if (head) { head.id = `sheet-h-${++sheetSeq}`; box.setAttribute('aria-labelledby', head.id); }
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    overlay.remove();
+    onClose?.();
+    // Odak pencereyi açan öğeye döner; o da kapanmış bir pencerenin içindeyse oyundaki menü düğmesine
+    if (document.querySelector('.overlay')) return;
+    const back = prevFocus?.isConnected ? prevFocus : app.querySelector('[data-act="menu"]');
+    back?.focus({ preventScroll: true });
+  };
+  overlay.closeSheet = close;
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  box.querySelector('[data-sheet-close]').addEventListener('click', () => { sfx.tap(); close(); });
+  enableSheetDrag(box, close);
+  box.focus({ preventScroll: true });
   return { overlay, close };
 }
+
+// Tutamaçtan aşağı sürükle: yeterince çekilirse kapanır, yoksa yerine oturur
+function enableSheetDrag(box, close) {
+  const grab = box.querySelector('.sheet-grab');
+  let y0 = null, dy = 0;
+  grab.addEventListener('pointerdown', (e) => {
+    y0 = e.clientY; dy = 0;
+    box.classList.add('dragging');
+    try { grab.setPointerCapture(e.pointerId); } catch { /* bazı tarayıcılarda desteklenmez */ }
+  });
+  grab.addEventListener('pointermove', (e) => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    box.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (y0 === null) return;
+    y0 = null;
+    box.classList.remove('dragging');
+    if (dy > Math.min(120, box.offsetHeight * 0.25)) { sfx.tap(); close(); return; }
+    box.classList.add('settling');
+    box.style.transform = '';
+    setTimeout(() => box.classList.remove('settling'), 220);
+  };
+  grab.addEventListener('pointerup', end);
+  grab.addEventListener('pointercancel', end);
+}
+
+// Oyun içi onay penceresi (tarayıcının confirm() yerine). Varsayılan odak "Vazgeç"te.
+function confirmDialog({ title, text, ok }) {
+  return new Promise((resolve) => {
+    let answer = false;
+    const { overlay, close } = sheet(`
+        <h3>${esc(title)}</h3>
+        <p class="confirm-text">${esc(text)}</p>
+        <button class="btn danger" data-act="ok">${esc(ok)}</button>
+        <button class="btn primary" data-act="cancel">${t('cancel')}</button>`, { onClose: () => resolve(answer) });
+    on('[data-act="ok"]', () => { answer = true; close(); }, overlay);
+    on('[data-act="cancel"]', close, overlay);
+    overlay.querySelector('[data-act="cancel"]').focus({ preventScroll: true });
+  });
+}
+
+// ───────── GERİ TUŞU (Android / tarayıcı) & Esc ─────────
+// Bir adım geri: açık pencere → kapat; ekranın "Geri" düğmesi → ona bas; oyun → menüyü aç; son ekranı → ana menü.
+// Perde, yoklama ve seçim gecesinde geri yok sayılır. Başlık ekranında false döner (allowExit: uygulamadan çıkılır).
+function backAction(allowExit) {
+  const ov = [...document.querySelectorAll('.overlay')].pop();
+  if (ov) { ov.closeSheet?.(); return true; }
+  const scr = app.querySelector('.screen');
+  if (!scr || scr.classList.contains('screen-out')) return true;
+  const backBtn = scr.querySelector('[data-act="back"]');
+  if (backBtn) { backBtn.click(); return true; }
+  if (scr.classList.contains('intro')) { sfx.tap(); showTitle(); return true; }
+  if (scr.classList.contains('game')) { if (state && scr.querySelector('[data-act="menu"]')) { sfx.tap(); showMenu(); } return true; }
+  if (scr.classList.contains('ending')) { scr.querySelector('[data-act="title"]')?.click(); return true; }
+  if (scr.classList.contains('title-screen')) return !allowExit;
+  return true;
+}
+// Geçmişte tek bir "tuzak" kaydı tutulur; geri basılınca oyun içi geri adımı yapılır ve tuzak yeniden kurulur.
+// Kayıt kullanıcı dokunuşuyla kurulur (Chrome, dokunuşsuz eklenen geçmiş kayıtlarını geri tuşunda atlar).
+const TRAP = 'oneday-back';
+const armBack = () => { if (history.state?.[TRAP] !== true) history.pushState({ [TRAP]: true }, ''); };
+document.addEventListener('pointerdown', armBack, true);
+window.addEventListener('popstate', () => {
+  if (backAction(true)) armBack();
+  else history.back();   // başlık ekranı: TWA'da uygulama kapanır, tarayıcıda önceki sayfaya dönülür
+});
+document.addEventListener('keydown', (e) => {
+  armBack();
+  if (e.key === 'Escape') { e.preventDefault(); backAction(false); return; }
+  // Odak açık pencerenin içinde döner
+  const ov = [...document.querySelectorAll('.overlay')].pop();
+  if (e.key !== 'Tab' || !ov) return;
+  const box = ov.querySelector('.sheet');
+  const items = [...box.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1], cur = document.activeElement;
+  if (!box.contains(cur)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && (cur === first || cur === box)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+});
 
 function showMenu() {
   const { overlay, close } = sheet(`
@@ -777,6 +888,8 @@ function reportData(s, e, found) {
 }
 
 async function showReport(s, e, found) {
+  // Pencere hangi yolla kapanırsa kapansın (×, sürükleme, geri tuşu) görsel adresi bırakılır
+  let url = null, closed = false;
   const { overlay, close } = sheet(`
       <h3>${t('report.title')}</h3>
       <div class="report-preview"><p class="muted">${t('report.making')}</p></div>
@@ -785,13 +898,16 @@ async function showReport(s, e, found) {
         <button class="btn" data-act="download">${t('report.download')}</button>
       </div>
       <p class="report-status muted" role="status"></p>
-      <button class="btn ghost" data-act="close">${t('report.close')}</button>`);
+      <button class="btn ghost" data-act="close">${t('report.close')}</button>`, {
+    onClose: () => { closed = true; if (url) URL.revokeObjectURL(url); },
+  });
   on('[data-act="close"]', close, overlay);
   let blob = null;
   try { blob = await renderReport(reportData(s, e, found)); } catch { blob = null; }
   const box = overlay.querySelector('.report-preview');
+  if (closed) return;
   if (!blob) { box.innerHTML = `<p class="muted">${t('report.failed')}</p>`; return; }
-  const url = URL.createObjectURL(blob);
+  url = URL.createObjectURL(blob);
   box.innerHTML = `<img src="${url}" alt="${esc(t('report.title'))}">`;
   overlay.querySelector('.report-actions').classList.remove('hidden');
   const name = safeFileName(t('report.file'), s.name);
@@ -804,9 +920,6 @@ async function showReport(s, e, found) {
     status.textContent = msg ? `${msg}${r.reason ? ` (${t('report.code')}: ${r.reason})` : ''}` : '';
   }, overlay);
   on('[data-act="download"]', () => { downloadReport(blob, name); status.textContent = t('report.saved'); }, overlay);
-  const remove = () => URL.revokeObjectURL(url);
-  overlay.addEventListener('click', ev => { if (ev.target === overlay) remove(); });
-  overlay.querySelector('[data-act="close"]').addEventListener('click', remove);
 }
 
 // ───────── NİŞAN MADALYASI (K-041) ─────────

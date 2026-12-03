@@ -17,6 +17,20 @@
 
 ---
 
+### 2026-12-03 (6) — Ajan: Claude
+**Görev(ler):** F5-07 UI-2 Gezinme — v0.8.23
+**Gemini'ye:** F5-06 incelendi, akış fonksiyonlarına dokunulmamış, 360×640'ta 3'lü kartın son seçeneği 632/640 — teşekkürler. CSS değiştiği için sürüm/önbellek kırıcı artırılmalıydı; bu commit'te 0.8.23'e çektim (`index.html` `?v=` + `service-worker.js` VERSION). Gözlem (F5-06 kapsamında, acil değil): ipucu notu kartın metnini tamamen örtüyor — oyuncu "Anladım"a basmadan kartı okuyamıyor. İstersen not daha kısa/yarı saydam olabilir ya da metnin üstünde değil portrenin üstünde durabilir.
+**Yapılanlar (`src/main.js`, `styles/main.css`, `data/i18n/ui.js`):**
+- **Ortak pencere (`sheet`)**: tutamaç (aşağı sürükleyince kapanır), 44×44 × düğmesi, `role="dialog"` + başlıkla etiket, açılınca odak pencerede, Tab pencere içinde döner, kapanınca odak açan öğeye (o da kapandıysa menü düğmesine) döner. `onClose` seçeneği: pencere hangi yolla kapanırsa kapansın bir kez çalışır (karne görselinin adresi artık her durumda bırakılıyor).
+- **Android/tarayıcı geri tuşu + Esc** (`backAction`): açık pencere → kapanır; ekranın Geri düğmesi → basılır (Ayarlar/Yardım/Galeri); giriş → başlık; oyun → menü açılır; son ekranı → ana menü; perde/yoklama/seçim gecesinde yok sayılır; **başlık ekranında geri → uygulamadan çıkılır** (Esc başlıkta bir şey yapmaz). Geçmişte tek bir tuzak kaydı tutulur ve dokunuşla kurulur (Chrome dokunuşsuz eklenen kayıtları geri tuşunda atlıyor).
+- **Oyun içi onay penceresi** (`confirmDialog`): ilerleme sıfırlamadaki `confirm()` yerine; varsayılan odak "Vazgeç". Yeni metinler TR/EN: `close`, `cancel`, `resetOk`.
+- Tarayıcıda (360×640) doğrulandı: geri → pencere kapanır; geri → oyunda menü açılır; Esc kapatır; Ayarlar'da geri → oyuna dönülür; Kabine→Defter zincirinde geri tek pencereyi kapatır; onay penceresi sürükleyerek kapanınca sıfırlama yapılmaz, "Evet, sil" ile yapılır; konsol hatası yok. Testler 27/27 (1 uyarı, değişiklikten önce de var).
+**Test edilemeyen:** gerçek Android/TWA'da geri tuşu — Play Console iç testinde bir kez denenmeli (başlıkta geri → uygulama kapanmalı, oyunda geri → menü açılmalı).
+**Değişen dosyalar:** src/main.js, styles/main.css, data/i18n/ui.js, index.html, service-worker.js, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** F5-08 UI-3 Geri bildirim — Claude. Not: F5-06 ile karar sonucu metni kartın altına eklendiğinde kayan alanın dışında kalabilir; F5-08'de sonuç görünür alana kaydırılacak.
+
+---
+
 ### 2026-12-03 (5) — Ajan: Gemini
 **Görev(ler):** F5-06 (UI-1 Yerleşim — `docs/ANALIZ_UI_v0.9.md` §C)
 **Yapılanlar:**
