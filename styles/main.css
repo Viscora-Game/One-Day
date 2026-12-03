@@ -692,3 +692,30 @@ html[data-text="xlarge"] { font-size: 125%; }
 .sheet.dragging { transition: none; }
 .sheet.settling { transition: transform .2s ease; }
 .confirm-text { line-height: 1.5; margin-bottom: 4px; }
+
+/* ───────── F5-08 (UI-3 Geri bildirim) ───────── */
+/* K-044: gösterge sayısı dokununca adın yerinde görünür; masaüstünde üzerine gelince */
+.stat { cursor: pointer; border-radius: 6px; }
+.stat:focus-visible { outline: 1px solid var(--brass); outline-offset: 3px; }
+.stat-num { display: none; font-family: var(--type); font-weight: 700; font-size: .72rem; line-height: 1; color: var(--ivory); letter-spacing: .04em; }
+.stat.low .stat-num { color: #e08890; }
+.stats.show-num .stat-name { display: none; }
+.stats.show-num .stat-num { display: block; animation: fade .2s ease; }
+@media (hover: hover) {
+  .stats:hover .stat-name { display: none; }
+  .stats:hover .stat-num { display: block; }
+}
+/* Karar sonrası etki notu */
+.fx-note { display: flex; flex-wrap: wrap; gap: 6px 10px; padding-top: 8px; border-top: 1px dashed #4a4f57; animation: fade .4s ease; }
+.result + .fx-note { border-top: 0; padding-top: 0; }
+.fx-out { display: inline-flex; align-items: center; gap: 4px; font-size: .84rem; color: var(--ivory-dim); }
+.fx-out b { font-family: var(--type); font-size: .9rem; }
+.fx-out .ic.mini { width: 16px; height: 16px; }
+.fx-out .arr { width: 10px; height: 12px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fx-out.up b, .fx-out.up .ic.mini { color: #8fd3a2; fill: #8fd3a2; }
+.fx-out.down b, .fx-out.down .ic.mini { color: #e08890; fill: #e08890; }
+.fx-out.up .arr { stroke: #8fd3a2; }
+.fx-out.down .arr { stroke: #e08890; }
+/* Basılı tutma önizlemesi: seçenek hafifçe öne çıkar, uzun basışta metin seçimi / sistem menüsü açılmaz */
+.choice { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.choice.peek { transform: scale(.985); box-shadow: 0 0 0 1px var(--brass-dim); }

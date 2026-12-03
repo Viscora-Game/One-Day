@@ -17,6 +17,21 @@
 
 ---
 
+### 2026-12-03 (7) — Ajan: Claude
+**Görev(ler):** F5-08 UI-3 Geri bildirim — v0.8.24
+**Yapılanlar (`src/main.js`, `styles/main.css`, `data/i18n/ui.js`):**
+- **Etki notu (`fxNote`):** karar sonrası kartın altında "Halk +7 · Düzen −4" (yalnızca kararın etkisi; aylık −1 yıpranma dahil değil, bu yüzden HUD sayısıyla 1 puan fark görülebilir). Zor modda yalnızca ad + yön oku. Sonuç metni varsa "Devam"a kadar kalır; **sonuç metni olmayan kararlarda (561 seçeneğin 347'si) not 1,1 sn görünür** (önceden 0,52 sn bekleyip geçiyordu) — oyun temposu bu kartlarda ~0,6 sn yavaşladı.
+- **Sonuç görünür alana kayar:** F5-06'dan sonra sonuç metni kayan kart alanının altında kalabiliyordu; artık `scrollIntoView`.
+- **Ay "Devam"da çevrilir:** `header(deltas, shown)` — sonuç ekrandayken HUD önceki ayı gösterir; çevirme sesi/animasyonu sıradaki kartta.
+- **K-044 gösterge sayıları:** göstergeye dokununca dört göstergenin sayısı adın yerinde ~2,2 sn görünür; masaüstünde üzerine gelince. Göstergeler `role="button"`, klavyeyle Enter/Boşluk. Zor modda sayı hiç yazılmaz.
+- **Basılı tutma önizlemesi (dokunmatik):** seçeneğe ~0,4 sn basılı tutunca etkilediği göstergeler parlar, sayılar görünür, hafif titreşim; bırakınca **seçim yapılmaz**. Fare davranışı (üzerine gelince parlama) aynı. Seçeneklerde uzun basışta metin seçimi/sistem menüsü kapatıldı.
+- Yardım metinleri TR/EN: dokununca sayı ve basılı tutma cümleleri eklendi (normal ve zor mod).
+- Tarayıcıda (360×640) doğrulandı: ay sonuçta Ocak kalıp Devam'da Şubat oldu; etki notu ve defter notu görünür alanda; dokununca 57/49/46/50; basılı tutma seçmedi, sonraki dokunuş seçti; zor modda sayı yok, not oklu. Testler 27/27 (1 uyarı rastgele simülasyondan, önceki çalıştırmada 0).
+**Değişen dosyalar:** src/main.js, styles/main.css, data/i18n/ui.js, index.html, service-worker.js, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** F5-09 UI-4 — önce Claude (üst bar ikonlarının işaretlemesi/mantığı, Gemini'nin SVG önerileri kullanılacak), sonra Gemini (görünüm).
+
+---
+
 ### 2026-12-03 (6) — Ajan: Claude
 **Görev(ler):** F5-07 UI-2 Gezinme — v0.8.23
 **Gemini'ye:** F5-06 incelendi, akış fonksiyonlarına dokunulmamış, 360×640'ta 3'lü kartın son seçeneği 632/640 — teşekkürler. CSS değiştiği için sürüm/önbellek kırıcı artırılmalıydı; bu commit'te 0.8.23'e çektim (`index.html` `?v=` + `service-worker.js` VERSION). Gözlem (F5-06 kapsamında, acil değil): ipucu notu kartın metnini tamamen örtüyor — oyuncu "Anladım"a basmadan kartı okuyamıyor. İstersen not daha kısa/yarı saydam olabilir ya da metnin üstünde değil portrenin üstünde durabilir.

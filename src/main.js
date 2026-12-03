@@ -269,23 +269,28 @@ function statBar(k, value, delta) {
   const low = value <= 20 ? 'low' : '';
   const flash = delta ? (delta > 0 ? 'flash-up' : 'flash-down') : '';
   const d = delta ? `<span class="delta ${delta > 0 ? 'up' : 'down'}">${delta > 0 ? '▲' : '▼'}</span>` : '';
-  return `<div class="stat ${low} ${flash}" data-stat="${k}" title="${s.desc}">
+  // K-044: sayı yalnızca dokununca görünür (adın yerine); zor modda hiç yazılmaz
+  const num = settings.hard ? '' : `<span class="stat-num">${Math.round(value)}</span>`;
+  const label = settings.hard ? s.name : `${s.name} ${Math.round(value)}`;
+  return `<div class="stat ${low} ${flash}" data-stat="${k}" title="${s.desc}" role="button" tabindex="0" aria-label="${esc(label)}">
       ${icon(k)}${d}
       <div class="bar"><i style="width:${value}%"></i></div>
-      <span class="stat-name">${s.name}</span>
+      <span class="stat-name">${s.name}</span>${num}
     </div>`;
 }
 
 let lastMonthShown = null;
-function header(deltas = {}) {
-  const flip = lastMonthShown !== null && lastMonthShown !== state.month;
+// shown: HUD'da gösterilecek ay. Karar sonucu ekrandayken önceki ay gösterilir; ay sıradaki kartta çevrilir.
+function header(deltas = {}, shown = state.month) {
+  const flip = lastMonthShown !== null && lastMonthShown !== shown;
   if (flip) sfx.flip();
-  lastMonthShown = state.month;
+  lastMonthShown = shown;
+  const done = (Math.min(shown - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100;
   return `<header class="hud">
       <div class="stats">${STAT_KEYS.map(k => statBar(k, state.stats[k], deltas[k])).join('')}</div>
       <div class="hud-row">
-        ${state.term === 2 ? `<span class="term-badge" title="${t('termTag')}">II</span>` : ''}<span class="month ${flip ? 'flip' : ''}">${monthLabel(state.month)}</span>
-        <div class="progress" title="${state.month}/${TOTAL_MONTHS}"><i style="width:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></i><b style="left:${(Math.min(state.month - 1, TOTAL_MONTHS) / TOTAL_MONTHS) * 100}%"></b></div>
+        ${state.term === 2 ? `<span class="term-badge" title="${t('termTag')}">II</span>` : ''}<span class="month ${flip ? 'flip' : ''}">${monthLabel(shown)}</span>
+        <div class="progress" title="${shown}/${TOTAL_MONTHS}"><i style="width:${done}%"></i><b style="left:${done}%"></b></div>
         <button class="icon-btn${unreadLedger() ? ' has-dot' : ''}" data-act="menu" aria-label="Menu">☰</button>
       </div>
     </header>`;
@@ -313,6 +318,18 @@ function fxChips(c) {
     const label = t(up ? 'fxUp' : 'fxDown', { s: stat(k).name }) + (big ? ` (${t('fxBig')})` : '');
     return `<span class="fx-chip ${up ? 'up' : 'down'}${big ? ' big' : ''}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${icon(k, 'mini')}${fxArrow(up, big)}</span>`;
   }).join('');
+}
+
+// Karar sonrası etki notu: "Halk +4 · Düzen −6" (zor modda yalnızca yön). Aylık yıpranma dahil değildir.
+function fxNote(deltas) {
+  const keys = STAT_KEYS.filter(k => deltas[k]);
+  if (!keys.length) return '';
+  return `<p class="fx-note">${keys.map(k => {
+    const d = deltas[k], up = d > 0, name = stat(k).name;
+    const val = settings.hard ? fxArrow(up, false) : `<b>${up ? '+' : '−'}${Math.abs(d)}</b>`;
+    const label = settings.hard ? t(up ? 'fxUp' : 'fxDown', { s: name }) : `${name} ${up ? '+' : '−'}${Math.abs(d)}`;
+    return `<span class="fx-out ${up ? 'up' : 'down'}" role="img" aria-label="${esc(label)}">${icon(k, 'mini')}<span>${esc(name)}</span>${val}</span>`;
+  }).join('')}</p>`;
 }
 
 function nextTurn() {
@@ -387,11 +404,38 @@ async function renderCard() {
   if (choices.length === 2) enableSwipe(app.querySelector('#card'), card);
   app.querySelectorAll('.choice').forEach(btn => {
     const preview = (onOff) => btn.dataset.aff.split(' ').filter(Boolean).forEach(k => app.querySelector(`.stat[data-stat="${k}"]`)?.classList.toggle('preview', onOff));
-    btn.addEventListener('pointerenter', () => preview(true));
-    btn.addEventListener('pointerleave', () => preview(false));
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') preview(true); });
+    btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') preview(false); });
     btn.addEventListener('focus', () => preview(true));
     btn.addEventListener('blur', () => preview(false));
-    btn.addEventListener('click', () => { if (!btn.disabled) choose(Number(btn.dataset.i), btn, card); }, { once: true });
+    // Telefonda basılı tutunca: etkilenen göstergeler parlar ve sayılar görünür (bırakınca seçilmez)
+    let pressTimer = null, longPress = false;
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || btn.disabled) return;
+      longPress = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        longPress = true;
+        preview(true);
+        btn.classList.add('peek');
+        showStatNumbers(true);
+        if (settings.vibration && navigator.vibrate) navigator.vibrate(8);
+      }, 380);
+    });
+    const release = () => {
+      clearTimeout(pressTimer);
+      if (!longPress) return;
+      preview(false);
+      btn.classList.remove('peek');
+      showStatNumbers(false);
+    };
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', () => { release(); longPress = false; });
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('click', () => {
+      if (longPress) { longPress = false; btn.blur(); return; }
+      if (!btn.disabled) choose(Number(btn.dataset.i), btn, card);
+    });
   });
 }
 
@@ -467,6 +511,7 @@ async function choose(i, btn, card) {
   const choice = visibleChoices(state, card)[i];
   const res = choiceRes(card, choice);
   const ledgerBefore = new Set(ledgerEntries(state).map(e => e.id));
+  const monthBefore = state.month;
   const { deltas, ending } = applyChoice(state, i);
   // Karar Söz Defteri'ne yeni bir kayıt açtıysa sonuç metninin altında küçük bir not
   const newEntry = !ending && ledgerEntries(state).some(e => !ledgerBefore.has(e.id));
@@ -476,18 +521,24 @@ async function choose(i, btn, card) {
   // Bu arada menüden başka bir sayfaya geçildiyse akış oradan "Geri" ile sürer (resumeGame)
   if (!app.querySelector('.screen.game')) return;
 
-  app.querySelector('.hud').outerHTML = header(deltas);
+  app.querySelector('.hud').outerHTML = header(deltas, monthBefore);
   on('[data-act="menu"]', showMenu);
   const vals = Object.values(deltas);
   if (vals.some(v => v > 0) && !vals.some(v => v < 0)) sfx.up(); else if (vals.some(v => v < 0)) sfx.down();
 
+  const note = fxNote(deltas);
+  const cardEl = app.querySelector('#card');
+  const reveal = () => cardEl.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
   if (res || ledgerNote) {
-    app.querySelector('#card').insertAdjacentHTML('beforeend', (res ? `<p class="result">${esc(fill(res))}</p>` : '') + ledgerNote);
+    cardEl.insertAdjacentHTML('beforeend', (res ? `<p class="result">${esc(fill(res))}</p>` : '') + note + ledgerNote);
+    reveal();
     const choicesEl = app.querySelector('.choices');
     choicesEl.innerHTML = `<button class="btn primary" data-act="cont">${t('cont')}</button>`;
     await new Promise(r => choicesEl.querySelector('[data-act="cont"]').addEventListener('click', () => { sfx.tap(); r(); }, { once: true }));
   } else {
-    await wait(520);
+    // Sonuç metni olmayan kararlar: etki notu kısa bir süre görünür, sonra kart kendiliğinden kalkar
+    if (note) { cardEl.insertAdjacentHTML('beforeend', note); reveal(); }
+    await wait(note ? 1100 : 520);
     if (!app.querySelector('.screen.game')) return;
   }
 
@@ -1004,6 +1055,25 @@ async function showGallery(back, tab = 'endings') {
   app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { sfx.tap(); showGallery(back, b.dataset.tab); }));
   on('[data-act="back"]', back);
 }
+
+// ───────── GÖSTERGE SAYILARI (K-044) ─────────
+// Göstergeye dokununca dört göstergenin sayısı ~2 sn görünür (masaüstünde üzerine gelince). Zor modda sayı yok.
+let numTimer = null;
+function showStatNumbers(onOff, ms = 0) {
+  const stats = app.querySelector('.stats');
+  if (!stats || settings.hard) return;
+  clearTimeout(numTimer);
+  stats.classList.toggle('show-num', onOff);
+  if (onOff && ms) numTimer = setTimeout(() => app.querySelector('.stats')?.classList.remove('show-num'), ms);
+}
+app.addEventListener('click', (e) => {
+  if (!e.target.closest('.stat') || settings.hard) return;
+  sfx.tap();
+  showStatNumbers(true, 2200);
+});
+app.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('.stat')) { e.preventDefault(); e.target.click(); }
+});
 
 // ───────── BAŞLAT ─────────
 setLang(detectLang(settings.lang));
