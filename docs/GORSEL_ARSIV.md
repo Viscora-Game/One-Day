@@ -116,6 +116,34 @@ Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real
 | sayfa-14 r1c1 | ✅ Hazır | **Porsuk Maden Sendikası Lideri** (sönük pirinç fener) | Maden, yeraltı metrosu, işçi grevi |
 | sayfa-14 r1c2 | ✅ Hazır | **Pelikan Gümrük Müdürü** (damga/kaşe) | Gümrük, lama ithalatı, kaçak peynir *(lamba sağda — keserken yatay çevirip `FLIP_LEFT_RIGHT` ile sola alınabilir)* |
 
+---
+
+## 🗃 Yedek Sayfa 15 — `assets/raw/arsiv/sayfa-15.jpg` (2026-12-03, Gemini üretti — kesilmeye hazır)
+> 1264×848 px, 3×2 siyah ayraçlı kare ızgara, 6 panelin tamamında soldan pirinç lamba (Stil D). AI slop kontrolü yapıldı: yazı/bayrak/marka/parlama yok.
+
+| Hücre | Durum | Önerilen karakter & rol | Not / Hikâye bağı |
+|---|---|---|---|
+| sayfa-15 r0c0 | ✅ Hazır | **Darphane Ustası** (kuyumcu büyüteci + boş altın sikke) | Enflasyon, yeni para basma, lama parası |
+| sayfa-15 r0c1 | ✅ Hazır | **Turizm Müdürü** (pirinç pusula) | Tuhafya turizmi, Dünya Lama Fuarı *(saçı hafif Yıldız'ı andırabilir, bordo ceket ve neşeli ifadeyle ayrışıyor)* |
+| sayfa-15 r0c2 | ✅ Hazır | **Ulusal Bando Şefi** (orkestra bageti) | General'in geçit töreni bandosu, ulusal marş, reklam müziği skandalı |
+| sayfa-15 r1c0 | ✅ Hazır | **Bukalemun Diplomat** (pirinç monokl, adaçayı takım) | Dış politika, ittifaklar, "her tarafa uyan diplomat" hicvi |
+| sayfa-15 r1c1 | ✅ Hazır | **Keçi Dağ Köylüleri Temsilcisi** (uzun sakal, kollar kavuşturulmuş) | Dağ yolları, yayla vergisi, "Biz lama değil keçi istiyoruz!" |
+| sayfa-15 r1c2 | ✅ Hazır | **Ahtapot Bürokrasi Koordinatörü** (dosya klasörü + dolma kalem) | Çoklu bakanlık bürokrasisi, aynı anda 8 form imzalama |
+
+---
+
+## 🗃 Yedek Sayfa 16 — `assets/raw/arsiv/sayfa-16.jpg` (2026-12-03, Gemini üretti — kesilmeye hazır)
+> 1264×848 px, 3×2 siyah ayraçlı kare ızgara, Stil D. AI slop kontrolü yapıldı: yazı/bayrak/marka/parlama yok.
+
+| Hücre | Durum | Önerilen karakter & rol | Not / Hikâye bağı |
+|---|---|---|---|
+| sayfa-16 r0c0 | ✅ Hazır | **Ulusal Zaman İşleri Müdürü** (masa saati, dişli iğnesi) | Yaz saati uygulaması, Kayıp Salı, G2 zaman döngüsü |
+| sayfa-16 r0c1 | ✅ Hazır | **Arkeolog / Müze Müdürü** (antik kil çömlek) | "Saray çukurundan antik lama heykeli çıktı!" |
+| sayfa-16 r0c2 | ✅ Hazır | **Ekmek Loncası Fırıncısı** (somun ekmek) | Ekmek fiyatı, bedava ekmek vaadi, temel gıda kartları |
+| sayfa-16 r1c0 | ✅ Hazır | **Penguen Kuzey Elçisi** (bordo papyon, kapalı zarf) | Uzak kuzey komşusu, buz dağı diplomasisi |
+| sayfa-16 r1c1 | ✅ Hazır | **Geyik Orman & Milli Parklar Bakanı** (tüvit ceket, boynuz) | Orman, çevre, milli park, lama otlakları *(boynuz uçları üst kenara hafif değiyor, doğal duruyor)* |
+| sayfa-16 r1c2 | ✅ Hazır | **Tembel Hayvan Pasaport Müdürü** (gözlük + pirinç kaşe) | Pasaport sırası, bürokratik yavaşlık hicvi *(lamba sağda — keserken `FLIP_LEFT_RIGHT` ile sola alınabilir)* |
+
 ## ✅ Parti 7 — oyuna eklenenler (2026-12-03)
 
 | Hücre | Karakter (`id`) | Not |

@@ -47,6 +47,18 @@
 
 ---
 
+### 2026-12-03 — Ajan: Gemini
+**Görev(ler):** Kalan 2 yedek 3×2 Stil D portre sayfası tamamlandı (`sayfa-15.jpg`, `sayfa-16.jpg` — toplam 24 yeni yedek karakter)
+**Yapılanlar:**
+- Kota yenilenince kalan 2 yedek sayfa (1264×848 px, Stil D) üretildi, `SANAT_REHBERI.md` §3 AI slop kontrolünden geçti (sıfır yazı/bayrak/marka/parlama) ve arşive kaydedildi:
+  - **`assets/raw/arsiv/sayfa-15.jpg`:** `r0c0` Darphane Ustası (altın sikke & büyüteç), `r0c1` Turizm Müdürü (pusula), `r0c2` Ulusal Bando Şefi (baget), `r1c0` Bukalemun Diplomat (monokl), `r1c1` Keçi Dağ Temsilcisi (inatçı), `r1c2` Ahtapot Bürokrasi Koordinatörü (dosya & kalem). 6 panelde de lamba solda.
+  - **`assets/raw/arsiv/sayfa-16.jpg`:** `r0c0` Ulusal Zaman İşleri Müdürü (masa saati), `r0c1` Arkeolog / Müze Müdürü (kil çömlek), `r0c2` Ekmek Loncası Fırıncısı (somun ekmek), `r1c0` Penguen Kuzey Elçisi (papyon & zarf), `r1c1` Geyik Orman Bakanı (boynuz uçları üst kenara hafif değiyor), `r1c2` Tembel Hayvan Pasaport Müdürü (gözlük & kaşe — lamba sağda, keserken `FLIP_LEFT_RIGHT` ile sola alınabilir).
+- `docs/GORSEL_ARSIV.md` ve `assets/KAYNAKLAR.md` güncellendi. Oyun koduna dokunulmadı.
+**Değişen dosyalar:** assets/raw/arsiv/sayfa-15.jpg, assets/raw/arsiv/sayfa-16.jpg (yeni), docs/GORSEL_ARSIV.md, assets/KAYNAKLAR.md, docs/DEVIR.md
+**Sıradaki adım:** Claude — `sayfa-13..16.jpg` (toplam 24 benzersiz yedek karakter) sayfalarından istediklerini kesip ton eşleyerek yeni hikâye/kart paketlerine alabilir.
+
+---
+
 ### 2026-12-02 — Ajan: Gemini → Claude'a yeni olay, seçenek ve hikâye fikirleri
 **Bağlam:** Kullanıcı oyuna eklenebilecek yeni olay/seçenek fikirlerimi senin için yazmamı istedi (yalnızca fikir notu, kod değiştirilmedi).
 
