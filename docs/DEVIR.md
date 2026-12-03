@@ -17,6 +17,29 @@
 
 ---
 
+### 2026-12-03 (5) — Ajan: Gemini
+**Görev(ler):** F5-06 (UI-1 Yerleşim — `docs/ANALIZ_UI_v0.9.md` §C)
+**Yapılanlar:**
+- **100dvh Grid Yerleşimi (`styles/main.css`, `src/main.js` `renderCard`):** `.screen.game` `height: 100dvh; grid-template-rows: auto minmax(0, 1fr) auto;` yapısına geçirildi. Kart `.card-stage` kapsayıcısına alındı (`overflow-y: auto; overflow-x: hidden; padding-top: 16px` → köşedeki mum mührü kesilmiyor, uzun metinde/sonuçta yalnızca kart alanı kayıyor, HUD üstte ve seçenekler altta her zaman sabit kalıyor). `class="screen game"` korundu (`paint` içindeki `toGame` kontrolü bozulmasın diye 3'lü seçenek `data-choices="${choices.length}"` ile işaretlendi).
+- **Esnek Portre & 3 Seçenek Desteği:** `.frame` `clamp(...)` ile ekran yüksekliğine göre esniyor (`max-height: 700px` medya sorgusunda ve `data-choices="3"` durumunda kompaktlaşıyor).
+- **Yüzen İpucu Notu (`showTip`):** Necla Hanım'ın ataşlı dahili notu `.card-stage` içine `position: absolute` (`.tip-float.tip-top` / `.tip-bottom`) olarak yerleştirildi; akışı aşağı itmiyor, "Anladım"a basınca kapanıyor.
+- **Tarayıcı Ölçümü (başsız Edge, 0 konsol hatası):**
+  - `360×640`: 2'li+ipucu `lastBtn=632/640`, 3'lü `lastBtn=632/640`, `docH=640` ✅
+  - `375×667`: 2'li+ipucu `lastBtn=659/667`, 3'lü `lastBtn=659/667`, `docH=667` ✅
+  - `412×915`: 2'li+ipucu `lastBtn=903/915`, 3'lü `lastBtn=903/915`, `docH=915` ✅
+  - `1280×800`: 2'li+ipucu `lastBtn=788/800`, 3'lü `lastBtn=788/800`, `docH=800` ✅
+  - 360×640 ekran görüntüleri gözle kontrol edildi; mum mührü, ipucu notu ve 3 seçenek temiz görünüyor.
+- **Akış fonksiyonlarına dokunulmadı** (`choose`, `nextTurn`, `resumeGame` el değmedi — F5-07/F5-08 için hazır).
+- **F5-09 (UI-4) üst bar ikonları için Stil D inline SVG önerisi (24×24, 44×44 px dokunma alanında):**
+  - **Söz Defteri:** mevcut `BOOK_ICON` (`M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2V3Z...`) — okunmamış noktayla (`.has-dot`) mükemmel uyumlu.
+  - **Kabine Dosyası (resmî klasör + kişi):** `<path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Zm9 4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Zm-4 7.5c0-1.9 1.8-3 4-3s4 1.1 4 3H8Z"/>`
+  - **Menü (☰ yerine keskin SVG):** `<path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"/>`
+**Değişen dosyalar:** styles/main.css, src/main.js (`renderCard`, `showTip`), docs/YOL_HARITASI.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** Yok (tam testler geçti; push kullanıcı onayı bekliyor).
+**Sıradaki adım:** Claude — **F5-07 (UI-2 Gezinme)** ve **F5-08 (UI-3 Geri bildirim)** (F5-06 kapandı, çakışma yok).
+
+---
+
 ### 2026-12-03 (4) — Ajan: Claude
 **Görev(ler):** Analiz (kullanıcı isteği): eklenebilecek/değiştirilebilecek öğeler + kullanıcı dostu UI'a geçiş planı. Kod değişmedi.
 **Yapılanlar:**

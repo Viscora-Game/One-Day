@@ -350,13 +350,15 @@ async function renderCard() {
   const badge = badgeKey ? `<span class="badge ${badgeKey}">${t('badge')[badgeKey]}</span>` : '';
 
   await paint(`
-    <section class="screen game">
+    <section class="screen game" data-choices="${choices.length}">
       ${header()}
-      <article class="card ${kind}" id="card"${kind === 'warning' ? ` data-urgent="${t('urgent')}"` : ''}>
-        <div class="frame"><img src="${portrait(card.who)}" alt="${esc(who.name)}" width="512" height="512"></div>
-        <div class="speaker">${badge}<b>${esc(who.name)}</b><span>${esc(who.title)}</span></div>
-        <p class="card-text" id="text"></p>
-      </article>
+      <div class="card-stage">
+        <article class="card ${kind}" id="card"${kind === 'warning' ? ` data-urgent="${t('urgent')}"` : ''}>
+          <div class="frame"><img src="${portrait(card.who)}" alt="${esc(who.name)}" width="512" height="512"></div>
+          <div class="speaker">${badge}<b>${esc(who.name)}</b><span>${esc(who.title)}</span></div>
+          <p class="card-text" id="text"></p>
+        </article>
+      </div>
       <div class="choices">
         ${choices.map((c, i) => {
           const aff = affected(c);
@@ -390,15 +392,16 @@ async function renderCard() {
   });
 }
 
-// ── İlk oyun ipuçları: ilk üç kartta birer not kâğıdı (bir kez) ──
+// ── İlk oyun ipuçları: ilk üç kartta birer not kâğıdı (akışı itmez, kart üstünde yüzer) ──
 function showTip(choiceCount) {
   const seen = settings.tipsSeen || 0;
   const tips = t('tips');
   if (seen >= tips.length) return;
   if (seen === 2 && choiceCount !== 2) return;          // kaydırma ipucu iki seçenekli kartta gösterilir
-  const where = seen === 0 ? app.querySelector('.hud') : app.querySelector('.choices');
+  const stage = app.querySelector('.card-stage');
+  if (!stage) return;
   const note = document.createElement('div');
-  note.className = 'tip';
+  note.className = `tip tip-float ${seen === 0 ? 'tip-top' : 'tip-bottom'}`;
   note.setAttribute('role', 'note');
   // Necla Hanım'ın ataşlı dahili notu
   note.innerHTML = `
@@ -406,7 +409,7 @@ function showTip(choiceCount) {
     <div class="tip-head"><span>${t('tipHead')}</span><span>No. ${seen + 1}/${tips.length}</span></div>
     <p>${seen === 1 && settings.hard ? t('tipHard') : tips[seen]}</p>
     <div class="tip-foot"><span class="tip-sign">${t('tipSign')}</span><button class="tip-ok">${t('tipOk')}</button></div>`;
-  if (seen === 0) where.after(note); else where.before(note);
+  stage.appendChild(note);
   note.querySelector('.tip-ok').addEventListener('click', () => { sfx.tap(); note.remove(); });
   settings.tipsSeen = seen + 1;
   saveSettings();
