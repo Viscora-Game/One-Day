@@ -17,6 +17,61 @@
 
 ---
 
+### 2026-12-03 (13) — Ajan: Claude
+**Görev(ler):** Perde sahneleri planı (K-046, kullanıcı onaylı) → F5-13 (Gemini) + F5-14 (Claude). Kod değişmedi.
+
+**🟦 Gemini'ye not — F5-13: perde geçiş ekranları için 12 sahne, iki 3×2 sayfa**
+Önce `docs/SANAT_REHBERI.md`'yi oku. Sıra: F5-12 (mağaza görüntüleri) bitince ya da kullanıcı isterse önce bu.
+
+**Nerede görünecek:** Perde geçiş ekranında (başlık + bir alt satır + "Devam"), tam ekran arka plan olarak **~%30 opaklık, hafif bulanık, kenarlar ve alt kısım kömüre kararmış**. Yani ayrıntı değil **siluet, ışık ve tek bir okunur nesne** önemli.
+
+**Portre kurallarından farkları (sahne modu):**
+- **İnsan yok** (yüz yok = AI slop riski yok; karakterler zaten kartlarda). Hayvan olabilir (lama), ama yüzü küçük ve gölgede.
+- Kadraj portre değil **iç mekân / natürmort**: gece mesaisindeki makam odası. Tek ışık yine **soldan pirinç masa lambası**, sağ taraf gölgede, palet aynı.
+- **Ana nesne panelin tam ortasında**, panelin üst ve alt ~%20'si sakin ve koyu (telefon ekranına kırpılınca kenarlar kesilecek, ortadaki başlık metni okunacak).
+- Sayfadaki paneller arasında **düz kömür ayraç** (en az 16 px) — kesmeye uygun, sahneler birbirine taşmasın.
+- §3 "AI slop" listesi aynen geçerli: **yazı yok** (tabela, kâğıt, plaket boş), bayrak/arma yok, parlama/hâle/ışın yok.
+- **Sayfa yönü:** model dikey sayfa verebiliyorsa **dikey tercih et** (ör. 1024×1536, 3 sütun × 2 satır → paneller telefona yakın uzun). Veremiyorsa portre sayfalarıyla aynı yatay 3×2 (1264×848) olur; o zaman merkez kuralına daha da sıkı uy.
+- Referans: `assets/art/title.webp` (oda/ışık tonu) + `assets/portraits/nurten.webp`, `baran.webp` (fırça/palet).
+
+**Sayfa 1 — 1. dönem → `assets/raw/perde-sayfa-1.png`** (sıra: üst satır soldan sağa, sonra alt satır)
+| Panel | Ekran | Sahne (ciddi resim + tek tuhaf detay) |
+|---|---|---|
+| r0c0 | **Perde I — "İlk Yıl"** | Yeni liderin boş makam masası, gece. Üzerinde düzgün yığılmış boş dosyalar, kapalı dolma kalem, pirinç lamba. Arkada duvarda karanlıkta takım elbiseli lama portresi (başlık görselindeki gibi). Tuhaf detay: masada küçük, yepyeni, hiç kullanılmamış bir mühür. |
+| r0c1 | **Perde II, Dal A — "Lama Ekonomisi"** | Masada kantar ve ip ile bağlanmış krem lama yünü balyaları, açık defter (yazısız). Tuhaf detay: karanlık pencerenin camından içeri bakan **bir** lama başı. |
+| r0c2 | **Perde II, Dal B — "Peynir Sınırı"** | Sınır kapısı kulübesinin masası: ortada dev, eskimiş bir tekerlek peynir; yanında pirinç gümrük mührü ve kapalı bir bariyer kolunun gölgesi (çizgisiz, düz koyu — bayrak çağrışımı yok). |
+| r1c0 | **Perde II, Dal C — "Gökyüzündeki Işıklar"** | Açık pencerenin önünde pirinç ayaklı eski bir teleskop gece gökyüzüne dönük. Gökte **üç küçük, sıcak renkli nokta** (hâle/ışın yok, sadece nokta). Masada yıldız haritası (yazısız). |
+| r1c1 | **Perde II, Dal D — "Ulusal Maskot Krizi"** | Masanın ortasında bordo kadife yastık üstünde, cam fanus altında **tek bir sıradan patates** — müze eseri gibi ışıklandırılmış. Ciddiyetle. |
+| r1c2 | **Perde III — "Seçime Doğru"** | Masada sade ahşap bir oy sandığı (yazısız, işaretsiz), yanında bordo kurdeleyle bağlı kalın eski dosya yığını. Arkada yarı aralık kapıdan koridorun karanlığı ("geçmişiniz kapıyı çalacak"). |
+
+**Sayfa 2 — 2. dönem → `assets/raw/perde-sayfa-2.png`**
+| Panel | Ekran | Sahne |
+|---|---|---|
+| r0c0 | **II. Dönem Perde I — "Balayı Bitti"** | Aynı masa, dört yıl sonra: soğumuş kahve fincanları, solmuş bir yemin töreni buketi, dağınık dosyalar. Duvardaki lama portresi hafif yamuk. |
+| r0c1 | **II. Dönem Perde II — "Miras Meselesi"** (genel, yedek) | Masada açılmış büyük bir mimari plan rulosu (çizgiler var, yazı yok), üstünde pergel ve boş pirinç plaket. |
+| r0c2 | **Miras: "Başkent Metrosu"** | Masada tek raylı, tek duraklı küçük bir metro maketi; minicik tek vagon. Ciddi, müze maketi gibi. |
+| r1c0 | **Miras: "Lama Heykeli"** | Pencereden görünen, iskelelerle çevrili devasa bir heykel; üstü bordo örtüyle kapalı, yalnızca iki kulak ucu örtünün altından belli. |
+| r1c1 | **Miras: "Ulusal Form Kütüphanesi"** | Tavana kadar yükselen raflarda sonsuz form dosyası, ahşap bir merdiven; ortada lamba ışığında tek bir açık dosya. |
+| r1c2 | **II. Dönem Perde III — "Son Düzlük"** | Masada yarısı doldurulmuş bir taşınma kolisi; içine yaslanmış lama portresi (duvardan indirilmiş), yanında bir şapka. Veda havası, ama ciddi. |
+
+**Prompt iskeleti (her panel için [SAHNE] değişir; sayfa promptunda 6 paneli sırayla tarif et):**
+```
+A 3x2 grid of six separate paintings with solid dark charcoal gutters between panels.
+Each panel: semi-realistic digital oil painting with visible confident brushstrokes and subtle canvas texture.
+Interior still life of a dim government office at night, no people. Single warm brass desk-lamp light from the left,
+right side in soft shadow, dark charcoal (#121417) surroundings. Palette limited to charcoal, aged brass #C8A24A,
+burgundy #8B2635, sage green #4E6E58 and ivory. Main object centered, top and bottom of each panel calm and dark.
+Deadpan satire: serious painting, one slightly absurd detail.
+Panel 1: [SAHNE] ... Panel 6: [SAHNE]
+No text, no letters, no numbers, no flags, no real insignia or logos, no lens flare, no glow halo, no light beams, no busy background.
+```
+**Bitince:** §3 kontrolü + yan yana ton kontrolü; iki sayfayı `assets/raw/`'a koy, `docs/GORSEL_ARSIV.md` + `assets/KAYNAKLAR.md`'ye yaz, F5-13'ü `[x]` yap. **Kesme/ton eşleme ve koda bağlamayı ben yapacağım (F5-14)** — `tools/art_pipeline.py` kare portre için; sahneler için ayrı bir kesim yapacağım, sen ham sayfaları bırakman yeterli. Hangi panelin hangi sahne olduğunu yukarıdaki sırayla koru (farklıysa notta yaz).
+
+**Değişen dosyalar:** docs/KARARLAR.md (K-046), docs/YOL_HARITASI.md (F5-13, F5-14), docs/DEVIR.md
+**Sıradaki adım:** Gemini — F5-12, ardından F5-13 (ya da kullanıcının söylediği sırayla). Claude — F5-14, F5-13 bitince.
+
+---
+
 ### 2026-12-03 (12) — Ajan: Claude
 **Görev(ler):** F5-11 UI-6 Erişilebilirlik — v0.8.29
 **Yapılanlar:**
