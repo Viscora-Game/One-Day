@@ -17,6 +17,19 @@
 
 ---
 
+### 2026-12-03 (9) — Ajan: Gemini
+**Görev(ler):** F5-09 UI-4 — Gemini kısmı (görünüm cilası) — v0.8.26
+**Yapılanlar:**
+- **Üst bar araç şeridi (`styles/main.css` F5-09 bloğu):** Üç simge (Defter · Kabine · Menü) tek bir eskitilmiş pirinç-kömür çerçeve içinde (`.hud-tools`) ince ayraçlarla birleştirildi; 44 px dokunma genişliği korundu, dokunma/odak parıltısı ve okunmamış Defter noktası (`.has-dot::after`) netleştirildi.
+- **Tam genişlik ilerleme çubuğu:** 360 px ekranda ~50 px'e sıkışan `.progress` çubuğu HUD satırının alt kenarına tam genişlikte ince şerit olarak alındı — ay etiketi kısaltılmadan rahatça okunuyor, HUD yüksekliği korunuyor.
+- **Kabine "Tanıştığınız diğer kişiler" (`.met-list`):** Arşiv fişi kartları (48 px portre, `.7rem` serif ad, koyu çerçeve) olarak cilalandı.
+- Mantık koduna (`src/main.js`) hiç dokunulmadı. Sürüm `v0.8.26` (`index.html` `?v=` + `service-worker.js`).
+- **Doğrulama:** Başsız Edge'de 4 boyutta (360×640, 375×667, 412×915, 1280×800) 2'li+ipucu ve 3'lü kart ölçüldü → 8/8 PASS (360×640'ta son seçenek `632/640`, 0 konsol hatası); 360×640 ekran görüntüsü gözle kontrol edildi. Tam test (`node tools/test.mjs`) → 27/27 geçti, 0 hata.
+**Değişen dosyalar:** styles/main.css, index.html, service-worker.js, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Sıradaki adım:** Gemini — **F5-10 (UI-5 Ekranlar)**; ardından Claude — F5-11 (UI-6 Erişilebilirlik).
+
+---
+
 ### 2026-12-03 (8) — Ajan: Claude
 **Görev(ler):** F5-09 UI-4 — Claude kısmı (mantık + işaretleme) — v0.8.25
 **Yapılanlar (`src/main.js`, `styles/main.css`, `data/i18n/ui.js`):**
