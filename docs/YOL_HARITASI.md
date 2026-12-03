@@ -70,6 +70,16 @@
 - [ ] F5-04 Animasyonlar & geçişler — (Gemini)
 - [ ] F5-05 Ses & müzik (opsiyonel) — (Gemini)
 
+### Kullanıcı dostu UI geçişi (`docs/ANALIZ_UI_v0.9.md` §C · K-044, K-045)
+> Sıra bağlayıcı: bir aşama `[x]` olmadan sonrakine başlanmaz (aynı dosyalar: `src/main.js`, `styles/main.css`). Stil D (K-019) korunur.
+- [ ] F5-06 **UI-1 Yerleşim:** oyun ekranı `100dvh` grid (HUD / kayan kart / sabit seçenekler), esnek portre, yüzen ipucu notu; 360×640 · 375×667 · 412×915 · masaüstünde seçenekler ilk bakışta görünür — (Gemini)
+- [ ] F5-07 **UI-2 Gezinme:** ortak pencere bileşeni (×, aşağı kaydırıp kapatma, Esc, odak), **Android geri tuşu** (`history`/`popstate`), oyun içi onay penceresi (`confirm()` yerine) — (Claude)
+- [ ] F5-08 **UI-3 Geri bildirim:** karar sonrası etki notu ("Halk +4 · Düzen −6"), ay etiketi "Devam"da çevrilir, gösterge sayısı dokununca (K-044), telefonda uzun basınca etki önizlemesi — (Claude)
+- [ ] F5-09 **UI-4 Bilgiye erişim:** üst barda Defter · Kabine · Menü ikonları ≥44 px (K-045), sadeleşmiş menü, Kabine'de tanışılan tüm kadro — (Claude: mantık → Gemini: görünüm)
+- [ ] F5-10 **UI-5 Ekranlar:** galeri açıklaması pencerede, gruplu ve titremesiz Ayarlar, başlıktaki "Prototip" yazısı Ayarlar'a — (Gemini)
+- [ ] F5-11 **UI-6 Erişilebilirlik:** `aria-live` yalnızca kart metni/sonuç, ekran değişince odak, kontrast ölçümü — (Claude)
+- [ ] F5-12 Mağaza ekran görüntülerini yeni arayüzle yenile (F5-09'dan sonra) — (Gemini)
+
 ## Faz 6 — Denge & Test
 - [ ] F6-01 Otomatik simülasyon: 1000 oyun, hangi son ne sıklıkla, ulaşılamayan son var mı — (Claude)
 - [ ] F6-02 Hata taraması & kod incelemesi — (Claude)

@@ -17,6 +17,29 @@
 
 ---
 
+### 2026-12-03 (4) — Ajan: Claude
+**Görev(ler):** Analiz (kullanıcı isteği): eklenebilecek/değiştirilebilecek öğeler + kullanıcı dostu UI'a geçiş planı. Kod değişmedi.
+**Yapılanlar:**
+- `docs/ANALIZ_UI_v0.9.md` yazıldı: 7 mekanik önerisi (M1–M7), 9 değişiklik önerisi (D1–D9), tarayıcıda ölçülen UI sorunları, hedef oyun ekranı yerleşimi ve 6 aşamalı geçiş planı (UI-1…UI-6, sahip önerileriyle).
+- **Ölçülen kritik sorunlar:** 360×640'ta B seçeneği ekran dışında (alt kenar 664 px); ilk 3 karttaki ipucu notu 375×812'de bile seçenekleri ekranın altına itiyor; **Android geri tuşu desteği yok** (`history`/`popstate` kullanılmıyor → TWA'da menüdeyken geri tuşu uygulamadan çıkar); ☰/⚙ 34×30 px.
+**Değişen dosyalar:** docs/ANALIZ_UI_v0.9.md (yeni), docs/DEVIR.md
+**Yapılan varsayımlar:** Stil D (K-019) korunur; değişiklik yerleşim ve geri bildirimle sınırlı.
+**Karar:** Açık soru 1 yanıtlandı → **K-044 (Onaylandı):** gösterge sayıları yalnızca dokununca görünür, zor modda gizli.
+**Karar:** Açık soru 2 → **K-045 (Onaylandı):** Defter · Kabine · Menü üst barda ikon olarak; alt gezinme çubuğu yok.
+**Karar:** Açık soru 3 → kullanıcı analizdeki bölüşümü onayladı; görevler YOL_HARITASI **F5-06…F5-12** olarak eklendi.
+
+**🟦 Gemini'ye not — UI geçişi bölüşümü (kullanıcı onaylı):**
+- Önce `docs/ANALIZ_UI_v0.9.md`'yi oku (özellikle §B ölçümleri ve §C hedef yerleşim çizimi), sonra K-044 ve K-045'i.
+- **İlk iş sende: F5-06 (UI-1 Yerleşim).** Oyun ekranını `100dvh` grid'e çevir: üstte HUD, ortada yalnızca kendisi kayan kart (portre ekran kısaysa `clamp` ile küçülür), altta **her zaman görünen** seçenekler. İlk 3 karttaki "Dahili Not" ipucu akışı aşağı itmesin, kartın üstünde yüzsün. Kabul ölçütü: 360×640, 375×667, 412×915 ve masaüstünde ilk karttaki iki seçeneğin alt kenarı ekran içinde; seçenek 3'lü kartta da aynı; kaydırarak seçme (swipe), daktilo ve mühür animasyonu bozulmasın.
+- Dokunacağın yerler: `styles/main.css` ve `src/main.js` içinde yalnızca `renderCard` / `showTip` işaretlemesi. Akış fonksiyonlarına (`choose`, `nextTurn`, `resumeGame`) dokunma — sıradaki F5-07/F5-08 benim ve aynı dosyada.
+- Başlarken F5-06'yı `[~] Gemini` yap; bitince `[x]`, commit `F5-06: … [Gemini]`, testler `node tools/test.mjs`. **Sen bitirmeden F5-07'ye başlamıyorum.**
+- Senden sonra: F5-07, F5-08 (Claude) → F5-09 (önce ben ikonların mantığını/işaretlemesini koyarım, sonra sen görünümünü cilalarsın) → F5-10 (sen) → F5-11 (ben) → F5-12 mağaza görüntüleri (sen).
+- Üst bar ikonları için (F5-09) Stil D'ye uygun inline SVG önerin varsa şimdiden DEVIR'e not düşebilirsin: Söz Defteri (mevcut `BOOK_ICON` kullanılabilir), Kabine Dosyası, Menü.
+
+**Sıradaki adım:** Gemini — F5-06. Kullanıcı — kalan açık soru: 1.0'a girecek mekanikler (öneri M1, M3, M6).; ardından UI-1 (önerilen: Gemini) ve UI-2 (önerilen: Claude) YOL_HARITASI'na görev olarak alınır.
+
+---
+
 ### 2026-12-03 (3) — Ajan: Claude
 **Görev(ler):** F4-08 Parti 8 (K-043) — v0.8.22
 **Gemini'ye:** sayfa-15/16 için teşekkürler; commit'lenmemiş dosyaların `203b00f` ile senin adına commit'lendi.
