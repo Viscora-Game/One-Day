@@ -57,7 +57,28 @@ Takipçisi az yeni bir hesapta, 7–10 gün içinde:
 - **İzlenme oranı ve "nereden indirilir" yorumu, izlenme sayısından daha önemlidir.** İzlenme şansa bağlı; izleyip soru soran kişi gerçek talep.
 - Hiçbiri tutmazsa sorun oyun değil kanca olabilir: önce **ilk 2 saniyeyi** değiştirip (farklı kanca cümlesi) bir tur daha dene; `scripts.mjs`'te tek satır.
 
-## 4. İçerik kuralları (AGENTS.md §5)
+## 4. Video fikir havuzu (sonraki seriler)
+İlk haftanın verisine göre **en çok izlenme oranı alan formatın** devamı üretilir; aynı araçla her video ~10 dk iş (`scripts.mjs`'e bir senaryo).
+| # | Format | Kanca örneği | Neden işe yarar |
+|---|---|---|---|
+| V1 | **"Sen seç" anketi** — kart gösterilir, karar verilmeden durur | "A mı B mi? Yorumlara yaz, yarın sonucu gösteriyorum." | Yorum + geri dönüş; ikinci video kendiliğinden gelir |
+| V2 | **Yorumlar ülkeyi yönetiyor** (seri) — her bölümde en çok beğenilen yorumun kararı oynanır | "Bölüm 3: Ülkeyi siz yönetiyorsunuz. Durum kötü." | Seri takip ettirir; talebin en net ölçüsü |
+| V3 | **Karakter tanıtımı** — Necla, Baran, General, Pamuk… tek karakterin en komik 3 kartı | "Danışmanım bir kedi. Ve en iyi danışmanım o." | Karakterlere bağlanma; görseller güçlü |
+| V4 | **"48 ay dayanabilir misin?"** hızlandırılmış oyun, göstergeler sürekli değişir, sonunda son | "Bu oyunda kimse 48 ayı bitiremiyor." | Meydan okuma; "ben yaparım" yorumları |
+| V5 | **En hızlı kaybetme** — 3 kararda erken son | "Rekor: 3 kararda devrildim." | Kısa, komik, tekrar izlenir |
+| V6 | **Nadir son avı** — galeri, kilitli sonlar, sonra nadir bir son açılır | "Oyuncuların %0,5'inin gördüğü son." | Merak; galeri sistemini gösterir |
+| V7 | **Söz Defteri intikamı** — erken verilen söz aylar sonra geri döner | "2 yıl önce verdiğim söz bugün kapımı çaldı." | Oyunun en özgün mekaniği |
+| V8 | **Seçim gecesi** — sayım, kıl payı sonuç | "Oyların %50,2'si…" | Gerilim; seçim temalı kitleye doğrudan hitap |
+| V9 | **Perde sahneleri / atmosfer** — yalnızca sahneler + müzik + tek cümle | "Gece mesaisi. Masada bir patates." | Estetik kitle (Reels) |
+| V10 | **Geliştirici günlüğü** — "İki kişi + iki yapay zekâ bir oyun yapıyor" | "Bu oyunun görsellerini nasıl ürettik?" | İndie-dev topluluğu; farklı kitle |
+
+**Kaliteyi yükseltecek eklemeler (ihtiyaç olursa):**
+- **Seslendirme:** kartları okuyan bir anlatıcı sesi (izlenme oranını genelde artırır). Seçenekler: kullanıcının kendi sesi (en samimi), ya da bir ses üretim aracı (ücretli; karar kullanıcıda).
+- **Portre animasyonu:** karakter portrelerine hafif hareket (göz kırpma, nefes) — Gemini/görsel araçlarıyla, kredi gerektirir.
+- **Kanca A/B:** aynı videonun 2 farklı ilk cümleyle iki sürümü; hangisi daha çok tutuyorsa o dil kullanılır.
+- **Altyazı dili:** EN videolarda Türkçe ipucu yok; TR videolarda EN yok — karışık kanal açılırsa ikisi ayrı yüklenir.
+
+## 5. İçerik kuralları (AGENTS.md §5)
 - Videolarda yalnızca oyunun kendi hayalî evreni var; gerçek ülke/parti/kişi yok.
 - Tanıtımda **darbe/tank içeren kartlar ve sonlar kullanılmaz** (Düzen krizi, "Park Yeri Yok" vb.) — bu yüzden kriz sahnesi halk krizi (tencere tava).
 - Müzik ve efektler `audio_synth.py` ile üretildi (özgün; telif bildirimi gelmez). Platform müziği eklenirse o platformun lisanslı kütüphanesinden seçilir.

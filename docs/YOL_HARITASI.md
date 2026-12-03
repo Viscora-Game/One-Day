@@ -100,4 +100,4 @@
 - [~] Kullanıcı F7-05 Play Store hazırlığı — gizlilik politikası (`privacy.html`), mağaza metinleri TR/EN + IARC + Veri güvenliği (`docs/MAGAZA.md`), feature graphic (TR/EN) ve 10 ekran görüntüsü hazır; kalan: Play Console kurulumu (Kullanıcı)
 - [ ] F7-06 Play Store kapalı test → yayın — (Kullanıcı)
 - [ ] F7-07 (Opsiyonel) Native'e geçiş değerlendirmesi — (Claude)
-- [~] Claude F7-08 **Tanıtım videoları / talep testi** (kullanıcı isteği 2026-12-03): 3 kısa video + 1 fragman, TR/EN, gerçek oyun kaydı (`tools/promo/`, çıktı `tanitim-videolari/`); yükleme planı ve "kitle var mı" ölçütü `docs/TANITIM.md` — kalan: kullanıcı yükler ve sonuçları paylaşır
+- [~] Claude F7-08 **Tanıtım videoları / talep testi** (kullanıcı isteği 2026-12-03): 3 kısa video + 1 fragman, TR/EN, gerçek oyun kaydı (`tools/promo/`, çıktı `tanitim-videolari/`); yükleme planı ve "kitle var mı" ölçütü `docs/TANITIM.md` — 8 video YouTube'a Gizli yüklendi (2026-12-04); kalan: kullanıcı yayın günlerini seçer, sonuçları paylaşır

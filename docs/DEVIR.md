@@ -17,6 +17,19 @@
 
 ---
 
+### 2026-12-04 (18) — Ajan: Claude
+**Görev(ler):** F7-08 devamı — videoları YouTube'a **Gizli** yükleme (kullanıcı isteği)
+**Yapılanlar:**
+- Kullanıcının kanalına (Chrome, kullanıcı kendisi giriş yaptı) 8 video **Gizli** yüklendi, Studio → İçerik'te hepsi "Gizli" doğrulandı: short1/2/3 TR+EN (Shorts), fragman TR+EN (`trailer-*-yukleme.mp4`, CRF 22 kopya — Chrome yükleme sınırı 10 MB). Başlık/açıklama/etiketler TANITIM.md §2'den; kanalın varsayılan açıklama şablonu altta kaldı.
+- Herkese açma günlerini **kullanıcı seçer**; Claude hiçbir videoyu yayınlamadı.
+- TANITIM.md §4: video fikir havuzu (V1–V10) eklendi.
+**Değişen dosyalar:** docs/TANITIM.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** short1-tr'de etiketler açıklamanın üstünde ve şablondaki 🎮 silindi (Studio'dan düzeltilebilir). Fragman açıklamalarında web bağlantısı yok (eklemek kullanıcının kararı).
+**Sıradaki adım:** Kullanıcı videoları sırayla açar; 7–10 gün sonra Studio verisi (izlenme oranı, yorumlar) → ikinci seri (§4).
+**Öneriler:** —
+
+---
+
 ### 2026-12-03 (17) — Ajan: Claude
 **Görev(ler):** Yayına hazırlık değerlendirmesi + F7-08 Tanıtım videoları / talep testi (kullanıcı isteği)
 **Yapılanlar:**
