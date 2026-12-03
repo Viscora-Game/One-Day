@@ -752,6 +752,105 @@ export const CARDS = [
       { t: 'İnsan tenor bulun', fx: { halk: -3, duzen: 2 }, res: 'Yeni tenor sahneye çıktı. Salon beş dakika boyunca lamayı alkışladı.' },
     ] },
 
+  // ───────────── PARTİ 8 — bürokrasi, ekmek, zaman (K-043; Gemini'nin sayfa 15–16 portreleri) ─────────────
+  // Sekizkol: Necla Hanım'la form yarışı
+  { id: 'p8-ahtapot1', kind: 'routine', from: 4, when: s => !s.flags.ahtapot, who: 'ahtapot',
+    text: 'Sekiz kolum var {lider}, sekiz bakanlığın formunu aynı anda imzalarım. Necla Hanım bir formu dört dakikada bitiriyor; ben dört dakikada otuz iki form.',
+    choices: [
+      { t: 'İşe al', fx: { duzen: 5, hazine: -3 }, rel: { necla: -8 }, set: { ahtapot: 'ise' }, key: true, res: 'Sekizkol ilk gün 900 form imzaladı. Dokuz yüz birincisini Necla Hanım iade etti: "Mürekkep yanlış renk."' },
+      { t: 'Necla Hanım\'a yardımcı olsun', fx: { duzen: 3 }, rel: { necla: 5 }, set: { ahtapot: 'yardimci' }, res: 'Sekizkol, Necla Hanım\'ın masasının yanına oturdu. İki kolu ona kahve ve kalem uzatıyor; kalan altısı sırasını bekliyor.' },
+      { t: 'Formları azaltalım', fx: { halk: 4, duzen: -3 }, rel: { necla: -5 }, set: { ahtapot: 'yok' }, res: 'Form sayısı yarıya indi. Sekizkol işsiz kaldı; şimdi sekiz ayrı yerde iş arıyor.' },
+    ] },
+  { id: 'p8-ahtapot2', kind: 'routine', weight: 5, when: s => s.flags.ahtapot === 'ise' && since(s, 'ahtapot') >= 5, who: 'necla',
+    text: 'Koordinatör Sekizkol kendi formlarını kendisi onaylıyor {lider}. Benim görmeden geçen form sayısı: 4.112. Ya o gider ya ben bir formla istifa ederim.',
+    choices: [
+      { t: 'Her formu Necla Hanım görsün', fx: { duzen: 3 }, rel: { necla: 10 }, set: { ahtapot: 'yardimci' }, res: 'Sekizkol artık her formu Necla Hanım\'a gösteriyor. Hız yarıya indi; Necla Hanım\'ın keyfi iki katına çıktı.' },
+      { t: 'Sekizkol\'u bakan yap', fx: { duzen: 4, hazine: 2 }, rel: { necla: -15 }, set: { ahtapot: 'bakan' }, key: true, res: 'Sekizkol Bürokrasi Bakanı oldu. İlk icraatı: Necla Hanım için sekiz ayrı teşekkür formu.' },
+    ] },
+  // Uykuzade: pasaport sırası; Ağırkabuk ile ortak komisyon
+  { id: 'p8-pasaport', kind: 'routine', from: 3, who: 'tembel',
+    text: 'Pasaport sırası üç yıl {lider}. Ben bunu sorun olarak görmüyorum. Sıradakiler artık birbirini tanıyor; geçen hafta iki düğün oldu.',
+    choices: [
+      { t: 'Ücretli hızlı sıra aç', fx: { hazine: 7, halk: -4 }, res: 'Hızlı sıra açıldı. Artık iki sıra var: biri üç yıl, öteki iki yıl on bir ay.' },
+      { t: 'Müdürü değiştir', fx: { halk: 3, duzen: 2 }, set: { uykuzade: 'gitti' }, res: 'Uykuzade görevden alındı. Haberi kendisine iletmek üç hafta sürdü.' },
+      { t: '"Bekleme de bir yolculuktur" kampanyası', fx: { itibar: 4, hazine: -3 }, res: 'Kampanya tuttu. Turistler pasaport sırasında beklemek için ülkeye geliyor.' },
+    ] },
+  { id: 'p8-komisyon', kind: 'absurd', from: 10, when: s => s.flags.uykuzade !== 'gitti', who: 'tembel',
+    text: 'Müdür Ağırkabuk ile bir komisyon kurduk {lider}: Hız Komisyonu. İlk toplantı geçen yıl başladı. Gündemin birinci maddesine geldik: "Açılış."',
+    choices: [
+      { t: 'Komisyona süre sınırı koy', fx: { duzen: 3, halk: 2 }, res: 'Süre sınırı bir yıl olarak belirlendi. Komisyon, sınırı görüşmek için ek süre istedi.' },
+      { t: 'Komisyonu dağıt', fx: { hazine: 4, duzen: -2 }, res: 'Dağıtma kararı tebliğ edildi. İki müdür hâlâ çıkış kapısına doğru yürüyor.' },
+    ] },
+  // Sabri Dakik: yaz saati → yarım saat → zaman döngüsü (G2 sayacı)
+  { id: 'p8-yazsaati', kind: 'routine', from: 2, when: s => !s.flags.yazSaati, who: 'zaman',
+    text: 'Yaz saati geldi {lider}. Saatleri bir saat ileri alırsak akşamlar uzar, geri alırsak sabahlar. İkisi birden olmuyor; denedim.',
+    choices: [
+      { t: 'Bir saat ileri al', fx: { hazine: 4, halk: -2 }, set: { yazSaati: 'ileri' }, res: 'Akşamlar uzadı. Halk parkta, Baran Bey elektrik faturasının başında.' },
+      { t: 'Saatlere dokunma', fx: { duzen: 2 }, set: { yazSaati: 'sabit' }, res: 'Saatler yerinde kaldı. Sabri Bey bunu kişisel bir yenilgi saydı ve saatine baktı.' },
+      { t: 'Yarım saat al, ortası olsun', fx: { halk: 2, itibar: -3 }, add: { loop: 1 }, set: { yazSaati: 'yarim' }, key: true, res: 'Ülke yarım saat ileri yaşıyor. Bazıları aynı günü iki kez yaşadığını söylüyor. Sabri Bey "Normal" diyor.' },
+    ] },
+  { id: 'p8-zaman2', kind: 'routine', weight: 5, when: s => s.flags.yazSaati === 'yarim' && since(s, 'yazSaati') >= 6, who: 'zaman',
+    text: 'Yarım saatler birikti {lider}. Ülkedeki her saat başka bir şey gösteriyor. Necla Hanım dün iki kez mesaiye geldi. Takvimde de dünle bugün yer değiştirdi.',
+    choices: [
+      { t: 'Bütün saatleri sıfırla', fx: { duzen: 5, hazine: -3 }, set: { yazSaati: 'sabit' }, res: 'Saatler sıfırlandı. Bütün ülke bir sabah aynı anda uyandı; şaşkınlıktan kimse işe gitmedi.' },
+      { t: 'Bırakın, zaman bizi bulur', fx: { halk: 2, duzen: -3 }, add: { loop: 1 }, res: 'Zaman sizi buldu. Toplantı odasına girdiniz, sonra aynı toplantıya bir kez daha girdiniz.' },
+    ] },
+  { id: 'p8-salisaat', kind: 'routine', term: 2, weight: 5, when: s => s.flags.kayipSali && since(s, 'kayipSali') >= 3, who: 'zaman',
+    text: 'Kayıp Salı\'yı bulduk {lider}. Saat arşivinin en alt çekmecesindeymiş. İçinde yarım kalmış bir toplantı, soğumuş bir çay ve sizin imzanız var.',
+    choices: [
+      { t: 'Salıyı takvime geri koy', fx: { duzen: 4, itibar: 2 }, res: 'Takvime bir salı eklendi. O hafta iki salı yaşandı; kimse ikincisinde ne yaptığını hatırlamıyor.' },
+      { t: 'İmzalı belgeyi oku', fx: { duzen: -2, halk: 1 }, add: { loop: 1 }, res: 'Belgede tek satır var: "Bir gün uyanırsın ve…" Gerisi silinmiş. El yazısı sizin.' },
+    ] },
+  // Temsilci İnatçı: keçi lobisi (lama sözüne göre iki açılış)
+  { id: 'p8-keci-lama', kind: 'routine', from: 6, when: s => !s.flags.keciLobi && (s.flags.llama === 'kept' || s.flags.llama === 'late'), who: 'keci',
+    text: 'Herkese lama verdiniz {lider}. Dağ köylerinde lamalar yokuşu çıkamıyor, yarı yolda oturup manzara seyrediyor. Biz lama değil keçi istiyoruz!',
+    choices: [
+      { t: 'Her köye bir keçi', fx: { hazine: -6, halk: 5 }, set: { keciLobi: 'keci' }, key: true, res: 'Keçiler dağıtıldı. İlk hafta bir köy keçiyi muhtar seçti; kimse itiraz etmedi.' },
+      { t: 'Lamalar alışır, sabredin', fx: { halk: -3, duzen: 1 }, set: { keciLobi: 'red' }, res: 'Bir lama yokuşa gönderildi. Yarı yolda oturdu, manzarayı beğendi, inmedi.' },
+      { t: 'Dağa yol yap', fx: { hazine: -8, halk: 3, duzen: 3 }, set: { keciLobi: 'yol' }, res: 'Yol yapıldı. Müdür Ağırkabuk açılışa yetişmek için yola çıktı.' },
+    ] },
+  { id: 'p8-keci', kind: 'routine', from: 6, when: s => !s.flags.keciLobi && s.flags.llama !== 'kept' && s.flags.llama !== 'late', who: 'keci',
+    text: 'Şehirde herkes lama konuşuyor {lider}. Dağda lama gören yok, görmek isteyen de yok. Biz lama değil keçi istiyoruz! Yanında da bir yol.',
+    choices: [
+      { t: 'Her köye bir keçi', fx: { hazine: -6, halk: 5 }, set: { keciLobi: 'keci' }, key: true, res: 'Keçiler dağıtıldı. İlk hafta bir köy keçiyi muhtar seçti; kimse itiraz etmedi.' },
+      { t: '"Önce lama meselesi."', fx: { halk: -3, duzen: 1 }, set: { keciLobi: 'red' }, res: 'Temsilci İnatçı kollarını kavuşturdu. Üç gündür sarayın önünde, aynı pozda bekliyor.' },
+      { t: 'Dağa yol yap', fx: { hazine: -8, halk: 3, duzen: 3 }, set: { keciLobi: 'yol' }, res: 'Yol yapıldı. Müdür Ağırkabuk açılışa yetişmek için yola çıktı.' },
+    ] },
+  { id: 'p8-keci2', kind: 'routine', weight: 5, when: s => s.flags.keciLobi === 'keci' && since(s, 'keciLobi') >= 6, who: 'keci',
+    text: 'Keçiler çoğaldı {lider}. Artık mecliste temsil edilmek istiyorlar; yani benimle. Bir de Müfettiş Dikenli keçi sakallarını saymaya başladı, yayla vergisi için.',
+    choices: [
+      { t: 'Yayla vergisi olmasın', fx: { hazine: -5, halk: 5 }, res: 'Vergi kalktı. Müfettiş Dikenli sayımı yarıda bıraktı; kaldığı sakalı not etti.' },
+      { t: 'Meclise keçi koltuğu aç', fx: { halk: 3, duzen: -2, itibar: -3 }, set: { keciMeclis: true }, key: true, res: 'Meclise bir keçi koltuğu eklendi. İlk oturumda koltuğun kendisi yendi.' },
+      { t: 'Sayım sürsün', fx: { hazine: 6, halk: -5 }, res: 'Keçiler müfettişi görünce dağın tepesine çıkıyor. Müfettiş de tırmanıyor; yavaş ama kararlı.' },
+    ] },
+  // Elçi Alacalı: her odaya uyan diplomat
+  { id: 'p8-bukalemun', kind: 'absurd', from: 8, who: 'bukalemun',
+    text: 'Bugün birbirine küs iki ülkeyle aynı anda ittifak imzaladım {lider}. Birinin odası maviydi, ötekininki yeşil. Ben ikisine de uydum. Diplomasi budur.',
+    choices: [
+      { t: 'İki ittifak da kalsın', fx: { itibar: 6, duzen: -2 }, set: { alacali: 'ikili' }, key: true, res: 'İki ülke de size dost, birbirinden habersiz. Alacalı artık yalnızca bej odalarda toplantı yapıyor.' },
+      { t: 'Birini seç, ötekini iptal et', fx: { itibar: -3, duzen: 3 }, res: 'İptal edilen ülke protesto notası gönderdi. Not mavi bir zarftaydı; Alacalı okurken gözden kayboldu.' },
+    ] },
+  { id: 'p8-bukalemun2', kind: 'absurd', weight: 6, when: s => s.flags.alacali === 'ikili' && since(s, 'alacali') >= 4, who: 'elci',
+    text: 'Elçiniz dün bizim saraydaydı. Bugün de rakibimizin sarayında. Aynı elçi. İki sarayın perdeleri de aynı renk. Açıklama bekliyoruz.',
+    choices: [
+      { t: 'Alacalı\'yı geri çağır', fx: { itibar: 3, halk: -1 }, set: { alacali: 'dondu' }, res: 'Alacalı döndü. Makam odasına girince duvar kâğıdına dönüştü; üç gün bulunamadı.' },
+      { t: '"Perdeler tesadüf."', fx: { itibar: -6, hazine: 3 }, add: { scandal: 1 }, set: { alacali: 'skandal' }, res: 'İki krallık aynı gün nota verdi. Notalar aynı renkteydi; Alacalı ikisini de imzaladı.' },
+    ] },
+  // Hamdi Usta: ekmek sözü (Söz Defteri: tutuldu / bozuldu)
+  { id: 'p8-ekmek', kind: 'routine', from: 5, when: s => !s.flags.ekmek, who: 'firinci',
+    text: 'Un pahalandı {lider}. Ekmeğe zam yapmazsam fırını kapatırım, zam yaparsam mahalle beni kapatır. Siz söyleyin; ben hamuru bekletiyorum.',
+    choices: [
+      { t: 'Söz: ekmek fiyatı sabit kalacak', fx: { hazine: -6, halk: 7 }, rel: { nurten: 5 }, set: { ekmek: 'soz' }, key: true, res: 'Söz verildi. Hamdi Usta ilk somunu size uzattı. Üstünde susamla yazılmış: "Söz."' },
+      { t: 'Fiyatı piyasa belirlesin', fx: { hazine: 3, halk: -5 }, set: { ekmek: 'serbest' }, res: 'Fiyat serbest kaldı. Piyasa bir sabah ekmeği "lüks tüketim malı" ilan etti.' },
+      { t: 'Yarım ekmek, aynı fiyat', fx: { hazine: 2, halk: -2 }, set: { ekmek: 'yarim' }, res: 'Yarım ekmek satışa çıktı. Halk iki yarımı yan yana koyup bütün ekmek gibi fotoğraflıyor.' },
+    ] },
+  { id: 'p8-ekmek2', kind: 'routine', weight: 6, when: s => s.flags.ekmek === 'soz' && since(s, 'ekmek') >= 10, who: 'firinci',
+    text: 'Un bitti {lider}. Sözünüzü unutmadım; fırının duvarına astım. Ya sabit fiyatı devlet karşılayacak ya da sözü duvardan indireceğiz.',
+    choices: [
+      { t: 'Söz sözdür, devlet öder', fx: { hazine: -9, halk: 4 }, rel: { nurten: 8 }, set: { ekmek: 'tutuldu' }, key: true, res: 'Fırınlar açık kaldı. Söz hâlâ duvarda; altına biri "Gerçekten tuttu" yazmış.' },
+      { t: 'Zam yapılsın', fx: { hazine: 4, halk: -8 }, rel: { nurten: -10 }, set: { ekmek: 'bozuldu' }, key: true, res: 'Zam yapıldı. Hamdi Usta sözü duvardan indirdi; şimdi ekmek tahtası olarak kullanıyor.' },
+    ] },
+
   // ───────────── İKİNCİ DÖNEM (K-040) ─────────────
   // term: 2 → yalnızca ikinci dönemde gelir. Ay numaraları dönemin içindedir (1–48).
   // Perde I: Balayı bitti · Perde II: Miras Meselesi (Ay 12'de proje seçilir) · Perde III: Son Düzlük (Ay 30 dönem sınırı)
@@ -990,8 +1089,8 @@ export const CARDS = [
   { id: 'd2k-gozlem2', kind: 'absurd', term: 2, weight: 3, from: 16, who: 'gozlemevi',
     text: 'Hesaplarımız kesin {lider}: ülkenin saatleri yıllardır 7 dakika ileri gidiyor. Toplamda bir gün kaybolmuş. Hangi gün olduğunu da bulduk: bir salı.',
     choices: [
-      { t: 'Kayıp günü tatil ilan et', fx: { halk: 6, duzen: -3, hazine: -3 }, res: '"Kayıp Salı" tatili ilan edildi. Herkes evde kaldı ve nedense kimse o gün ne yaptığını hatırlamıyor.' },
-      { t: 'Saatleri 7 dakika geri al', fx: { duzen: 4 }, res: 'Bütün saatler geri alındı. Toplantılara herkes 7 dakika erken gelmeye başladı. Yalnızca Baran Bey bunun bütçeye etkisini hesapladı.' },
+      { t: 'Kayıp günü tatil ilan et', fx: { halk: 6, duzen: -3, hazine: -3 }, set: { kayipSali: 'tatil' }, res: '"Kayıp Salı" tatili ilan edildi. Herkes evde kaldı ve nedense kimse o gün ne yaptığını hatırlamıyor.' },
+      { t: 'Saatleri 7 dakika geri al', fx: { duzen: 4 }, set: { kayipSali: 'geri' }, res: 'Bütün saatler geri alındı. Toplantılara herkes 7 dakika erken gelmeye başladı. Yalnızca Baran Bey bunun bütçeye etkisini hesapladı.' },
     ] },
   { id: 'd2p-manav', kind: 'routine', term: 2, weight: 3, who: 'manav',
     text: 'İkinci dönemin şerefine pazarda "Lider Domatesi" satıyorum {lider}. Size benziyor. Biraz. Kızarınca daha çok.',

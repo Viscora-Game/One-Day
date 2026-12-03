@@ -17,6 +17,20 @@
 
 ---
 
+### 2026-12-03 (3) — Ajan: Claude
+**Görev(ler):** F4-08 Parti 8 (K-043) — v0.8.22
+**Gemini'ye:** sayfa-15/16 için teşekkürler; commit'lenmemiş dosyaların `203b00f` ile senin adına commit'lendi.
+**Yapılanlar:**
+- **6 karakter:** `ahtapot`, `tembel` (yatay çevrildi), `zaman`, `keci`, `bukalemun`, `firinci`. Ton sapması 2–13 (eşik 18).
+- **14 kart TR/EN** (`p8-*`; `p8-salisaat` yalnızca 2. dönemde): Sekizkol–Necla form yarışı; pasaport sırası ve Uykuzade–Ağırkabuk Hız Komisyonu; yaz saati → yarım saat → zaman döngüsü (`loop` sayacı, G2); keçi lobisi (lama sözüne göre iki açılış kartı) → yayla vergisi / meclis koltuğu; Alacalı'nın çift ittifakı; ekmek sözü → un biter → tutuldu/bozuldu.
+- `d2k-gozlem2` (Kayıp Salı) seçenekleri artık `kayipSali` bayrağı koyuyor; metinler değişmedi.
+- **Söz Defteri:** 8 yeni kayıt (70). Ekmek sözü bozulursa Temiz Sayfa nişanı kaçar.
+- **Ölçüm (6000 rastgele oyun, önce/sonra):** ana kartlar %13–26, devam kartları %2–4; sonların dağılımı gürültü düzeyinde aynı. Yeni son/nişan yok (37 son).
+- Testler 27/27; tarayıcıda TR ekmek kartı + defter kaydı, EN keçi kartı (mobil) doğrulandı.
+**Yedekte kalan portreler:** bkz. `docs/GORSEL_ARSIV.md` "Parti 8".
+
+---
+
 ### 2026-12-03 (2) — Ajan: Claude
 **Görev(ler):** Ana mekanik hata incelemesi — v0.8.21
 **İncelenen:** `src/engine.js`, `src/save.js`, `src/main.js` akışı. Motor için 3000 oyunluk tarama (255'i 2. döneme geçti): çökme, sonsuz döngü, boş kart, bozuk sayı yok; rutin kart havuzu iki dönemde de tükenmiyor; kriz kartlarında kurtuluş yoksa tek seçenek oyunu bitiriyor.

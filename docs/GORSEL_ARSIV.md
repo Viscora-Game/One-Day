@@ -154,3 +154,16 @@ Promptta mutlaka: *"No text, no letters, no flags, no national costumes, no real
 | sayfa-13 r1c2 | `kugu` Bakan Kuğu — Kültür Bakanı | Marş, opera |
 
 **Yedekte:** sayfa-13 r0c0 (aşçı), r0c2 (demiryolu); sayfa-14'ün tamamı.
+
+## ✅ Parti 8 — oyuna eklenenler (2026-12-03)
+
+| Hücre | Karakter (`id`) | Not |
+|---|---|---|
+| sayfa-15 r1c2 | `ahtapot` Koordinatör Sekizkol | Necla Hanım ile form yarışı |
+| sayfa-16 r1c2 (çevrildi) | `tembel` Müdür Uykuzade — Pasaport Müdürü | Pasaport sırası, Hız Komisyonu |
+| sayfa-16 r0c0 | `zaman` Sabri Dakik — Zaman İşleri | Yaz saati, Kayıp Salı, G2 |
+| sayfa-15 r1c1 | `keci` Temsilci İnatçı | Keçi lobisi |
+| sayfa-15 r1c0 | `bukalemun` Elçi Alacalı | Çift ittifak |
+| sayfa-16 r0c2 | `firinci` Hamdi Usta | Ekmek sözü |
+
+**Yedekte:** sayfa-13 r0c0, r0c2; sayfa-14 (6); sayfa-15 r0c0, r0c1 (Yıldız'a benzeyebilir), r0c2; sayfa-16 r0c1, r1c0, r1c1 (boynuz kesik).

@@ -42,6 +42,23 @@ export const LEDGER = [
     text: 'Pazartesi şikâyet vergisi yürürlükte. Herkes salıyı bekliyor.' },
   { id: 'gunesli', who: 'meteoroloji', tag: 'open', flag: 'gunesli', when: s => s.flags.gunesli,
     text: 'Bugün resmen güneşli. Yağmurun haberi yok.' },
+  // ── Parti 8 ──
+  { id: 'ahtapot-ise', who: 'ahtapot', tag: 'open', flag: 'ahtapot', when: s => s.flags.ahtapot === 'ise',
+    text: 'Sekizkol formları imzalıyor. Kimin onayladığı belli değil.' },
+  { id: 'ahtapot-bakan', who: 'ahtapot', tag: 'open', flag: 'ahtapot', when: s => s.flags.ahtapot === 'bakan',
+    text: 'Bürokrasi Bakanlığı kuruldu. Bakan sekiz kolla çalışıyor.' },
+  { id: 'yaz-yarim', who: 'zaman', tag: 'open', flag: 'yazSaati', when: s => s.flags.yazSaati === 'yarim',
+    text: 'Ülke yarım saat ileri yaşıyor. Bazı günler iki kez oluyor.' },
+  { id: 'alacali', who: 'bukalemun', tag: 'open', flag: 'alacali', when: s => s.flags.alacali === 'ikili',
+    text: 'Alacalı iki ittifakı birden sürdürüyor. Perdeler kontrol altında.' },
+  { id: 'ekmek-soz', who: 'firinci', tag: 'open', flag: 'ekmek', when: s => s.flags.ekmek === 'soz',
+    text: 'Ekmek fiyatı sabit kalacak. Söz verildi; un fiyatının henüz haberi yok.' },
+  { id: 'ekmek-tuttu', who: 'firinci', tag: 'kept', flag: 'ekmek', when: s => s.flags.ekmek === 'tutuldu',
+    text: 'Ekmek sözü tutuldu. Unun parasını devlet ödedi.' },
+  { id: 'ekmek-bozuldu', who: 'firinci', tag: 'broken', flag: 'ekmek', when: s => s.flags.ekmek === 'bozuldu',
+    text: 'Ekmek sözü bozuldu. Söz artık bir ekmek tahtası.' },
+  { id: 'keci-meclis', who: 'keci', tag: 'kept', flag: 'keciMeclis', when: s => s.flags.keciMeclis,
+    text: 'Keçilerin mecliste bir koltuğu var. Vardı; yediler.' },
 
   // ── Lama sözü ──
   { id: 'lama-kept', who: 'nurten', tag: 'kept', flag: 'llama', when: s => s.flags.llama === 'kept',

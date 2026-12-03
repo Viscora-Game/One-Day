@@ -48,6 +48,13 @@ export const CHARACTERS = {
   kirpi:    { name: 'Müfettiş Dikenli',      title: 'Vergi Müfettişi' },
   meteoroloji: { name: 'Nimet Parçalıbulut', title: 'Meteoroloji Müdürü' },
   kugu:     { name: 'Bakan Kuğu',            title: 'Kültür Bakanı' },
+  // Parti 8 — Gemini'nin yedek sayfaları (assets/raw/arsiv/sayfa-15, sayfa-16)
+  ahtapot:  { name: 'Koordinatör Sekizkol',  title: 'Bürokrasi Koordinatörü' },
+  tembel:   { name: 'Müdür Uykuzade',        title: 'Pasaport Müdürü' },
+  zaman:    { name: 'Sabri Dakik',           title: 'Ulusal Zaman İşleri Müdürü' },
+  keci:     { name: 'Temsilci İnatçı',       title: 'Dağ Köyleri Temsilcisi' },
+  bukalemun:{ name: 'Elçi Alacalı',          title: 'Gezici Büyükelçi' },
+  firinci:  { name: 'Hamdi Usta',            title: 'Ekmek Loncası Başkanı' },
 };
 
 export const STATS = {

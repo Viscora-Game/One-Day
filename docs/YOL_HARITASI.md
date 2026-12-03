@@ -58,6 +58,7 @@
 - [ ] F4-04 Tüm son metinleri + sonlar galerisi içeriği — (Claude)
 - [x] F4-05 İkinci dönem modu (K-040): 27 kart + 4 son, TR/EN — Claude
 - [x] F4-07 İçerik paketi (Parti 7): Kaplumbağa, Kirpi, Meteoroloji, Kuğu + çukur, vergi, hava, marş kartları + Çukur Cumhuriyeti sonu; iki mağaza görseli düzeltmesi
+- [x] F4-08 İçerik paketi (Parti 8): Sekizkol, Uykuzade, Sabri Dakik, Temsilci İnatçı, Elçi Alacalı, Hamdi Usta + 14 kart TR/EN, 8 Söz Defteri kaydı (K-043)
 - [x] F4-06 Meydan okumalar (nişanlar) + cila: seçim gecesini atlama, ☰ yeni kayıt noktası, HUD "II. Dönem" rozeti, son ekranında ipucu — Gemini fikir turu (DEVIR 2026-12-02)
 - [x] F4-05b İkinci dönem içerik paketi (Parti 6): 5 yeni karakter + 15 kart TR/EN, 2. döneme özel kart payı %31 → %49 — Claude
 
