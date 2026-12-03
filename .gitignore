@@ -31,3 +31,6 @@ assets/store/raw/
 # Python önbelleği
 __pycache__/
 *.pyc
+
+# Tanıtım videosu çıktıları (tools/promo ile yeniden üretilir; platformlara elle yüklenir)
+tanitim-videolari/

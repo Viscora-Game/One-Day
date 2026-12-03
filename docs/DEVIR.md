@@ -17,6 +17,21 @@
 
 ---
 
+### 2026-12-03 (17) — Ajan: Claude
+**Görev(ler):** Yayına hazırlık değerlendirmesi + F7-08 Tanıtım videoları / talep testi (kullanıcı isteği)
+**Yapılanlar:**
+- Hazırlık değerlendirmesi (kullanıcıya sohbette): kapalı teste hazır; açık yayın öncesi TWA doğrulaması, gerçek cihaz testi (geri tuşu, TalkBack), Play kapalı test şartı. Göze batanlar: ilk karttaki "Dahili Not" portreyi kapatıyor, başlıkta "Bir Gün" yazısı portrenin yüzüne biniyor (düzeltilmedi — kullanıcı kararı bekliyor).
+  - ⚠ Düzeltme: sohbette "assetlinks.json için kök repo gerekir" dedim; kök repo `viscora-game.github.io` zaten var (DEVIR 2026-12-02). F7-04'te yalnızca One-Day paketinin parmak izi oraya eklenecek (o repo kullanıcının; Claude dokunmaz).
+- **F7-08:** `tools/promo/` — `stage.html` (oyunu iframe'de oynatan sahne: altyazı, perde sahnesi arka planı, dokunma halkası, son kartı), `scripts.mjs` (3 kısa + 1 fragman senaryosu, TR/EN altyazı), `record.mjs` (başsız Edge + CDP ekran yayını, kareler %TEMP%'te), `encode.py` (yükleme anlarını keser, 30 fps, h264, −16 LUFS), `audio_synth.py` (özgün pizzicato müzik + dokunma/mühür/çan efektleri, kodla).
+- Çıktı `tanitim-videolari/` (.gitignore'da): `short1/2/3-tr|en.mp4` (1080×1920, 21–27 sn), `trailer-tr|en.mp4` (1920×1080, 48 sn), her birinin `-muziksiz` sürümü. Kareler gözle kontrol edildi.
+- Tanıtımda darbe/tank içerikli kart ve son kullanılmadı (Düzen krizi yerine Halk krizi). `docs/TANITIM.md`: yükleme planı, başlık/açıklama/etiket önerileri, "kitle var mı" karar ölçütü.
+**Değişen dosyalar:** tools/promo/* (yeni), docs/TANITIM.md (yeni), docs/YOL_HARITASI.md (F7-08 [~]), .gitignore, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** Müzik sentezle üretildi, kulakla dinlenemedi (ses seviyesi ölçüldü) — beğenilmezse `-muziksiz` sürüm + platform müziği. Geçişlerde ~0,6 sn telefon karartması var (bilerek). short2'de maskot seçiminden sonra bir sonraki kart yarım saniye görünüp kararıyor.
+**Sıradaki adım:** Kullanıcı videoları yükler, 7–10 gün sonra sonuçları paylaşır (TANITIM.md §3). Ardından: ipucu notu/başlık düzeltmesi, TWA (F7-04).
+**Öneriler:** Tutmazsa ilk 2 saniyenin kanca cümlesi değiştirilip yeniden kaydedilir (`scripts.mjs`).
+
+---
+
 ### 2026-12-03 (16) — Ajan: Claude
 **Görev(ler):** F5-14 Perde sahneleri — entegrasyon (K-046) ✅
 **Yapılanlar:**
