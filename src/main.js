@@ -18,6 +18,8 @@ import { renderReport, shareReport, downloadReport, safeFileName } from './repor
 import { playEndingEffect, cardEnterEffect, reducedMotion, applyMotionSetting } from './effects.js';
 
 const app = document.getElementById('app');
+// Sürüm numarası: index.html'deki ?v= önbellek kırıcısından (service-worker.js VERSION ile aynı tutulur) — ayrıca elle yazılmaz
+const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || '';
 let state = null;
 let settings = save.loadSettings();
 
@@ -173,7 +175,7 @@ async function showSettings(back, instant = false) {
         <button class="btn danger" data-act="reset">${t('resetProgress')}</button>
         <p class="muted" id="msg"></p>
       </div>
-      <p class="version">${t('version')}<br>${t('credits')}</p>
+      <p class="version">${t('version', { v: APP_VERSION })}<br>${t('credits')}</p>
       <button class="btn primary" data-act="back">${t('back')}</button>
     </section>`;
   if (instant) { app.innerHTML = html; } else { await paint(html); }

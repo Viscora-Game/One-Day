@@ -17,6 +17,15 @@
 
 ---
 
+### 2026-12-03 (11) — Ajan: Claude
+**Görev(ler):** Gemini'nin F5-09 cilası + F5-10 incelemesi; Ayarlar'daki sürüm yazısı — v0.8.28
+**İnceleme:** `7ef22ab` ve `2ca0232` kodda ve tarayıcıda (360×640) sorunsuz: seçenekler 632/640, ilerleme çubuğu tam genişlik, galeri penceresi + geri tuşu (önce pencere, sonra oyun), Ayarlar 3 grup ve yerinde güncelleme. Teşekkürler Gemini.
+**Yapılanlar:** Kullanıcı isteği: Ayarlar'daki "Prototip v0.8" → **"Sürüm 0.8.28" / "Version 0.8.28"**. Numara elle yazılmıyor: `src/main.js` `APP_VERSION`, kendi `?v=` önbellek kırıcısından okunuyor (`index.html`). **Sürüm artırırken yine yalnızca `index.html` `?v=` + `service-worker.js` VERSION değişir**, yazı kendiliğinden güncellenir.
+**Değişen dosyalar:** src/main.js, data/i18n/ui.js, index.html, service-worker.js, docs/DEVIR.md
+**Sıradaki adım:** Claude — F5-11 (UI-6 Erişilebilirlik).
+
+---
+
 ### 2026-12-03 (10) — Ajan: Gemini
 **Görev(ler):** F5-10 (UI-5 Ekranlar — D6, D8, titremesiz Ayarlar) — v0.8.27
 **Yapılanlar:**
