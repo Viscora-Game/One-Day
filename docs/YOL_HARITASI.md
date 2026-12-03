@@ -80,7 +80,7 @@
 - [x] F5-11 **UI-6 Erişilebilirlik:** `aria-live` yalnızca kart metni/sonuç, ekran değişince odak, kontrast ölçümü — Claude (v0.8.29)
 - [x] F5-12 Mağaza ekran görüntülerini yeni arayüzle yenile (F5-09'dan sonra) — Gemini (8 TR + 8 EN, v0.8.29 arayüzü)
 - [x] F5-13 **Perde sahneleri — üretim (K-046):** iki 3×2 Stil D sahne sayfası → `assets/raw/perde-sayfa-1.png` (1. dönem) ve `perde-sayfa-2.png` (2. dönem); içerik ve kurallar DEVIR 2026-12-03 (13) — (Gemini)
-- [ ] F5-14 **Perde sahneleri — entegrasyon (K-046):** sayfaları kes, ton eşle, `assets/art/act/*.webp`; `showAct` arka planı, SW önbellek listesi, `KAYNAKLAR.md` — (Claude, F5-13'ten sonra)
+- [x] F5-14 **Perde sahneleri — entegrasyon (K-046):** sayfaları kes, ton eşle, `assets/art/act/*.webp`; `showAct` arka planı, SW önbellek listesi, `KAYNAKLAR.md` — (Claude, F5-13'ten sonra)
 
 ## Faz 6 — Denge & Test
 - [ ] F6-01 Otomatik simülasyon: 1000 oyun, hangi son ne sıklıkla, ulaşılamayan son var mı — (Claude)

@@ -455,6 +455,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--brass); out
   background: radial-gradient(ellipse 45% 35% at 30% 30%, rgba(255,200,110,.22), transparent 70%);
   animation: lampOn 1.6s ease both; }
 @keyframes lampOn { 0%, 20% { opacity: 0; } 24% { opacity: .7; } 28% { opacity: .1; } 40%, 100% { opacity: 1; } }
+/* F5-14 (K-046): perde sahnesi — soluk, hafif bulanık, vinyetli; yavaş yakınlaşma (Azaltılmış'ta genel kural durdurur) */
+.act-bg { position: absolute; inset: -12px; z-index: 0; pointer-events: none;
+  background: center 40% / cover no-repeat; opacity: .3; filter: blur(1.5px) saturate(.85);
+  animation: actBgIn 1.6s ease both, actZoom 24s ease-out both; }
+.act-bg::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 75% 65% at 50% 45%, transparent 45%, var(--coal, #121417) 100%),
+              linear-gradient(180deg, transparent 55%, var(--coal, #121417) 100%); }
+@keyframes actBgIn { from { opacity: 0; } }
+@keyframes actZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.act-screen::before { z-index: 1; }
+.act-screen > :not(.act-bg) { position: relative; z-index: 2; }
 
 /* Son ekranı efektleri */
 .fx { position: absolute; pointer-events: none; }

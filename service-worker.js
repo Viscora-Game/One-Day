@@ -2,7 +2,7 @@
 // Yeni dosya eklenince ASSETS listesini ve VERSION'u güncelle.
 // Sürüm iki yerde aynı olmalı: burada ve index.html'deki ?v= önbellek kırıcıda (tools/test.mjs denetler)
 const PREFIX = 'oneday-';
-const VERSION = PREFIX + 'v0.8.29';
+const VERSION = PREFIX + 'v0.8.30';
 const ASSETS = [
   './assets/icons/apple-touch-icon-180.png',
   './assets/icons/favicon-32.png',
@@ -34,6 +34,18 @@ const ASSETS = [
   './data/ledger.js',
   './data/challenges.js',
   './assets/art/title.webp',
+  './assets/art/act/act-1.webp',
+  './assets/art/act/act-2-A.webp',
+  './assets/art/act/act-2-B.webp',
+  './assets/art/act/act-2-C.webp',
+  './assets/art/act/act-2-D.webp',
+  './assets/art/act/act-3.webp',
+  './assets/art/act/t2-act-1.webp',
+  './assets/art/act/t2-act-2.webp',
+  './assets/art/act/t2-miras-metro.webp',
+  './assets/art/act/t2-miras-heykel.webp',
+  './assets/art/act/t2-miras-kutuphane.webp',
+  './assets/art/act/t2-act-3.webp',
   './assets/ui/muhur.svg',
   './assets/ui/muhur-kriz.svg',
   './assets/ui/muhur-absurd.svg',

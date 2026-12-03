@@ -288,6 +288,16 @@ async function showIntro() {
 }
 
 // ───────── PERDE GEÇİŞİ ─────────
+// K-046: perde arka plan sahnesi (assets/art/act/*.webp, F5-13/F5-14). Bilinmeyen durumda null → düz ekran
+function actScene(n, second, branch, miras) {
+  if (second) {
+    if (n === 2) return ['metro', 'heykel', 'kutuphane'].includes(miras) ? `t2-miras-${miras}` : 't2-act-2';
+    return n === 1 || n === 3 ? `t2-act-${n}` : null;
+  }
+  if (n === 2) return ['A', 'B', 'C', 'D'].includes(branch) ? `act-2-${branch}` : null;
+  return n === 1 || n === 3 ? `act-${n}` : null;
+}
+
 async function showAct(n) {
   const second = state.term === 2;
   const a = t(second ? 'acts2' : 'acts')[n];
@@ -295,8 +305,10 @@ async function showAct(n) {
   const mi = second && n === 2 ? state.flags.miras : null;
   const title = n === 2 && b ? t('branches')[b] : mi ? t('mirasNames')[mi] : a.t;
   const sub = n === 2 && b ? t('branchSub')[b] : mi ? t('mirasSub')[mi] : a.s;
+  const scene = actScene(n, second, b, mi);
   await paint(`
     <section class="screen act-screen" data-act-n="${n}">
+      ${scene ? `<div class="act-bg" aria-hidden="true" style="background-image:url('./assets/art/act/${scene}.webp')"></div>` : ''}
       <p class="act-num">${a.n}</p>
       <h2 class="act-title">${title}</h2>
       ${n === 2 && (b || mi) ? `<p class="kicker">${a.t}</p>` : ''}

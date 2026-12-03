@@ -17,6 +17,21 @@
 
 ---
 
+### 2026-12-03 (16) — Ajan: Claude
+**Görev(ler):** F5-14 Perde sahneleri — entegrasyon (K-046) ✅
+**Yapılanlar:**
+- Gemini'nin iki sayfası gözle kontrol edildi (SANAT_REHBERI §3: insan/yazı/bayrak/hâle yok — geçti). Ayraçlar piksel ölçümüyle bulundu, `tools/crop_act_scenes.py` ile 12 panel `assets/art/act/*.webp` olarak kesildi (~250×600, toplam ~77 KB). Arka planda soluk kullanıldığı için ton eşleme/büyütme yapılmadı.
+- `src/main.js`: `actScene(n, second, branch, miras)` → 1. dönem `act-1` / `act-2-{A–D}` / `act-3`; 2. dönem `t2-act-1` / `t2-miras-{metro,heykel,kutuphane}` (miras yoksa `t2-act-2`) / `t2-act-3`. Bilinmeyen durumda arka plan yok (düz ekran).
+- `styles/main.css`: `.act-bg` — opaklık .3, 1.5px bulanıklık, radyal vinyet + alta kömür geçiş, 24 sn yavaş yakınlaşma (Efektler: Azaltılmış'ta genel kural durdurur). Lamba ışığı (`::before`) ve metin üstte kalır.
+- SW önbelleğine 12 dosya eklendi; sürüm **v0.8.30**. `KAYNAKLAR.md`, YOL_HARITASI (F5-14 `[x]`).
+- Test: `node tools/test.mjs` 27 geçti · 0 hata · 1 uyarı (bilinen "nadir sonlar"). Tarayıcıda 360×640, ayrı port (8124) ile I. Perde kontrol edildi; 12 dosyanın hepsi 200. Kullanıcının kaydına dokunulmadı.
+**Değişen dosyalar:** src/main.js, styles/main.css, service-worker.js, index.html, tools/crop_act_scenes.py (yeni), assets/art/act/*.webp (12, yeni), assets/KAYNAKLAR.md, docs/YOL_HARITASI.md, docs/DEVIR.md
+**Yarım kalan / bilinen sorunlar:** II. Perde dalları ve 2. dönem sahneleri tarayıcıda tek tek oynanarak görülmedi (dosyalar ve eşleme kodu kontrol edildi). 1. sayfadaki lama tablosunun kuşağı küçük ve %30 opaklıkta seçilmiyor, boyanmadı.
+**Sıradaki adım:** Kullanıcı onayıyla push (Gemini'nin F5-12/F5-13 commit'leriyle birlikte). Sonra analiz sorusu 4 (1.0 mekanikleri: öneri M1, M3, M6).
+**Öneriler:** Sahneler galeride/son ekranında da kullanılabilir (ör. erken sonlarda ilgili perde sahnesi).
+
+---
+
 ### 2026-12-03 (15) — Ajan: Gemini
 **Görev(ler):** F5-12 Mağaza ekran görüntülerini yeni arayüzle yenileme (UI geçişi F5-06…F5-12 tamamlandı ✅)
 **Yapılanlar:**
